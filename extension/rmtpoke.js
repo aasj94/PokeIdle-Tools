@@ -35,7 +35,7 @@
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -75,7 +75,7 @@
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
-    return { ativo: !!a.ativo, dias: dias >= 1 && dias <= 30 ? dias : 7, renovarAoPostar: a.renovarAoPostar !== false, fila };
+    return { ativo: !!a.ativo, dias: dias >= 1 && dias <= 30 ? dias : 7, renovarAoPostar: a.renovarAoPostar !== false, permanece: a.permanece !== false, fila };
   }
   function normApoiar(a) {
     a = a || {};
@@ -419,6 +419,7 @@
   }
   // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
   // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
+  if (!cfg.agenda.permanece) cfg.agenda.ativo = false; // sem "permanecer ativo": ao logar começa desligado (a fila continua salva)
   const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
@@ -714,7 +715,7 @@
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
-        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, permanece: cfg.agenda.permanece, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg, msg: S.msg, stats: S,
@@ -775,7 +776,7 @@
     else if (m.type === 'ren-ativo') { ren.ativo = !!m.value; cfg.renAtivo = ren.ativo; salvar(); ren.msg = ren.ativo ? 'Ligada.' : 'Desligada.'; if (ren.ativo) { ren.forcar = true; cfg.renova.forEach((r) => { r.sumiu = false; }); } log(ren.ativo ? 'Renovação automática LIGADA (' + cfg.renova.filter(renValida).length + ' anúncio(s))' : 'Renovação automática desligada', 'info'); sujo = true; }
     else if (m.type === 'ren-carregar') { ren.forcar = true; ren.em = 0; if (!ren.ativo) { const ws = getWs(); if (ws && ws.readyState === 1 && podeConsultar(true) && enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } sujo = true; }
     else if (m.type === 'agenda-ativo') { cfg.agenda.ativo = !!m.value; ag.voo = null; ag.pausaAte = 0; if (cfg.agenda.ativo) { ren.em = 0; for (const x of cfg.agenda.fila) if (x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; } } salvar(); log(cfg.agenda.ativo ? 'Agendamento LIGADO (' + cfg.agenda.fila.filter((x) => x.estado === 'fila').length + ' na fila, ' + cfg.agenda.dias + ' dia(s) por anúncio)' : 'Agendamento desligado', 'info'); sujo = true; }
-    else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, renovarAoPostar: m.renovarAoPostar })); cfg.agenda.dias = n.dias; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
+    else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, renovarAoPostar: m.renovarAoPostar, permanece: m.permanece })); cfg.agenda.dias = n.dias; cfg.agenda.permanece = n.permanece; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
     else if (m.type === 'agenda-add') {
       const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
       for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; cfg.agenda.fila.push(n); }

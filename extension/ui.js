@@ -650,7 +650,7 @@ function createUI(root) {
     const pend = a.fila.filter((x) => x.estado === 'fila').length;
     $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
     if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
-    $('agRenov').checked = !!a.renovarAoPostar;
+    $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false;
     { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
     $('agFilaN').textContent = '(' + a.fila.length + ')';
     // lista de aptos
@@ -695,8 +695,8 @@ function createUI(root) {
     }
     agCmd({ type: 'agenda-ativo', value: on });
   });
-  const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked });
-  $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg);
+  const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked, permanece: $('agPerm').checked });
+  $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
   $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao' }); });
   $('agBusca').addEventListener('input', () => renderAgenda(true));
   $('agTodos').addEventListener('click', () => { const q = $('agBusca').value.trim().toLowerCase(); for (const x of (agCol ? agCol.lista : [])) if (!q || x[1].toLowerCase().includes(q)) agSel.add(x[0]); renderAgenda(true); });

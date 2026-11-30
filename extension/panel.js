@@ -345,6 +345,7 @@
             </div>
             <div class="row inline"><label class="switch"><input id="agOn" type="checkbox"><span class="slider"></span></label> <span id="agInfo" class="mut"></span></div>
             <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label> <span id="agCusto" class="mut"></span></div>
+            <div class="row inline"><label><input id="agPerm" type="checkbox" checked> Permanecer ativo ao se logar</label> <span class="mut">A fila continua salva de qualquer forma.</span></div>
             <div class="row inline"><label><input id="agRenov" type="checkbox" checked> Já entrar marcado na renovação automática (com os valores A, B e intervalo abaixo)</label></div>
           </div>
           <div class="card">

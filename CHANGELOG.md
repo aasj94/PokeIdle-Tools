@@ -1,3 +1,6 @@
+## 2.3.68
+- Agendamento: nova opção "Permanecer ativo ao se logar". Ligada (padrão), o agendamento volta ligado depois de F5 ou queda; desligada, volta desligado ao logar. A fila de Pokémon agendados fica salva nos dois casos.
+
 ## 2.3.67
 - Agendamento: a lista de Pokémon aptos agora acompanha a sua coleção em tempo real (capturas, evoluções, vendas e trocas), sem precisar de F5, e segue o mesmo critério do botão Anunciar do jogo (só ficam de fora o Pokémon ativo, o inicial, o com XP Share equipado e o com skin; quem está na equipe aparece). A tela mostra o custo por anúncio (taxa diária × dias que você definir). Novo, na aba Anúncios > Apoiar: Limpeza automática de favoritos. De X em X minutos a extensão consulta seus favoritos e remove os anúncios vendidos, expirados ou retirados (o mesmo que o botão Limpar do jogo), em segundo plano e sem mexer na tela. Tem opção de permanecer ativo ao logar e botão Limpar agora.
 
