@@ -216,7 +216,6 @@ function createUI(root) {
     $('capOn').checked = !!cs.ativo;
     $('capAuto').checked = !!cs.autoLigar;
     if (root.activeElement !== $('capBolaTela')) $('capBolaTela').value = String(cs.capBolaTela || 0);
-    $('capBeastShiny').checked = Number(cs.capBolaShiny) === 5;
     $('capHud').checked = cs.capHud !== false;
     root.querySelectorAll('#hudSec input').forEach((i) => { i.checked = !cs.capHudSec || cs.capHudSec[i.dataset.hs] !== false; });
     $('capTelaInfo').textContent = cs.capSemTela ? 'Capturas feitas sem a lista da tela: ' + cs.capSemTela : '';
@@ -283,7 +282,6 @@ function createUI(root) {
   root.querySelectorAll('#hudSec input').forEach((i) => i.addEventListener('change', () => catchCmd({ type: 'cap-hud-sec', chave: i.dataset.hs, value: i.checked })));
   $('capHud').addEventListener('change', (e) => catchCmd({ type: 'cap-hud', value: e.target.checked }));
   $('capBolaTela').addEventListener('change', (e) => catchCmd({ type: 'cap-bola', value: Number(e.target.value) }));
-  $('capBeastShiny').addEventListener('change', (e) => catchCmd({ type: 'cap-bola-shiny', value: e.target.checked ? 5 : 0 }));
   $('capAuto').addEventListener('change', (e) => catchCmd({ type: 'auto-ligar', value: e.target.checked }));
   $('capOn').addEventListener('change', (e) => catchCmd({ type: 'captura', value: e.target.checked }));
   $('estOn').addEventListener('change', (e) => catchCmd({ type: 'estoque-ativo', value: e.target.checked }));
@@ -1108,66 +1106,6 @@ function createUI(root) {
     if (t === 'registro') { renderHistAba(); renderLog(); }
     if (t === 'novidades') renderNovidades();
   }
-  // ---------- Shiny Hunt (shinyhunt.js) ----------
-  let hn = null, hnLogSig = '';
-  const hnCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-hunt', from: 'ui' }, o), '*');
-  const hnEnviarCfg = () => hnCmd({ type: 'cfg', passoMs: Math.round((Number($('hnPasso').value) || 1) * 1000), olharMs: Math.round((Number($('hnOlhar').value) || 0.3) * 1000), parar: $('hnParar').checked, centro: $('hnCentro').checked, autoLigar: $('hnAuto').checked });
-  function renderHunt() {
-    if (!hn) return;
-    $('hnOn').checked = !!hn.ligado;
-    const ESTADO = { parado: 'desligado', espera: 'ligado — escolhendo o próximo mapa', olhando: 'ligado — olhando o mapa', cacando: 'ligado — SHINY! derrotando e capturando' };
-    $('hnHint').textContent = hn.ligado ? ESTADO[hn.est] || 'ligado' : (hn.msg && hn.msg !== 'Desligado.' ? hn.msg : 'desligado');
-    const m = hn.mapas;
-    $('hnInfo').textContent = !hn.conectado ? 'Sem conexão com o jogo.' : !m.total ? 'Sem a lista de mapas: recarregue o jogo (F5).' : 'Nível ' + (hn.nivel != null ? fmt(hn.nivel) : '?') + ' · ' + m.elegiveis + ' mapas liberados (sem Outland)';
-    if (root.activeElement !== $('hnPasso')) $('hnPasso').value = String((hn.cfg.passoMs || 1000) / 1000);
-    if (root.activeElement !== $('hnOlhar')) $('hnOlhar').value = String((hn.cfg.olharMs || 300) / 1000);
-    $('hnParar').checked = !!hn.cfg.parar; $('hnCentro').checked = !!hn.cfg.centro; $('hnAuto').checked = !!hn.cfg.autoLigar;
-    $('hnStats').textContent = 'Rodada ' + (hn.rodadas + 1) + ' · mapa ' + Math.min(hn.prox + (hn.cur >= 0 ? 0 : 0), (hn.rota || []).length) + ' de ' + (hn.rota || []).length + ' · avistados ' + fmt(hn.avistados || 0) + (hn.desde ? ' desde ' + new Date(hn.desde).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') + ' · shinies ' + hn.shinies.achados + ' (capturados ' + hn.shinies.capturados + ')';
-    { // rota esperada
-      const rota = hn.rota || []; const sigR = rota.length + ':' + hn.prox + ':' + hn.cur;
-      if ($('hnRota').dataset.sig !== sigR) {
-        $('hnRota').dataset.sig = sigR; $('hnRota').textContent = '';
-        $('hnRotaResumo').textContent = rota.length + ' mapas · próximo: ' + (rota.length ? rota[hn.prox][0] : '—');
-        rota.forEach(([nome, r, nv, av, sh], i) => { const cls = i === hn.cur ? 'atual' : i === hn.prox ? 'prox' : i < hn.prox ? 'feito' : 'falta'; $('hnRota').append(el('div', { className: 'rt ' + cls, textContent: (i + 1) + '. ' + nome + ' · ' + (r || '?') + (nv ? ' · Nv ' + nv : '') + (av ? ' · ' + fmt(av) + ' avistados' + ' · ✨ ' + (sh || 0) : '') })); });
-        const a = $('hnRota').querySelector('.atual,.prox'); if (a && !$('hnRota').dataset.rolou) { $('hnRota').dataset.rolou = '1'; $('hnRota').scrollTop = Math.max(0, a.offsetTop - 60); }
-      }
-    }
-    const box = $('hnLog'); const lg = hn.log || []; const sig = lg.length + ':' + (lg.length ? lg[lg.length - 1].t : 0);
-    if (box.dataset.sig !== sig) {
-      box.dataset.sig = sig; const fim = box.scrollTop + box.clientHeight >= box.scrollHeight - 8; box.textContent = '';
-      for (const l of lg) box.append(el('div', { className: l.lvl }, el('time', { textContent: new Date(l.t).toLocaleTimeString('pt-BR') }), l.msg));
-      if (!lg.length) box.append(el('div', { className: 'mut', textContent: 'Sem registros ainda.' }));
-      if (fim) box.scrollTop = box.scrollHeight;
-    }
-  }
-  async function copiarTextoHunt(txt, aviso) {
-    let ok = false;
-    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } }
-    $('hnInfo').textContent = ok ? aviso : 'Não consegui copiar automaticamente.';
-  }
-  window.addEventListener('message', (ev) => {
-    const m = ev.data;
-    if (ev.source !== window || !m || m.ch !== 'ateforp-hunt' || m.from !== 'hunt') return;
-    if (m.type === 'state') { hn = m.state; renderHunt(); listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } }); }
-    else if (m.type === 'diag') copiarTextoHunt(JSON.stringify(m.diag, null, 1), 'Diagnóstico dos mapas copiado. Cole na conversa.');
-  });
-  $('hnOn').addEventListener('change', async (e) => {
-    const on = e.target.checked;
-    if (on) {
-      e.target.checked = false;
-      const ok = await confirmar('O Shiny Hunt vai ENTRAR E SAIR dos mapas liberados na sua conta automaticamente, um por vez, até achar um shiny. Seu personagem sai do mapa em que está agora. Deixe a Auto Captura ligada para capturar. Pode desligar a qualquer momento.', 'Ligar Shiny Hunt', 'Ligar');
-      if (!ok) return;
-    }
-    hnCmd({ type: 'ligar', value: on });
-  });
-  for (const id of ['hnPasso', 'hnOlhar', 'hnParar', 'hnCentro', 'hnAuto']) $(id).addEventListener('change', hnEnviarCfg);
-  $('hnRotaCopiar').addEventListener('click', () => copiarTextoHunt(((hn && hn.rota) || []).map(([n, r], i) => (i + 1) + '. ' + n + ' (' + r + ')').join('\n'), 'Rota copiada.'));
-  $('hnRotaReset').addEventListener('click', async () => { if (await confirmar('Reiniciar a rota do Shiny Hunt a partir do primeiro mapa?', 'Resetar rota', 'Resetar')) hnCmd({ type: 'resetar-rota' }); });
-  $('hnZerar').addEventListener('click', () => hnCmd({ type: 'zerar' }));
-  $('hnLogLimpar').addEventListener('click', () => hnCmd({ type: 'limpar-log' }));
-  $('hnLogCopiar').addEventListener('click', () => copiarTextoHunt(((hn && hn.log) || []).map((l) => new Date(l.t).toLocaleTimeString('pt-BR') + ' [' + l.lvl + '] ' + l.msg).join('\n'), 'Registro copiado.'));
-  hnCmd({ type: 'hello' });
-
   // ---------- Shiny Monitor (shinymon.js) ----------
   let sm = null;
   const smCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-shiny', from: 'ui' }, o), '*');
@@ -1328,8 +1266,6 @@ function createUI(root) {
       if (vd && vd.ativo) l.push('venda de Pokémon');
       return l;
     },
-    shiny: () => !!(hn && hn.ligado),
-    setShiny: (v) => hnCmd({ type: 'ligar', value: !!v }),
     onChange: (f) => listeners.push(f)
   };
 }

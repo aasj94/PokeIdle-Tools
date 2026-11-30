@@ -97,11 +97,6 @@
             <span class="lbl"><b>Bola quando a tela do jogo está no modo Economia/Ultra</b><small>nesses modos a lista de caídos some e a captura é feita direto; escolha a bola (sem estoque, usa a primeira que tiver)</small></span>
             <select id="capBolaTela"><option value="0">Automática (como o jogo)</option><option value="1">Poke Ball</option><option value="2">Great Ball</option><option value="3">Super Ball</option><option value="4">Ultra Ball</option></select>
           </label>
-          <label class="switch">
-            <input type="checkbox" id="capBeastShiny">
-            <span class="slider"></span>
-            <span class="lbl"><b>Usar Beast Ball para capturar shiny</b><small>desligado por padrão. Ligado: quando um Pokémon shiny cai, a Beast Ball é lançada nele (uma única vez, pois se falhar o shiny foge). Só usa as que você já tem; não compra. Sem estoque, usa a bola normal. Os Pokémon comuns não mudam.</small></span>
-          </label>
           <div class="mut" id="capTelaInfo"></div>
           <label class="switch">
             <input type="checkbox" id="capHud">
@@ -114,32 +109,6 @@
             <label><input type="checkbox" data-hs="pvp"> PvP</label>
             <label><input type="checkbox" data-hs="compras"> Compras</label>
           </div>
-        </div>
-                <div class="card">
-          <h2>SHINY HUNT <small>beta</small></h2>
-          <label class="switch">
-            <input type="checkbox" id="hnOn">
-            <span class="slider"></span>
-            <span class="lbl"><b>Caçar shiny nos mapas</b><small id="hnHint">desligado</small></span>
-          </label>
-          <div class="mut" id="hnInfo"></div>
-          <div class="fld"><label for="hnPasso">Intervalo mínimo entre ações (s)</label><input id="hnPasso" type="number" min="1" max="10" step="0.5" value="1"></div>
-          <div class="fld"><label for="hnOlhar">Tempo olhando cada mapa (s)</label><input id="hnOlhar" type="number" min="0.3" max="5" step="0.1" value="0.3"></div>
-          <label class="switch">
-            <input type="checkbox" id="hnAuto">
-            <span class="slider"></span>
-            <span class="lbl"><b>Ligar automaticamente ao se logar</b><small>desmarcado: o Shiny Hunt sempre começa desligado quando você entra no jogo</small></span>
-          </label>
-          <div class="fld"><label><input id="hnParar" type="checkbox"> parar depois de resolver um shiny</label></div>
-          <div class="fld"><label><input id="hnCentro" type="checkbox"> passar pelo Centro Pokémon entre os mapas</label><small class="mut">Costuma ser um pouco mais rápido (cerca de 1 a 2 s por mapa) e mais constante, porque sai do mapa antes de o herói começar a lutar. Sem o Centro, a troca direta às vezes é recusada por combate e espera um pouco. O jogo só deixa trocar de mapa a cada ~10 s nos dois casos.</small></div>
-          <div class="mut" id="hnStats"></div>
-          <details class="rotabox"><summary>Rota esperada</summary>
-            <div class="mut" id="hnRotaResumo"></div>
-            <div id="hnRota" class="rota"></div>
-            <div class="btns"><button id="hnRotaReset" class="icon">Resetar rota</button><button id="hnRotaCopiar" class="link">copiar</button><button id="hnZerar" class="link">zerar contagens</button></div>
-          </details>
-          <h2>REGISTRO <button id="hnLogCopiar" class="link">copiar</button> <button id="hnLogLimpar" class="link">limpar</button></h2>
-          <div id="hnLog" class="log"></div>
         </div>
         </div>
         <div class="subp" data-g="pve" data-p="venda" hidden>
@@ -640,16 +609,12 @@
 .ate-dock .at-btn:hover { filter: brightness(1.12); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(6,22,48,.45), inset 0 0 0 1px #8fd0ff, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 18px rgba(110,200,255,.8); }
 .ate-dock .at-btn:active { transform: translateY(1px); }
 .ate-dock .at-gy { width: 56px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; background: radial-gradient(circle at 50% 35%, #1d3a63, #0b1b33); }
-.ate-dock .at-gy:not(.at-sh):not(.at-open) img { object-fit: contain; }
-.ate-dock .at-gy:not(.at-sh):not(.at-open) img { height: 34px !important; max-width: 50px !important; }
-.ate-dock .at-sh img { height: 32px; width: auto; max-width: 48px; pointer-events: none; image-rendering: auto; }
-.ate-dock .at-sh.sh-on img { animation: ate-brilho 1.8s ease-in-out infinite; }
-.ate-dock .at-sh.sh-on { box-shadow: inset 0 0 0 1px #ff7b85, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 12px rgba(230,70,80,.65); }
-.ate-dock .at-sh.sh-on img { filter: drop-shadow(0 0 3px rgba(255,110,120,.8)); }
+.ate-dock .at-gy:not(.at-open) img { object-fit: contain; }
+.ate-dock .at-gy:not(.at-open) img { height: 34px !important; max-width: 50px !important; }
 @keyframes ate-brilho { 0%, 100% { filter: drop-shadow(0 0 1px rgba(255,220,120,.4)) brightness(1); } 50% { filter: drop-shadow(0 0 7px rgba(255,225,120,.95)) brightness(1.18); } }
 .ate-dock .at-open.on { box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(6,22,48,.45), inset 0 0 0 1px #ffd166, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 14px rgba(255,209,102,.6); }
 /* caixa de ferramentas: a cor da borda mostra a conexão (verde = conectado, amarelo = aguardando, vermelho = sem conexão) */
-.ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: repeat(2, auto); align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
+.ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: auto; align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
   margin: 16px auto 6px; padding: 9px 12px; border: 2px solid var(--tb); border-radius: 12px; background: linear-gradient(180deg, #14263f 0%, #0b1627 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px #0b1b33, 0 0 12px color-mix(in srgb, var(--tb) 55%, transparent); transition: border-color .25s, box-shadow .25s; }
 .ate-dock.toolbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 30px; height: 10px; transform: translateX(-50%); box-sizing: border-box;
@@ -669,7 +634,7 @@
     return pvpIconSvg(on);
   };
   const pvpIconSvg = (on) => { const d = new DOMParser().parseFromString(pvpSvg(on), 'image/svg+xml'); return document.importNode(d.documentElement, true); };
-  let pvBtn = null, pvShown = null, shBtn = null, shShown = null;
+  let pvBtn = null, pvShown = null;
 
   const toolSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" style="pointer-events:none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#cfe3ff" stroke="#14202e" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   const toolIcon = () => { const d = new DOMParser().parseFromString(toolSvg, 'image/svg+xml'); return document.importNode(d.documentElement, true); };
@@ -689,11 +654,6 @@
     pvBtn.className = 'at-btn at-gy';
     pvBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.setPvp(!api.pvp()); });
 
-    shBtn = document.createElement('button');
-    shBtn.type = 'button';
-    shBtn.className = 'at-btn at-gy at-sh';
-    shBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.setShiny(!api.shiny()); });
-
     openBtn = document.createElement('button');
     openBtn.type = 'button';
     openBtn.className = 'at-btn at-gy at-open';
@@ -701,7 +661,7 @@
     openBtn.append(toolIcon());
     openBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(); });
 
-    wrap.append(gyBtn, shBtn, pvBtn, openBtn);
+    wrap.append(gyBtn, pvBtn, openBtn);
     syncDock(true);
   }
 
@@ -729,23 +689,13 @@
       const nv = pvpIcon(pon);
       if (old) pvBtn.replaceChild(nv, old); else pvBtn.appendChild(nv);
     }
-    const son = api.shiny();
-    if (force || shShown !== son) {
-      shShown = son;
-      shBtn.title = son ? 'Shiny Hunt LIGADO - Luxio brilhando (clique para desligar)' : 'Shiny Hunt DESLIGADO - Shinx (clique para ligar)';
-      shBtn.classList.toggle('sh-on', son);
-      shBtn.style.borderColor = son ? '#5a1a1f' : '#0b1b33';
-      shBtn.textContent = '';
-      const im = document.createElement('img'); im.src = son ? window.__ATE.shinx.on : window.__ATE.shinx.off; im.alt = son ? 'Luxio' : 'Shinx'; im.draggable = false;
-      shBtn.append(im);
-    }
     // borda da caixa: verde se o jogo está online (conectado), vermelho se não
     const online = api.conectado();
     wrap.style.setProperty('--tb', online ? '#6fd08a' : '#ff4d4f');
     wrap.title = online ? 'Jogo conectado' : 'Jogo sem conexão';
     // chave inglesa: verde / amarelo / vermelho (a regra do status da extensão)
     const st = host.dataset.status || 'off';
-    // chave inglesa: vermelha só quando conectado E há alguma funcionalidade ativa além de PvP, Auto Captura e Shiny Hunt; senão verde
+    // chave inglesa: vermelha só quando conectado E há alguma funcionalidade ativa além de PvP e Auto Captura; senão verde
     const extras = api.outrasAtivas();
     const cor = st === 'warn' || !online ? '#ffd166' : extras.length ? '#ff4d4f' : '#6fd08a';
     openBtn.style.borderColor = cor;
@@ -754,7 +704,7 @@
     openBtn.title = [
       'PokeIdle Tools by Ateforp — clique para abrir ou fechar o painel',
       '',
-      'PvE: reposição de itens, captura (Auto Captura), Shiny Hunt e venda de Pokémon',
+      'PvE: reposição de itens, captura (Auto Captura) e venda de Pokémon',
       'PvP: PvP automático e histórico',
       'Mercado RMT: compra de itens, compra e renovação de Pokémon (Consulta e Compra Imediata)',
       'Histórico: Compras (itens e Pokémon, tentativas e registro das regras) e Logs (conexão, Shiny Monitor e registros)',

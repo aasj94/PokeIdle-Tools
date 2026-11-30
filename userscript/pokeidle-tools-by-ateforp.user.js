@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.64
+// @version      2.3.65
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -760,7 +760,7 @@
       const s = JSON.parse(localStorage.getItem(CHAVE_CFG) || 'null') || {};
       return {
         autoLigar: !!s.autoLigar,
-        captura: { bolaTela: Number(s.captura && s.captura.bolaTela) || 0, bolaShiny: Number(s.captura && s.captura.bolaShiny) || 0, hudEco: !(s.captura && s.captura.hudEco === false), hudSec: { recursos: !(s.captura && s.captura.hudSec && s.captura.hudSec.recursos === false), captura: !(s.captura && s.captura.hudSec && s.captura.hudSec.captura === false), pvp: !(s.captura && s.captura.hudSec && s.captura.hudSec.pvp === false), compras: !(s.captura && s.captura.hudSec && s.captura.hudSec.compras === false) } },
+        captura: { bolaTela: Number(s.captura && s.captura.bolaTela) || 0, bolaShiny: 0, hudEco: !(s.captura && s.captura.hudEco === false), hudSec: { recursos: !(s.captura && s.captura.hudSec && s.captura.hudSec.recursos === false), captura: !(s.captura && s.captura.hudSec && s.captura.hudSec.captura === false), pvp: !(s.captura && s.captura.hudSec && s.captura.hudSec.pvp === false), compras: !(s.captura && s.captura.hudSec && s.captura.hudSec.compras === false) } },
         estoque: {
           ...CFG_PADRAO.estoque, ...(s.estoque || {}),
           itens: { ...((s.estoque && s.estoque.itens) || {}) },
@@ -1639,7 +1639,7 @@ function definirCaptura(v) {
       case 'cap-hud': cfg2.captura.hudEco = !!m.value; salvarCfg2(); sujo = true; atualizarHud(); break;
       case 'cap-hud-sec': if (cfg2.captura.hudSec && m.chave in cfg2.captura.hudSec) { cfg2.captura.hudSec[m.chave] = !!m.value; salvarCfg2(); sujo = true; atualizarHud(); } break;
       case 'cap-bola': cfg2.captura.bolaTela = Math.max(0, Math.floor(Number(m.value)) || 0); salvarCfg2(); sujo = true; break;
-      case 'cap-bola-shiny': cfg2.captura.bolaShiny = Math.max(0, Math.floor(Number(m.value)) || 0); salvarCfg2(); sujo = true; break;
+      case 'cap-bola-shiny': break;   // opção removida
       case 'auto-ligar': cfg2.autoLigar = !!m.value; salvarCfg2(); sujo = true; break;
       case 'estoque-ativo': cfg2.estoque.ativo = !!m.value; ultEstoque = 0; salvarCfg2(); setStatus(m.value ? 'Ligado: confere já.' : 'Desligado.'); break;
       case 'estoque-intervalo': cfg2.estoque.intervaloMin = [1, 2, 5, 10, 30].includes(Number(m.value)) ? Number(m.value) : 5; salvarCfg2(); break;
@@ -2870,250 +2870,22 @@ function definirCaptura(v) {
 
 /* ===== shiny hunt ===== */
 /*
- * PokeIdle Tools by Ateforp - Shiny Hunt (mundo da página).
- * Percorre os mapas (hunts) que a SUA conta já liberou, um depois do outro, usando só as ações que o próprio jogo oferece
- * ao jogador: escolher o mapa (hunt.select) e "Ir para o Centro Pokémon" (centro.ir). Em cada mapa olha os Pokémon que
- * o jogo mostra; se houver um shiny, fica no mapa (o herói derrota e a Auto Captura tenta capturar); se não houver, sai
- * na hora e segue para o próximo. Não forja nada: respeita os avisos do servidor (erro, "Devagar aí", anti-bot) e para.
- * Outland não entra (não tem shiny). Começa DESLIGADO sempre.
- * Também coloca o botão "Escape imediato" (igual ao do jogo) abaixo de "Desistir do Combate".
+ * PokeIdle Tools by Ateforp - botão "Escape imediato" (mundo da página).
+ * Coloca, abaixo de "Desistir do Combate", um botão igual ao "Ir para o Centro Pokémon" do jogo: sai do combate na hora.
+ * Usa só a ação que o próprio jogo oferece ao jogador.
  */
 (() => {
   'use strict';
-  if (window.__ateforpHunt) return;
-  window.__ateforpHunt = true;
-
-  const CH = 'ateforp-hunt';
-  const CHAVE = 'ateforp_hunt';
+  if (window.__ateforpEscape) return;
+  window.__ateforpEscape = true;
   const BUS = window.__PM_BUS;
   if (!BUS || !BUS.on) return;
-
-  // Liberação dos mapas por região (nível da conta) e faixa de espécies de cada região
-  const REGIOES = [
-    { n: 'Kanto', nivel: 1, de: 1, ate: 151 }, { n: 'Johto', nivel: 200, de: 152, ate: 251 }, { n: 'Hoenn', nivel: 500, de: 252, ate: 386 },
-    { n: 'Sinnoh', nivel: 1000, de: 387, ate: 493 }, { n: 'Unova', nivel: 5000, de: 494, ate: 649 }, { n: 'Kalos', nivel: 10000, de: 650, ate: 721 },
-    { n: 'Alola', nivel: 25000, de: 722, ate: 809 }, { n: 'Galar', nivel: 40000, de: 810, ate: 905 }, { n: 'Paldea', nivel: 75000, de: 906, ate: 1025 }
-  ];
-  const PADRAO = { passoMs: 1000, olharMs: 300, parar: false, centro: false, autoLigar: false };
-
-  let cfg = Object.assign({}, PADRAO);
-  let idx = 0;
-  try { const s = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (s) { cfg = Object.assign({}, PADRAO, s.cfg || {}); idx = Number(s.idx) || 0; } } catch (e) { /* ignora */ }
-  let avistados = 0, desde = Date.now();
-  let niveis = {};
-  let mapaStats = {};   // slug -> { v: visitas, a: Pokémon avistados, s: shinies achados }   // slug -> 'min-max' do nível dos Pokémon vistos no mapa
-  try { const s2 = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (s2 && s2.niveis) niveis = s2.niveis; if (s2 && s2.mapaStats) mapaStats = s2.mapaStats; if (s2 && s2.avistados) avistados = Number(s2.avistados) || 0; if (s2 && s2.desde) desde = Number(s2.desde) || desde; } catch (e) { /* ignora */ }
-  const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ cfg, idx, niveis, avistados, desde, mapaStats })); } catch (e) { /* ignora */ } };
-
-  const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
   const getWs = () => { try { return BUS.ws && BUS.ws(); } catch (e) { return null; } };
-  const aberto = () => { const w = getWs(); return !!(w && w.readyState === 1); };
   function enviar(obj) {
     const ws = getWs();
     if (!ws || ws.readyState !== 1) return false;
     try { Object.getPrototypeOf(ws).send.call(ws, JSON.stringify(obj)); return true; } catch (e) { return false; }
   }
-
-  // ---------- dados do jogo ----------
-  let hunts = [];            // mapas normalizados
-  let brutoAmostra = null;   // para diagnóstico
-  let nivel = null;
-  const mapas = { total: 0, semSlug: 0, semRegiao: 0, outland: 0 };
-
-  function regiaoDe(h) {
-    const txt = String(h.regiao || h.region || h.regiaoNome || h.mapa || '').toLowerCase();
-    if (txt) { const r = REGIOES.find((x) => txt.indexOf(x.n.toLowerCase()) !== -1); if (r) return r; }
-    const sid = h.sid;
-    if (sid != null) return REGIOES.find((x) => sid >= x.de && sid <= x.ate) || null;
-    return null;
-  }
-  function normalizar(lista) {
-    hunts = []; mapas.total = 0; mapas.semSlug = 0; mapas.semRegiao = 0; mapas.outland = 0;
-    if (!Array.isArray(lista)) return;
-    brutoAmostra = lista.length ? lista[0] : null;
-    for (const h of lista) {
-      if (!h || typeof h !== 'object') continue;
-      mapas.total++;
-      const slug = h.slug != null ? String(h.slug) : '';
-      if (!slug) { mapas.semSlug++; continue; }
-      let sid = null;
-      for (const k of ['speciesId', 'especieId', 'pokemonId', 'sid', 'pid', 'id']) { const v = num(h[k]); if (v != null) { sid = v; break; } }
-      const nome = String(h.nome || h.name || h.pokemon || h.especie || slug);
-      const txtRegiao = String(h.regiao || h.region || '').toLowerCase();
-      const area = String(h.area || '').toLowerCase();
-      const outland = (sid != null && sid >= 2001) || /outland/.test(txtRegiao) || /outland/.test(area) || /^outland/.test(slug);
-      const x = { slug, nome, sid, outland };
-      const r = regiaoDe(x.sid != null || txtRegiao ? Object.assign({}, h, { sid }) : h);
-      x.regiao = r ? r.n : (area ? area.charAt(0).toUpperCase() + area.slice(1) : '');
-      let req = null;
-      for (const k of Object.keys(h)) if (/^(nivel|nivelReq|reqNivel|nivelMin|minNivel|minLevel|levelReq|requiredLevel|unlockLevel|liberaNivel)$/i.test(k) && num(h[k]) != null) { req = num(h[k]); break; }
-      x.req = req != null ? req : (r ? r.nivel : null);
-      if (outland) { mapas.outland++; }
-      else if (x.req == null) mapas.semRegiao++;
-      hunts.push(x);
-    }
-  }
-  const elegiveis = () => hunts.filter((h) => !h.outland && h.req != null && nivel != null && nivel >= h.req);
-
-  // ---------- estado ----------
-  let ligado = false;     // sempre começa desligado
-  let est = 'parado';     // parado | olhando | cacando | espera
-  let msg = 'Desligado.';
-  let atual = null;       // mapa em que estamos
-  let logs = [];
-  let ultEnvio = 0, tEntrada = 0, maxSlotAntes = 0, maxSlot = 0, tPrimeiro = 0;
-  let passoExtra = 0, errosSeguidos = 0, ultAcao = '', ultAcaoEm = 0;
-  let visitados = 0, rodadas = 0, shinies = { achados: 0, capturados: 0, fugiram: 0 };
-  let alvoShiny = new Set(), tShiny = 0;
-  const mobs = new Map();   // slot -> {n, sh, em}
-  let sujo = true, ultEmit = 0;
-  let tentouCentro = 0, confirmou = false, noMapa = '';   // noMapa = slug do mapa em que o herói está de fato
-  let noCentro = false, bloqueioAte = 0, trocaLivreAt = 0, offSrv = 0;   // regras do servidor: sem combate ~3 s para sair; ~10 s entre trocas de mapa
-
-  const log = (txt, lvl) => { logs.push({ t: Date.now(), msg: txt, lvl: lvl || 'info' }); if (logs.length > 120) logs.shift(); sujo = true; try { console.log('[Ateforp Shiny Hunt] ' + txt); } catch (e) { /* ignora */ } };
-  function parar(motivo) { ligado = false; est = 'parado'; msg = motivo || 'Desligado.'; log(motivo || 'Shiny Hunt desligado', 'info'); sujo = true; }
-  const gate = () => Date.now() - ultEnvio >= cfg.passoMs + passoExtra;
-  function mandar(obj, rotulo) { if (!enviar(obj)) return false; ultEnvio = Date.now(); ultAcao = rotulo; ultAcaoEm = ultEnvio; return true; }
-
-  // ---------- quadros do jogo ----------
-  function aoMensagem(d) {
-    if (typeof d !== 'string' || d.charCodeAt(0) !== 123) return;
-    if (d.indexOf('"t":"welcome"') === 1) {
-      { const a = /"servidorAgora":(\d+)/.exec(d); if (a) offSrv = Number(a[1]) - Date.now(); const c = /"noCentro":(true|false)/.exec(d); if (c) noCentro = c[1] === 'true'; const hs = /"huntSlug":(null|"([^"]*)")/.exec(d); if (hs) noMapa = hs[2] || ''; }
-      try { const m = JSON.parse(d); normalizar(m.hunts); const lv = m.estado && num(m.estado.level); if (lv != null) nivel = lv; sujo = true; } catch (e) { /* ignora */ }
-      return;
-    }
-    if (d.indexOf('"t":"estado"') === 1) {
-      const a = /"servidorAgora":(\d+)/.exec(d); if (a) offSrv = Number(a[1]) - Date.now();
-      const c = /"noCentro":(true|false)/.exec(d); if (c) { noCentro = c[1] === 'true'; if (noCentro) noMapa = ''; sujo = true; }
-      const hs = /"huntSlug":(null|"([^"]*)")/.exec(d); if (hs) { noMapa = noCentro ? '' : (hs[2] || ''); sujo = true; }
-    }
-    if (d.indexOf('"t":"estado"') === 1 && d.indexOf('"level"') !== -1 && d.length < 200000) {
-      try { const m = JSON.parse(d); const lv = m.estado && num(m.estado.level); if (lv != null && lv !== nivel) { nivel = lv; sujo = true; } } catch (e) { /* ignora */ }
-    }
-    if (d.indexOf('"t":"campo') === 1 && d.indexOf('"mobs"') !== -1 && d.length < 120000) {
-      try {
-        const f = JSON.parse(d);
-        for (const b of f.mobs || []) {
-          if (!b || b.s === undefined) continue;
-          const e = mobs.get(b.s) || { em: Date.now() };
-          if (b.n !== undefined) e.n = b.n;
-          if (b.nv !== undefined) e.nv = Number(b.nv);
-          if (b.sh !== undefined) e.sh = !!b.sh;
-          mobs.set(b.s, e);
-          if (b.s > maxSlot) maxSlot = b.s;
-        }
-        for (const sl of f.fora || []) { if (alvoShiny.delete(sl)) log('O shiny saiu de campo.', 'info'); }
-        if (mobs.size > 400) for (const k of [...mobs.keys()].slice(0, 200)) mobs.delete(k);
-      } catch (e) { /* ignora */ }
-      return;
-    }
-    if (d.indexOf('"t":"batalha"') === 1) {
-      try {
-        const j = JSON.parse(d); let ult = null;
-        for (const e of j.ev || []) {
-          if (e.k === 'ataque' && cfg.centro) { bloqueioAte = Math.max(bloqueioAte, Date.now() + 2900); }   // o servidor só deixa sair ~2,8 s depois do último dano dado ou levado
-          if (e.k === 'aviso' && typeof e.msg === 'string') {
-            const w = /espere\s+([\d.]+)\s*s/i.exec(e.msg);
-            if (w && /combate/i.test(e.msg)) { tentouCentro = 0; if (est === 'olhando' && !confirmou && ligado) { est = 'espera'; idx = Math.max(0, idx - 1); visitados = Math.max(0, visitados - 1); mobs.clear(); } bloqueioAte = Date.now() + Number(w[1]) * 1000 + 250; sujo = true; }
-          } else if (e.k === 'hunt' && e.trocaLivreEm) { trocaLivreAt = Number(e.trocaLivreEm) - offSrv + 150; mobs.clear(); confirmou = true; if (e.slug) noMapa = String(e.slug); sujo = true; }
-          else if (e.k === 'centro') { noCentro = true; }
-          if (e.k === 'spawn' && e.slot !== undefined) { if (e.slot > maxSlot) maxSlot = e.slot; if (!mobs.has(e.slot)) mobs.set(e.slot, { em: Date.now(), n: e.nome, nv: e.level !== undefined ? Number(e.level) : undefined }); if (e.shiny || e.sh) mobs.get(e.slot).sh = true; }
-          else if (e.k === 'bola') { ult = e.slot; if (e.shiny && alvoShiny.has(e.slot)) { if (e.sucesso) { /* o "capturado" vem em seguida */ } } }
-          else if (e.k === 'capturado' && e.slot !== undefined && alvoShiny.has(e.slot)) { alvoShiny.delete(e.slot); shinies.capturados++; log('✨ SHINY CAPTURADO! (' + (e.pokemon && e.pokemon.nome || '') + ')', 'ok'); }
-          else if (e.k === 'fugiu' && ult != null && alvoShiny.has(ult)) { alvoShiny.delete(ult); shinies.fugiram++; log('O shiny fugiu depois da tentativa de captura.', 'erro'); }
-        }
-      } catch (e) { /* ignora */ }
-      return;
-    }
-    if (/turnstile|captcha/i.test(d.slice(0, 400)) && ligado) { parar('O jogo pediu verificação (anti-bot). Shiny Hunt DESLIGADO — resolva no jogo.'); return; }
-    if (ligado && d.indexOf('"t":"erro"') === 1) {
-      let txt = d.slice(0, 160); try { const j = JSON.parse(d); txt = j.msg || j.erro || j.mensagem || txt; } catch (e) { /* ignora */ }
-      if (/devagar|muitas mensagens/i.test(d)) { passoExtra = Math.min(8000, passoExtra + 1000); log('O jogo avisou "Devagar aí": aumentei o intervalo (+' + passoExtra / 1000 + ' s)', 'erro'); return; }
-      if (Date.now() - ultAcaoEm < 5000) {
-        errosSeguidos++; log('O jogo recusou "' + ultAcao + '": ' + String(txt).slice(0, 140), 'erro');
-        if (errosSeguidos >= 3) { parar('O jogo recusou 3 vezes seguidas. Shiny Hunt DESLIGADO por segurança.'); return; }
-        if (est === 'olhando') { est = 'espera'; passoExtra = Math.min(8000, passoExtra + 1000); }
-      }
-    }
-  }
-  BUS.on(aoMensagem);
-
-  function contaMapa(slug, vistos, shinies) {
-    if (!slug) return;
-    const m = mapaStats[slug] || (mapaStats[slug] = { v: 0, a: 0, s: 0 });
-    m.v += 1; m.a += vistos; m.s += shinies; salvar();
-  }
-  function faixaNivel(lista) {
-    const v = lista.map(([, m]) => m.nv).filter((x) => Number.isFinite(x));
-    if (!v.length) return '';
-    const a = Math.min(...v), b = Math.max(...v);
-    return a === b ? String(a) : a + '-' + b;
-  }
-  // ---------- laço ----------
-  function proximoMapa() {
-    const lista = elegiveis();
-    if (!lista.length) { parar(hunts.length ? 'Nenhum mapa liberado para o nível da conta (' + (nivel != null ? nivel : '?') + ').' : 'O jogo ainda não mandou a lista de mapas (recarregue a página do jogo).'); return null; }
-    if (idx >= lista.length) { idx = 0; rodadas++; log('Rodada ' + rodadas + ' completa (' + lista.length + ' mapas)', 'info'); }
-    const h = lista[idx]; idx++; salvar();
-    return h;
-  }
-  function tick() {
-    if (!ligado || !aberto()) return;
-    const agora = Date.now();
-    if (est === 'cacando') {
-      if (!alvoShiny.size) { est = 'espera'; log('Shiny resolvido; voltando à lista de mapas', 'info'); if (cfg.parar) { parar('Parado após o shiny (opção "parar ao achar shiny").'); return; } }
-      else if (agora - tShiny > 180000) { alvoShiny.clear(); est = 'espera'; log('Passou 3 minutos no mapa do shiny; seguindo a lista', 'erro'); }
-      msg = est === 'cacando' ? 'SHINY em ' + (atual ? atual.nome : '?') + ' — derrotando e capturando…' : msg;
-      return;
-    }
-    if (est === 'espera' && !cfg.centro && atual) {
-      // esperando a troca de mapa liberar (sem sair pelo Centro): se aparecer um shiny nas ondas seguintes, fica
-      const sh = [...mobs.entries()].filter(([, m]) => m.sh);
-      if (sh.length) { alvoShiny = new Set(sh.map(([s]) => s)); tShiny = agora; shinies.achados += sh.length; est = 'cacando'; errosSeguidos = 0; log('✨ SHINY achado em ' + atual.nome + ' (' + (sh[0][1].n || '?') + ')! Ficando no mapa para derrotar e capturar.', 'ok'); return; }
-    }
-    if (!gate()) return;
-    if (est === 'olhando' && !confirmou) {
-      if (agora - tEntrada > 5000) { est = 'espera'; idx = Math.max(0, idx - 1); visitados = Math.max(0, visitados - 1); log('O jogo não confirmou a troca para ' + (atual ? atual.nome : '?') + '; tentando de novo', 'erro'); }
-      return;
-    }
-    if (est === 'olhando') {
-      const novos = [...mobs.entries()];
-      if (novos.length) {
-        if (!tPrimeiro) tPrimeiro = agora;
-        const sh = novos.filter(([, m]) => m.sh);
-        if (sh.length) {
-          alvoShiny = new Set(sh.map(([s]) => s)); tShiny = agora; shinies.achados += sh.length; est = 'cacando'; errosSeguidos = 0; avistados += novos.length; contaMapa(atual && atual.slug, novos.length, sh.length);
-          log('✨ SHINY achado em ' + (atual ? atual.nome : '?') + ' (' + (sh[0][1].n || '?') + ') entre ' + novos.length + ' avistados' + (faixaNivel(novos) ? ' (Nv ' + faixaNivel(novos) + ')' : '') + '! Ficando no mapa para derrotar e capturar.', 'ok'); return;
-        }
-        if (agora - tPrimeiro >= cfg.olharMs) { errosSeguidos = 0; log((atual ? atual.nome : '?') + ': ' + novos.length + ' Pokémon avistados' + (faixaNivel(novos) ? ' (Nv ' + faixaNivel(novos) + ')' : '') + ', nenhum shiny — saindo', 'info'); if (atual && faixaNivel(novos)) { niveis[atual.slug] = faixaNivel(novos); salvar(); } est = 'espera'; avistados += novos.length; contaMapa(atual && atual.slug, novos.length, 0); sujo = true; }
-      } else if (agora - tEntrada > 12000) { log((atual ? atual.nome : '?') + ': nenhum Pokémon avistado em 12 s — saindo', 'info'); est = 'espera'; sujo = true; }
-      return;
-    }
-    // espera/parado: 1) sair do mapa (Centro) quando o servidor deixar (sem combate); 2) esperar a troca de mapa liberar; 3) entrar no próximo
-    if (agora < bloqueioAte) { msg = 'Esperando o combate acabar para sair…'; return; }
-    if (cfg.centro && !noCentro) {
-      // se já estávamos no Centro, o servidor não responde ao centro.ir: sem aviso em ~2,5 s, consideramos que já saímos
-      if (tentouCentro && agora - tentouCentro > 2500 && ultAcao === 'centro.ir' && agora >= bloqueioAte) { noCentro = true; tentouCentro = 0; log('Já estava no Centro Pokémon', 'info'); return; }
-      if (mandar({ t: 'centro.ir' }, 'centro.ir')) { msg = 'Saindo do mapa…'; bloqueioAte = agora + 900; if (!tentouCentro) tentouCentro = agora; } return;
-    }
-    tentouCentro = 0;
-    if (agora < trocaLivreAt) { msg = 'Esperando a troca de mapa liberar (' + Math.ceil((trocaLivreAt - agora) / 1000) + ' s)…'; return; }
-    const h = proximoMapa(); if (!h) return;
-    mobs.clear(); confirmou = false; tPrimeiro = 0; tEntrada = agora; atual = h; visitados++;
-    if (mandar({ t: 'hunt.select', slug: h.slug }, 'hunt.select ' + h.slug)) { est = 'olhando'; noCentro = false; msg = 'Olhando ' + h.nome + '…'; sujo = true; }
-    else { idx--; visitados--; }
-  }
-  setInterval(tick, 200);
-  // "Ligar automaticamente ao se logar": liga sozinho quando o jogo está conectado e mandou a lista de mapas e o nível (cada reconexão é um novo login)
-  let wsVisto = null, autoFeito = false;
-  setInterval(() => {
-    const w = getWs(); if (w !== wsVisto) { wsVisto = w; autoFeito = false; }
-    if (!cfg.autoLigar || autoFeito || ligado || !aberto() || !hunts.length || nivel == null || !elegiveis().length) return;
-    autoFeito = true;
-    ligado = true; est = 'espera'; errosSeguidos = 0; passoExtra = 0; msg = 'Ligado.';
-    log('Shiny Hunt LIGADO automaticamente ao logar: ' + elegiveis().length + ' mapa(s) liberado(s) (nível ' + nivel + ')', 'info'); sujo = true;
-  }, 1000);
 
   // ---------- botão "Escape imediato" (igual ao do jogo) ----------
   const porTexto = (re) => { for (const b of document.querySelectorAll('button')) if (re.test((b.textContent || '').trim())) return b; return null; };
@@ -3135,41 +2907,6 @@ function definirCaptura(v) {
   }
   setInterval(() => { try { garantirEscape(); } catch (e) { /* ignora */ } }, 1500);
 
-  // ---------- painel ----------
-  function diag() {
-    return { nivel, mapas, elegiveis: elegiveis().length, chavesDoMapa: brutoAmostra ? Object.keys(brutoAmostra) : [], exemplo: brutoAmostra, primeiros: hunts.slice(0, 5), regioes: [...new Set(hunts.map((h) => h.regiao || '?'))] };
-  }
-  function emitir() {
-    sujo = false; ultEmit = Date.now();
-    const el = elegiveis(); const elSet = new Set(el);
-    window.postMessage({ ch: CH, from: 'hunt', type: 'state', state: {
-      ligado, est, msg, nivel, conectado: aberto(), atual: atual ? atual.nome : '', visitados, rodadas, shinies, cfg,
-      mapas: { total: mapas.total, elegiveis: el.length, outland: mapas.outland, semRegiao: mapas.semRegiao, semSlug: mapas.semSlug, regioes: [...new Set(el.map((h) => h.regiao))] },
-      avistados, desde, rota: el.map((h) => [h.nome, h.regiao, niveis[h.slug] || '', (mapaStats[h.slug] || {}).a || 0, (mapaStats[h.slug] || {}).s || 0]), prox: idx >= el.length ? 0 : idx, cur: el.findIndex((h) => h.slug === noMapa),
-      bloqueados: (() => { const g = {}; for (const h of hunts) { if (h.outland || elSet.has(h)) continue; const k = (h.regiao || '?') + '|' + (h.req != null ? h.req : '?'); g[k] = (g[k] || 0) + 1; } return Object.keys(g).map((k) => { const [r, n] = k.split('|'); return { r, nivel: n === '?' ? null : Number(n), qtd: g[k] }; }); })(),
-      log: logs.slice(-60)
-    } }, '*');
-  }
-  setInterval(() => { if (sujo || Date.now() - ultEmit > 2000) emitir(); }, 400);
-  window.addEventListener('message', (ev) => {
-    const m = ev.data;
-    if (ev.source !== window || !m || m.ch !== CH || m.from !== 'ui') return;
-    if (m.type === 'hello') sujo = true;
-    else if (m.type === 'ligar') {
-      if (m.value) {
-        if (!aberto()) { msg = 'Sem conexão com o jogo.'; log(msg, 'erro'); sujo = true; return; }
-        if (!elegiveis().length) { msg = hunts.length ? 'Nenhum mapa liberado para o nível da conta.' : 'O jogo ainda não mandou a lista de mapas (recarregue a página do jogo).'; log(msg, 'erro'); sujo = true; return; }
-        ligado = true; est = 'espera'; errosSeguidos = 0; passoExtra = 0; msg = 'Ligado.'; log('Shiny Hunt LIGADO: ' + elegiveis().length + ' mapa(s) liberado(s) (nível ' + nivel + '), sem Outland', 'info');
-      } else parar('Shiny Hunt desligado.');
-    } else if (m.type === 'cfg') {
-      cfg = { passoMs: Math.max(1000, Math.min(10000, Math.floor(num(m.passoMs) || PADRAO.passoMs))), olharMs: Math.max(300, Math.min(5000, Math.floor(num(m.olharMs) || PADRAO.olharMs))), parar: !!m.parar, centro: !!m.centro, autoLigar: !!m.autoLigar };
-      salvar(); sujo = true;
-    } else if (m.type === 'limpar-log') { logs = []; sujo = true; }
-    else if (m.type === 'resetar-rota') { idx = 0; if (ligado && est === 'olhando') est = 'espera'; log('Rota reiniciada do primeiro mapa', 'info'); sujo = true; salvar(); }
-    else if (m.type === 'zerar') { idx = 0; visitados = 0; rodadas = 0; avistados = 0; mapaStats = {}; desde = Date.now(); shinies = { achados: 0, capturados: 0, fugiram: 0 }; sujo = true; salvar(); }
-    else if (m.type === 'diag') { window.postMessage({ ch: CH, from: 'hunt', type: 'diag', diag: diag() }, '*'); }
-  });
-  window.__ateforpHuntDbg = { diag, hunts: () => hunts, estado: () => ({ ligado, est, atual, idx }) };
 })();
 
 /* ===== painel ===== */
@@ -3447,6 +3184,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.65", "itens": ["Removido o Shiny Hunt (botão do Shinx e cartão em PvE > Captura) e a opção de usar Beast Ball em shiny: os dados do Shiny Monitor mostraram que o jogo só revela o shiny no lançamento da bola, então não dá para achá-lo antes olhando os mapas. O botão Escape imediato continua. A caixa de ferramentas voltou a ter 3 botões em coluna (Gyarados, PvP e chave inglesa). O Shiny Monitor continua."]},
      {"v": "2.3.64", "itens": ["Renovação de anúncios: regras de anúncios que não estão mais com você (vendidos, removidos ou expirados) agora saem da lista sozinhas depois de 2 consultas seguidas sem eles, com um aviso no registro. Também há o botão Limpar vendidos para fazer isso na hora."]},
      {"v": "2.3.63", "itens": ["Renovação de anúncios: o total de renovados agora é guardado e continua depois de atualizar a página (antes voltava a 0). A lista de anúncios com renovação também ficou mais protegida: salvar uma alteração nunca apaga as outras regras já salvas e o limite subiu de 30 para 200 anúncios."]},
      {"v": "2.3.62", "itens": ["Renovação de anúncios: o card Apoiar amigo foi para baixo da lista, deixando a lista de Pokémon logo abaixo da chave de renovação. Cada Pokémon agora aparece recolhido em poucas linhas (nome, preço e tempo até a próxima renovação) e a seta ▸ abre Preço A, Preço B e intervalo. Novos botões Selecionar todos, Desmarcar todos e Expandir/Recolher todos, e um resumo no topo (quantos anúncios, quantos com renovação e a próxima). Apoiar amigo ganhou a opção Permanecer ativo ao se logar; a lista de amigos é fixa e só some se você remover."]},
@@ -3767,7 +3505,6 @@ function definirCaptura(v) {
         $('capOn').checked = !!cs.ativo;
         $('capAuto').checked = !!cs.autoLigar;
         if (root.activeElement !== $('capBolaTela')) $('capBolaTela').value = String(cs.capBolaTela || 0);
-        $('capBeastShiny').checked = Number(cs.capBolaShiny) === 5;
         $('capHud').checked = cs.capHud !== false;
         root.querySelectorAll('#hudSec input').forEach((i) => { i.checked = !cs.capHudSec || cs.capHudSec[i.dataset.hs] !== false; });
         $('capTelaInfo').textContent = cs.capSemTela ? 'Capturas feitas sem a lista da tela: ' + cs.capSemTela : '';
@@ -3834,7 +3571,6 @@ function definirCaptura(v) {
       root.querySelectorAll('#hudSec input').forEach((i) => i.addEventListener('change', () => catchCmd({ type: 'cap-hud-sec', chave: i.dataset.hs, value: i.checked })));
       $('capHud').addEventListener('change', (e) => catchCmd({ type: 'cap-hud', value: e.target.checked }));
       $('capBolaTela').addEventListener('change', (e) => catchCmd({ type: 'cap-bola', value: Number(e.target.value) }));
-      $('capBeastShiny').addEventListener('change', (e) => catchCmd({ type: 'cap-bola-shiny', value: e.target.checked ? 5 : 0 }));
       $('capAuto').addEventListener('change', (e) => catchCmd({ type: 'auto-ligar', value: e.target.checked }));
       $('capOn').addEventListener('change', (e) => catchCmd({ type: 'captura', value: e.target.checked }));
       $('estOn').addEventListener('change', (e) => catchCmd({ type: 'estoque-ativo', value: e.target.checked }));
@@ -4659,66 +4395,6 @@ function definirCaptura(v) {
         if (t === 'registro') { renderHistAba(); renderLog(); }
         if (t === 'novidades') renderNovidades();
       }
-      // ---------- Shiny Hunt (shinyhunt.js) ----------
-      let hn = null, hnLogSig = '';
-      const hnCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-hunt', from: 'ui' }, o), '*');
-      const hnEnviarCfg = () => hnCmd({ type: 'cfg', passoMs: Math.round((Number($('hnPasso').value) || 1) * 1000), olharMs: Math.round((Number($('hnOlhar').value) || 0.3) * 1000), parar: $('hnParar').checked, centro: $('hnCentro').checked, autoLigar: $('hnAuto').checked });
-      function renderHunt() {
-        if (!hn) return;
-        $('hnOn').checked = !!hn.ligado;
-        const ESTADO = { parado: 'desligado', espera: 'ligado — escolhendo o próximo mapa', olhando: 'ligado — olhando o mapa', cacando: 'ligado — SHINY! derrotando e capturando' };
-        $('hnHint').textContent = hn.ligado ? ESTADO[hn.est] || 'ligado' : (hn.msg && hn.msg !== 'Desligado.' ? hn.msg : 'desligado');
-        const m = hn.mapas;
-        $('hnInfo').textContent = !hn.conectado ? 'Sem conexão com o jogo.' : !m.total ? 'Sem a lista de mapas: recarregue o jogo (F5).' : 'Nível ' + (hn.nivel != null ? fmt(hn.nivel) : '?') + ' · ' + m.elegiveis + ' mapas liberados (sem Outland)';
-        if (root.activeElement !== $('hnPasso')) $('hnPasso').value = String((hn.cfg.passoMs || 1000) / 1000);
-        if (root.activeElement !== $('hnOlhar')) $('hnOlhar').value = String((hn.cfg.olharMs || 300) / 1000);
-        $('hnParar').checked = !!hn.cfg.parar; $('hnCentro').checked = !!hn.cfg.centro; $('hnAuto').checked = !!hn.cfg.autoLigar;
-        $('hnStats').textContent = 'Rodada ' + (hn.rodadas + 1) + ' · mapa ' + Math.min(hn.prox + (hn.cur >= 0 ? 0 : 0), (hn.rota || []).length) + ' de ' + (hn.rota || []).length + ' · avistados ' + fmt(hn.avistados || 0) + (hn.desde ? ' desde ' + new Date(hn.desde).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '') + ' · shinies ' + hn.shinies.achados + ' (capturados ' + hn.shinies.capturados + ')';
-        { // rota esperada
-          const rota = hn.rota || []; const sigR = rota.length + ':' + hn.prox + ':' + hn.cur;
-          if ($('hnRota').dataset.sig !== sigR) {
-            $('hnRota').dataset.sig = sigR; $('hnRota').textContent = '';
-            $('hnRotaResumo').textContent = rota.length + ' mapas · próximo: ' + (rota.length ? rota[hn.prox][0] : '—');
-            rota.forEach(([nome, r, nv, av, sh], i) => { const cls = i === hn.cur ? 'atual' : i === hn.prox ? 'prox' : i < hn.prox ? 'feito' : 'falta'; $('hnRota').append(el('div', { className: 'rt ' + cls, textContent: (i + 1) + '. ' + nome + ' · ' + (r || '?') + (nv ? ' · Nv ' + nv : '') + (av ? ' · ' + fmt(av) + ' avistados' + ' · ✨ ' + (sh || 0) : '') })); });
-            const a = $('hnRota').querySelector('.atual,.prox'); if (a && !$('hnRota').dataset.rolou) { $('hnRota').dataset.rolou = '1'; $('hnRota').scrollTop = Math.max(0, a.offsetTop - 60); }
-          }
-        }
-        const box = $('hnLog'); const lg = hn.log || []; const sig = lg.length + ':' + (lg.length ? lg[lg.length - 1].t : 0);
-        if (box.dataset.sig !== sig) {
-          box.dataset.sig = sig; const fim = box.scrollTop + box.clientHeight >= box.scrollHeight - 8; box.textContent = '';
-          for (const l of lg) box.append(el('div', { className: l.lvl }, el('time', { textContent: new Date(l.t).toLocaleTimeString('pt-BR') }), l.msg));
-          if (!lg.length) box.append(el('div', { className: 'mut', textContent: 'Sem registros ainda.' }));
-          if (fim) box.scrollTop = box.scrollHeight;
-        }
-      }
-      async function copiarTextoHunt(txt, aviso) {
-        let ok = false;
-        try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) { try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e2) { ok = false; } }
-        $('hnInfo').textContent = ok ? aviso : 'Não consegui copiar automaticamente.';
-      }
-      window.addEventListener('message', (ev) => {
-        const m = ev.data;
-        if (ev.source !== window || !m || m.ch !== 'ateforp-hunt' || m.from !== 'hunt') return;
-        if (m.type === 'state') { hn = m.state; renderHunt(); listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } }); }
-        else if (m.type === 'diag') copiarTextoHunt(JSON.stringify(m.diag, null, 1), 'Diagnóstico dos mapas copiado. Cole na conversa.');
-      });
-      $('hnOn').addEventListener('change', async (e) => {
-        const on = e.target.checked;
-        if (on) {
-          e.target.checked = false;
-          const ok = await confirmar('O Shiny Hunt vai ENTRAR E SAIR dos mapas liberados na sua conta automaticamente, um por vez, até achar um shiny. Seu personagem sai do mapa em que está agora. Deixe a Auto Captura ligada para capturar. Pode desligar a qualquer momento.', 'Ligar Shiny Hunt', 'Ligar');
-          if (!ok) return;
-        }
-        hnCmd({ type: 'ligar', value: on });
-      });
-      for (const id of ['hnPasso', 'hnOlhar', 'hnParar', 'hnCentro', 'hnAuto']) $(id).addEventListener('change', hnEnviarCfg);
-      $('hnRotaCopiar').addEventListener('click', () => copiarTextoHunt(((hn && hn.rota) || []).map(([n, r], i) => (i + 1) + '. ' + n + ' (' + r + ')').join('\n'), 'Rota copiada.'));
-      $('hnRotaReset').addEventListener('click', async () => { if (await confirmar('Reiniciar a rota do Shiny Hunt a partir do primeiro mapa?', 'Resetar rota', 'Resetar')) hnCmd({ type: 'resetar-rota' }); });
-      $('hnZerar').addEventListener('click', () => hnCmd({ type: 'zerar' }));
-      $('hnLogLimpar').addEventListener('click', () => hnCmd({ type: 'limpar-log' }));
-      $('hnLogCopiar').addEventListener('click', () => copiarTextoHunt(((hn && hn.log) || []).map((l) => new Date(l.t).toLocaleTimeString('pt-BR') + ' [' + l.lvl + '] ' + l.msg).join('\n'), 'Registro copiado.'));
-      hnCmd({ type: 'hello' });
-    
       // ---------- Shiny Monitor (shinymon.js) ----------
       let sm = null;
       const smCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-shiny', from: 'ui' }, o), '*');
@@ -4879,8 +4555,6 @@ function definirCaptura(v) {
           if (vd && vd.ativo) l.push('venda de Pokémon');
           return l;
         },
-        shiny: () => !!(hn && hn.ligado),
-        setShiny: (v) => hnCmd({ type: 'ligar', value: !!v }),
         onChange: (f) => listeners.push(f)
       };
     }
@@ -4983,11 +4657,6 @@ function definirCaptura(v) {
                 <span class="lbl"><b>Bola quando a tela do jogo está no modo Economia/Ultra</b><small>nesses modos a lista de caídos some e a captura é feita direto; escolha a bola (sem estoque, usa a primeira que tiver)</small></span>
                 <select id="capBolaTela"><option value="0">Automática (como o jogo)</option><option value="1">Poke Ball</option><option value="2">Great Ball</option><option value="3">Super Ball</option><option value="4">Ultra Ball</option></select>
               </label>
-              <label class="switch">
-                <input type="checkbox" id="capBeastShiny">
-                <span class="slider"></span>
-                <span class="lbl"><b>Usar Beast Ball para capturar shiny</b><small>desligado por padrão. Ligado: quando um Pokémon shiny cai, a Beast Ball é lançada nele (uma única vez, pois se falhar o shiny foge). Só usa as que você já tem; não compra. Sem estoque, usa a bola normal. Os Pokémon comuns não mudam.</small></span>
-              </label>
               <div class="mut" id="capTelaInfo"></div>
               <label class="switch">
                 <input type="checkbox" id="capHud">
@@ -5000,32 +4669,6 @@ function definirCaptura(v) {
                 <label><input type="checkbox" data-hs="pvp"> PvP</label>
                 <label><input type="checkbox" data-hs="compras"> Compras</label>
               </div>
-            </div>
-                    <div class="card">
-              <h2>SHINY HUNT <small>beta</small></h2>
-              <label class="switch">
-                <input type="checkbox" id="hnOn">
-                <span class="slider"></span>
-                <span class="lbl"><b>Caçar shiny nos mapas</b><small id="hnHint">desligado</small></span>
-              </label>
-              <div class="mut" id="hnInfo"></div>
-              <div class="fld"><label for="hnPasso">Intervalo mínimo entre ações (s)</label><input id="hnPasso" type="number" min="1" max="10" step="0.5" value="1"></div>
-              <div class="fld"><label for="hnOlhar">Tempo olhando cada mapa (s)</label><input id="hnOlhar" type="number" min="0.3" max="5" step="0.1" value="0.3"></div>
-              <label class="switch">
-                <input type="checkbox" id="hnAuto">
-                <span class="slider"></span>
-                <span class="lbl"><b>Ligar automaticamente ao se logar</b><small>desmarcado: o Shiny Hunt sempre começa desligado quando você entra no jogo</small></span>
-              </label>
-              <div class="fld"><label><input id="hnParar" type="checkbox"> parar depois de resolver um shiny</label></div>
-              <div class="fld"><label><input id="hnCentro" type="checkbox"> passar pelo Centro Pokémon entre os mapas</label><small class="mut">Costuma ser um pouco mais rápido (cerca de 1 a 2 s por mapa) e mais constante, porque sai do mapa antes de o herói começar a lutar. Sem o Centro, a troca direta às vezes é recusada por combate e espera um pouco. O jogo só deixa trocar de mapa a cada ~10 s nos dois casos.</small></div>
-              <div class="mut" id="hnStats"></div>
-              <details class="rotabox"><summary>Rota esperada</summary>
-                <div class="mut" id="hnRotaResumo"></div>
-                <div id="hnRota" class="rota"></div>
-                <div class="btns"><button id="hnRotaReset" class="icon">Resetar rota</button><button id="hnRotaCopiar" class="link">copiar</button><button id="hnZerar" class="link">zerar contagens</button></div>
-              </details>
-              <h2>REGISTRO <button id="hnLogCopiar" class="link">copiar</button> <button id="hnLogLimpar" class="link">limpar</button></h2>
-              <div id="hnLog" class="log"></div>
             </div>
             </div>
             <div class="subp" data-g="pve" data-p="venda" hidden>
@@ -5526,16 +5169,12 @@ function definirCaptura(v) {
     .ate-dock .at-btn:hover { filter: brightness(1.12); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(6,22,48,.45), inset 0 0 0 1px #8fd0ff, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 18px rgba(110,200,255,.8); }
     .ate-dock .at-btn:active { transform: translateY(1px); }
     .ate-dock .at-gy { width: 56px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; background: radial-gradient(circle at 50% 35%, #1d3a63, #0b1b33); }
-    .ate-dock .at-gy:not(.at-sh):not(.at-open) img { object-fit: contain; }
-    .ate-dock .at-gy:not(.at-sh):not(.at-open) img { height: 34px !important; max-width: 50px !important; }
-    .ate-dock .at-sh img { height: 32px; width: auto; max-width: 48px; pointer-events: none; image-rendering: auto; }
-    .ate-dock .at-sh.sh-on img { animation: ate-brilho 1.8s ease-in-out infinite; }
-    .ate-dock .at-sh.sh-on { box-shadow: inset 0 0 0 1px #ff7b85, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 12px rgba(230,70,80,.65); }
-    .ate-dock .at-sh.sh-on img { filter: drop-shadow(0 0 3px rgba(255,110,120,.8)); }
+    .ate-dock .at-gy:not(.at-open) img { object-fit: contain; }
+    .ate-dock .at-gy:not(.at-open) img { height: 34px !important; max-width: 50px !important; }
     @keyframes ate-brilho { 0%, 100% { filter: drop-shadow(0 0 1px rgba(255,220,120,.4)) brightness(1); } 50% { filter: drop-shadow(0 0 7px rgba(255,225,120,.95)) brightness(1.18); } }
     .ate-dock .at-open.on { box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(6,22,48,.45), inset 0 0 0 1px #ffd166, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 14px rgba(255,209,102,.6); }
     /* caixa de ferramentas: a cor da borda mostra a conexão (verde = conectado, amarelo = aguardando, vermelho = sem conexão) */
-    .ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: repeat(2, auto); align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
+    .ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: auto; align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
       margin: 16px auto 6px; padding: 9px 12px; border: 2px solid var(--tb); border-radius: 12px; background: linear-gradient(180deg, #14263f 0%, #0b1627 100%);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px #0b1b33, 0 0 12px color-mix(in srgb, var(--tb) 55%, transparent); transition: border-color .25s, box-shadow .25s; }
     .ate-dock.toolbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 30px; height: 10px; transform: translateX(-50%); box-sizing: border-box;
@@ -5555,7 +5194,7 @@ function definirCaptura(v) {
         return pvpIconSvg(on);
       };
       const pvpIconSvg = (on) => { const d = new DOMParser().parseFromString(pvpSvg(on), 'image/svg+xml'); return document.importNode(d.documentElement, true); };
-      let pvBtn = null, pvShown = null, shBtn = null, shShown = null;
+      let pvBtn = null, pvShown = null;
     
       const toolSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" style="pointer-events:none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#cfe3ff" stroke="#14202e" stroke-width="1.5" stroke-linejoin="round"/></svg>';
       const toolIcon = () => { const d = new DOMParser().parseFromString(toolSvg, 'image/svg+xml'); return document.importNode(d.documentElement, true); };
@@ -5575,11 +5214,6 @@ function definirCaptura(v) {
         pvBtn.className = 'at-btn at-gy';
         pvBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.setPvp(!api.pvp()); });
     
-        shBtn = document.createElement('button');
-        shBtn.type = 'button';
-        shBtn.className = 'at-btn at-gy at-sh';
-        shBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); api.setShiny(!api.shiny()); });
-    
         openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'at-btn at-gy at-open';
@@ -5587,7 +5221,7 @@ function definirCaptura(v) {
         openBtn.append(toolIcon());
         openBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(); });
     
-        wrap.append(gyBtn, shBtn, pvBtn, openBtn);
+        wrap.append(gyBtn, pvBtn, openBtn);
         syncDock(true);
       }
     
@@ -5615,23 +5249,13 @@ function definirCaptura(v) {
           const nv = pvpIcon(pon);
           if (old) pvBtn.replaceChild(nv, old); else pvBtn.appendChild(nv);
         }
-        const son = api.shiny();
-        if (force || shShown !== son) {
-          shShown = son;
-          shBtn.title = son ? 'Shiny Hunt LIGADO - Luxio brilhando (clique para desligar)' : 'Shiny Hunt DESLIGADO - Shinx (clique para ligar)';
-          shBtn.classList.toggle('sh-on', son);
-          shBtn.style.borderColor = son ? '#5a1a1f' : '#0b1b33';
-          shBtn.textContent = '';
-          const im = document.createElement('img'); im.src = son ? window.__ATE.shinx.on : window.__ATE.shinx.off; im.alt = son ? 'Luxio' : 'Shinx'; im.draggable = false;
-          shBtn.append(im);
-        }
         // borda da caixa: verde se o jogo está online (conectado), vermelho se não
         const online = api.conectado();
         wrap.style.setProperty('--tb', online ? '#6fd08a' : '#ff4d4f');
         wrap.title = online ? 'Jogo conectado' : 'Jogo sem conexão';
         // chave inglesa: verde / amarelo / vermelho (a regra do status da extensão)
         const st = host.dataset.status || 'off';
-        // chave inglesa: vermelha só quando conectado E há alguma funcionalidade ativa além de PvP, Auto Captura e Shiny Hunt; senão verde
+        // chave inglesa: vermelha só quando conectado E há alguma funcionalidade ativa além de PvP e Auto Captura; senão verde
         const extras = api.outrasAtivas();
         const cor = st === 'warn' || !online ? '#ffd166' : extras.length ? '#ff4d4f' : '#6fd08a';
         openBtn.style.borderColor = cor;
@@ -5640,7 +5264,7 @@ function definirCaptura(v) {
         openBtn.title = [
           'PokeIdle Tools by Ateforp — clique para abrir ou fechar o painel',
           '',
-          'PvE: reposição de itens, captura (Auto Captura), Shiny Hunt e venda de Pokémon',
+          'PvE: reposição de itens, captura (Auto Captura) e venda de Pokémon',
           'PvP: PvP automático e histórico',
           'Mercado RMT: compra de itens, compra e renovação de Pokémon (Consulta e Compra Imediata)',
           'Histórico: Compras (itens e Pokémon, tentativas e registro das regras) e Logs (conexão, Shiny Monitor e registros)',

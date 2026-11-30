@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## v2.3.65
+- Removidos Shiny Hunt e a opção de Beast Ball para shiny (o shiny só é revelado ao lançar a bola). Escape imediato e Shiny Monitor continuam.
+
 ## v2.3.64
 - Renovação: limpa regras de anúncios que não são mais seus (automático após 2 consultas + botão Limpar vendidos).
 
