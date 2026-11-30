@@ -136,6 +136,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
 .agf input { width: 100%; box-sizing: border-box; }
 .agf input.pend { border-color: var(--bad); }
+.agf input.trava { opacity: .75; cursor: not-allowed; } .agacao { display: flex; gap: 8px; } .agacao .ok { border-color: var(--ok); } .agcont { font-weight: 700; color: #ffc02e; } #dlgM { white-space: pre-line; }
 .chk { display: flex !important; align-items: center; gap: 8px; text-align: left; } .chk input { margin: 0; flex: 0 0 auto; }
 
 .card.master { gap: 10px; }

@@ -663,10 +663,12 @@ function createUI(root) {
   const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
   let rnCarga = null, rnFeito = 0;
   // ---------- Agendamento (rmtpoke.js) ----------
-  let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '';
+  let agCol = null, agColFeito = 0, agFilaSig = '', agEstSig = '', agDispSig = '';
   const agCmd = (o) => rpCmd(o);
   const agNum = (v) => Math.floor(parseNum(v)) || 0;
-  const agFoco = () => { const a = root.activeElement; return !!(a && a.tagName === 'INPUT' && a.closest && a.closest('#agFila')); }; // só campo de digitação conta (o botão remover também fica dentro da fila)
+  const agFocoInfo = () => { const e = root.activeElement; if (!e || e.tagName !== 'INPUT' || !e.closest || !e.closest('#agFila') || !e.dataset.pid) return null; return { pid: e.dataset.pid, k: e.dataset.k, valor: e.value, ini: e.selectionStart, fim: e.selectionEnd }; };
+  const agContagem = (ate) => 'anunciando em ' + Math.max(0, Math.ceil((ate - Date.now()) / 1000)) + 's…';
+  setInterval(() => root.querySelectorAll('.agcont').forEach((c) => { c.textContent = agContagem(Number(c.dataset.ate)); }), 1000);
   const fmt3 = (v) => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   // Cores dos selos = as do jogo: 5 degraus (cinza, verde, azul, roxo, dourado) com os mesmos cortes de P, IV, Q e N.
   const AG_BANDAS_Q = [[0.8, 0.9, 5], [0.9, 1.0, 5], [1.0, 1.1, 34.03846], [1.1, 1.2, 20], [1.2, 1.3, 10], [1.3, 1.4, 10], [1.4, 1.5, 10], [1.5, 1.6, 5], [1.7, 1.8, 0.67308], [1.8, 1.8, 0.28846]];
@@ -686,7 +688,7 @@ function createUI(root) {
     const pend = a.fila.filter((x) => x.estado === 'fila').length;
     $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
     if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
-    $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false;
+    $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false; if (document.activeElement !== $('agEspera') && root.activeElement !== $('agEspera')) $('agEspera').value = String(a.espera || 60);
     { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
     // pokémon disponíveis: o módulo manda só as linhas que cabem na tela (filtro e limite feitos lá) e só quando esta tela está aberta
     const q = $('agBusca').value.trim().toLowerCase();
@@ -705,10 +707,12 @@ function createUI(root) {
       if (agCol && agCol.n > lista.length) frag.append(el('div', { className: 'mut', textContent: 'Mostrando ' + lista.length + ' de ' + agCol.n + '. Use o filtro por nome para achar os outros.' }));
       box.textContent = ''; box.append(frag);
     }
-    // pendentes (editáveis) e anunciados (só leitura), cada Pokémon com os seus preços
-    const fsig = JSON.stringify(a.fila);
-    if (fsig !== agFilaSig && !agFoco()) { // nunca recria a fila enquanto você digita num campo dela (nem com "force", que vem da lista de aptos)
-      agFilaSig = fsig; const box = $('agFila'), feitos = $('agFeitos'); box.textContent = ''; feitos.textContent = '';
+    // pendentes (rascunho -> liberado -> contagem -> anunciado) e anunciados (só leitura)
+    const sigE = a.fila.map((x) => x.pid + ':' + x.estado + ':' + (x.pronto ? 1 : 0) + ':' + (x.msg || '')).join('|') + '#' + (a.armado ? a.armado.pid : '') + '#' + (a.voo || 0) + '#' + (a.ativo ? 1 : 0);
+    const sigV = JSON.stringify(a.fila) + sigE;
+    const foco = agFocoInfo();
+    if (sigV !== agFilaSig && (!foco || sigE !== agEstSig)) { // com o cursor num campo só redesenho se mudou o ESTADO de algum item (ex.: foi anunciado); digitando valores, não mexo
+      agFilaSig = sigV; agEstSig = sigE; const box = $('agFila'), feitos = $('agFeitos'); box.textContent = ''; feitos.textContent = '';
       const pendentes = a.fila.filter((x) => x.estado !== 'postado'), anunciados = a.fila.filter((x) => x.estado === 'postado').reverse();
       $('agFilaN').textContent = '(' + pendentes.length + ')'; $('agFeitosN').textContent = '(' + anunciados.length + ')';
       if (!pendentes.length) box.append(el('div', { className: 'mut', textContent: 'Nenhum Pokémon pendente. Use "+ Adicionar" na lista acima.' }));
@@ -720,25 +724,44 @@ function createUI(root) {
           el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh))));
       }
       for (const x of pendentes) {
+        const voo = a.voo === x.pid, armado = !!(a.armado && a.armado.pid === x.pid), trava = !!x.pronto || voo, recusado = x.estado === 'recusado';
         const campo = (k, ph) => {
           const i = el('input', { type: 'text', placeholder: ph, value: x[k] ? (k === 'intervaloMin' ? String(x[k]) : fmt(x[k])) : '' });
+          i.dataset.pid = String(x.pid); i.dataset.k = k;
+          if (trava) { i.readOnly = true; i.className = 'trava'; }
           if (k !== 'intervaloMin') dinheiroAoDigitar(i);
-          if (k === 'preco' && !(x.preco >= 2)) i.className = 'pend';
+          if (k === 'preco' && !(x.preco >= 2) && !trava) i.className = 'pend';
           i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } }));
           return i;
         };
-        const semPreco = x.estado === 'fila' && !(x.preco >= 2);
-        box.append(el('div', { className: 'agit ' + (x.estado === 'recusado' ? 'bad' : 'pen') },
+        const status = recusado ? 'recusado: ' + x.msg : voo ? 'enviado ao jogo, aguardando confirmação…' : armado ? null : x.pronto ? (a.ativo ? 'liberado · aguardando vaga' : 'liberado · agendamento desligado') : 'rascunho · não será anunciado até você liberar';
+        const cont = el('span', { className: 'agcont' }); if (armado) { cont.dataset.ate = String(a.armado.ate); cont.textContent = agContagem(a.armado.ate); }
+        const acao = recusado ? el('button', { className: 'icon', textContent: 'Tentar de novo (volta a rascunho)', onclick: () => agCmd({ type: 'agenda-retry', pid: x.pid }) })
+          : voo ? null
+          : armado ? el('button', { className: 'icon', textContent: 'Cancelar anúncio', onclick: () => agCmd({ type: 'agenda-pronto', pid: x.pid, value: false }) })
+          : x.pronto ? el('button', { className: 'icon', textContent: 'Editar (volta a rascunho)', onclick: () => agCmd({ type: 'agenda-pronto', pid: x.pid, value: false }) })
+          : el('button', { className: 'icon ok', textContent: '✓ Liberar para anunciar', disabled: !(x.preco >= 2), title: x.preco >= 2 ? 'Confirma o preço e libera este Pokémon para ser anunciado quando houver vaga' : 'Defina o preço inicial primeiro', onclick: () => agLiberar(x, a) });
+        box.append(el('div', { className: 'agit ' + (recusado ? 'bad' : 'pen') },
           el('div', { className: 'agh' },
             el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }),
             el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
             el('b', { textContent: x.nome }),
-            el('span', { className: 'mut', textContent: x.estado === 'recusado' ? 'recusado: ' + x.msg : semPreco ? 'defina o preço inicial' : 'aguardando vaga' }),
-            el('button', { className: 'link rm', textContent: 'remover', onclick: (ev) => { const cartao = ev.currentTarget.closest('.agit'); if (cartao) cartao.remove(); if (rp && rp.agenda) { rp.agenda.fila = rp.agenda.fila.filter((y) => y.pid !== x.pid); agFilaSig = JSON.stringify(rp.agenda.fila); } agCmd({ type: 'agenda-remover', pid: x.pid }); } })),
+            armado ? cont : el('span', { className: 'mut', textContent: status }),
+            voo ? null : el('button', { className: 'link rm', textContent: 'remover', onclick: (ev) => { const cartao = ev.currentTarget.closest('.agit'); if (cartao) cartao.remove(); if (rp && rp.agenda) { rp.agenda.fila = rp.agenda.fila.filter((y) => y.pid !== x.pid); agFilaSig = JSON.stringify(rp.agenda.fila); } agCmd({ type: 'agenda-remover', pid: x.pid }); } })),
           el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh)),
-          el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30')))));
+          el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30'))),
+          acao ? el('div', { className: 'agacao' }, acao) : null));
       }
+      if (foco) { const n = box.querySelector('input[data-pid="' + foco.pid + '"][data-k="' + foco.k + '"]'); if (n && !n.readOnly) { n.value = foco.valor; n.focus(); try { n.setSelectionRange(foco.ini, foco.fim); } catch (e) { /* ignora */ } } }
     }
+  }
+  const agHumano = (n) => n >= 1e9 ? (n / 1e9).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) + ' bilhões' : n >= 1e6 ? (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) + ' milhões' : n >= 1e3 ? (n / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) + ' mil' : String(n);
+  async function agLiberar(x, a) {
+    const dias = a.dias || 7, taxa = Number(a.taxaDia) || 0;
+    const ren = x.a >= 2 && x.b >= 2 ? '\nRenovação automática depois: A ' + fmt(x.a) + ' / B ' + fmt(x.b) + ', a cada ' + x.intervaloMin + ' min.' : '\nSem renovação automática (A e B em branco).';
+    const aviso = x.preco < 1000000 ? '\n⚠ Esse preço parece baixo. Confira os zeros antes de liberar.' : '';
+    const ok = await confirmar('Anunciar ' + x.nome + ' por ' + fmt(x.preco) + ' coins (' + agHumano(x.preco) + ') durante ' + dias + ' dia(s)?' + (taxa ? '\nPensão do jogo: ' + fmt(taxa * dias) + ' coins, que não volta se cancelar depois de anunciado.' : '') + ren + aviso + '\n\nQuando houver vaga e o agendamento estiver ligado, a extensão avisa e espera ' + (a.espera || 60) + 's antes de enviar; dá para cancelar nesse intervalo.', 'Liberar para anunciar', 'Liberar');
+    if (ok) agCmd({ type: 'agenda-pronto', pid: x.pid, value: true });
   }
   $('agOn').addEventListener('change', async (e) => {
     const on = e.target.checked;
@@ -749,8 +772,8 @@ function createUI(root) {
     }
     agCmd({ type: 'agenda-ativo', value: on });
   });
-  const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked, permanece: $('agPerm').checked });
-  $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
+  const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, espera: Number($('agEspera').value) || 60, renovarAoPostar: $('agRenov').checked, permanece: $('agPerm').checked });
+  $('agDias').addEventListener('change', agCfg); $('agEspera').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
   $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }); });
   let agBuscaT = 0; $('agBusca').addEventListener('input', () => { clearTimeout(agBuscaT); agBuscaT = setTimeout(() => agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }), 250); });
   $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));

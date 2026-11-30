@@ -35,7 +35,7 @@
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, espera: 60, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -71,11 +71,12 @@
     const fila = [];
     for (const x of Array.isArray(a.fila) ? a.fila : []) {
       const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
-      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), pronto: x.pronto ? 1 : 0, iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
-    return { ativo: !!a.ativo, dias: dias >= 1 && dias <= 30 ? dias : 7, renovarAoPostar: a.renovarAoPostar !== false, permanece: a.permanece !== false, fila };
+    const esp = i(a.espera);
+    return { ativo: !!a.ativo, dias: dias >= 1 && dias <= 30 ? dias : 7, espera: esp >= 5 && esp <= 600 ? esp : 60, renovarAoPostar: a.renovarAoPostar !== false, permanece: a.permanece !== false, fila };
   }
   function normApoiar(a) {
     a = a || {};
@@ -424,7 +425,7 @@
   // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
   // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
   if (!cfg.agenda.permanece) cfg.agenda.ativo = false; // sem "permanecer ativo": ao logar começa desligado (a fila continua salva)
-  const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  const ag = { armado: null, colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
   ag.pk = new Map(); ag.visAte = 0; ag.ultCol = 0; ag.colSuja = false; ag.busca = ''; ag.limite = 150; ag.sigCol = '';
@@ -490,26 +491,34 @@
     log('Agendamento: o jogo recusou anunciar ' + f.nome + ': ' + f.msg, 'erro'); sujo = true; return true;
   }
   function agTick() {
-    if (!cfg.agenda.ativo || !lider) return;
-    const ws = getWs(); if (!ws || ws.readyState !== 1) { ag.msg = 'Sem conexão com o jogo.'; return; }
+    if (!cfg.agenda.ativo || !lider) { ag.armado = null; return; }
+    const ws = getWs(); if (!ws || ws.readyState !== 1) { ag.armado = null; ag.msg = 'Sem conexão com o jogo.'; return; }
     const pend = cfg.agenda.fila.filter((x) => x.estado === 'fila');
     if (ag.voo) {
       agResolverMeus();
-      if (ag.voo && Date.now() - ag.voo.em > 15000) { const f = ag.voo.item; ag.voo = null; f.tent++; if (f.tent >= 2) { f.estado = 'recusado'; f.msg = 'sem confirmação do jogo'; log('Agendamento: sem confirmação para ' + f.nome + ' (não vou tentar de novo)', 'erro'); } else log('Agendamento: sem confirmação para ' + f.nome + ', vou conferir de novo', 'info'); salvar(); sujo = true; }
+      if (ag.voo && Date.now() - ag.voo.em > 15000) { const f = ag.voo.item; ag.voo = null; f.tent++; f.pronto = 0; if (f.tent >= 2) { f.estado = 'recusado'; f.msg = 'sem confirmação do jogo'; log('Agendamento: sem confirmação para ' + f.nome + ' (não vou tentar de novo)', 'erro'); } else log('Agendamento: sem confirmação para ' + f.nome + ', vou conferir de novo', 'info'); salvar(); sujo = true; }
       else if (ag.voo && Date.now() - ren.em >= 2500 && !ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } }
       return;
     }
-    if (!pend.length) { ag.msg = 'Fila vazia.'; return; }
+    if (!pend.length) { ag.armado = null; ag.msg = 'Fila vazia.'; return; }
     const stale = Date.now() - ren.em > 45000;
     if (stale || !ren.meus) { if (!ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } ag.msg = 'Conferindo seus anúncios…'; return; }
     if (ren.pend && Date.now() - ren.pend > 12000) ren.pend = 0;
     const n = ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length;
-    if (n >= ag.max) { ag.msg = n + ' de ' + ag.max + ' anúncios: sem vaga, aguardando.'; return; }
+    if (n >= ag.max) { ag.armado = null; ag.msg = n + ' de ' + ag.max + ' anúncios: sem vaga, aguardando.'; return; }
     if (Date.now() < ag.pausaAte) { ag.msg = 'Pausa curta depois de uma recusa.'; return; }
     if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) return;
-    const prontos = pend.filter((x) => x.preco >= 2);
-    if (!prontos.length) { ag.msg = 'Defina o preço inicial dos Pokémon da fila.'; return; }
+    // só anuncia o que VOCÊ liberou (botão "Liberar para anunciar"); rascunho nunca é enviado
+    const prontos = pend.filter((x) => x.pronto && x.preco >= 2);
+    if (!prontos.length) { ag.armado = null; ag.msg = pend.length ? 'Nenhum Pokémon liberado: confirme o preço e clique em "Liberar para anunciar".' : 'Fila vazia.'; return; }
     const f = prontos[0];
+    // aviso de segurança: com vaga e um Pokémon liberado, espera alguns segundos (cancelável na tela) antes de enviar
+    if (!ag.armado || ag.armado.pid !== f.pid) {
+      ag.armado = { pid: f.pid, ate: Date.now() + cfg.agenda.espera * 1000 };
+      log('Agendamento: vou anunciar ' + f.nome + ' por ' + fmtN(f.preco) + ' em ' + cfg.agenda.espera + 's (dá para cancelar na tela)', 'info'); sujo = true; return;
+    }
+    if (Date.now() < ag.armado.ate) { ag.msg = 'Anunciando ' + f.nome + ' em ' + Math.ceil((ag.armado.ate - Date.now()) / 1000) + 's…'; return; }
+    ag.armado = null;
     if (!ag.colecao.some((p) => p.id === f.pid)) { f.estado = 'recusado'; f.msg = 'não está mais na sua coleção'; salvar(); log('Agendamento: ' + f.nome + ' não está mais na coleção; pulado', 'erro'); sujo = true; return; }
     if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: 'gold', dias: cfg.agenda.dias })) {
       marcarReq(); ag.voo = { item: f, em: Date.now() }; ren.em = 0; ag.msg = 'Anunciando ' + f.nome + '…';
@@ -734,7 +743,7 @@
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
-        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, permanece: cfg.agenda.permanece, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, permanece: cfg.agenda.permanece, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, espera: cfg.agenda.espera, armado: ag.armado, voo: ag.voo ? ag.voo.item.pid : 0, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg: cfgParaTela(), msg: S.msg, stats: S,
@@ -796,13 +805,15 @@
     else if (m.type === 'ren-ativo') { ren.ativo = !!m.value; cfg.renAtivo = ren.ativo; salvar(); ren.msg = ren.ativo ? 'Ligada.' : 'Desligada.'; if (ren.ativo) { ren.forcar = true; cfg.renova.forEach((r) => { r.sumiu = false; }); } log(ren.ativo ? 'Renovação automática LIGADA (' + cfg.renova.filter(renValida).length + ' anúncio(s))' : 'Renovação automática desligada', 'info'); sujo = true; }
     else if (m.type === 'ren-carregar') { ren.forcar = true; ren.em = 0; if (!ren.ativo) { const ws = getWs(); if (ws && ws.readyState === 1 && podeConsultar(true) && enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } sujo = true; }
     else if (m.type === 'agenda-ativo') { cfg.agenda.ativo = !!m.value; ag.voo = null; ag.pausaAte = 0; if (cfg.agenda.ativo) { ren.em = 0; for (const x of cfg.agenda.fila) if (x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; } } salvar(); log(cfg.agenda.ativo ? 'Agendamento LIGADO (' + cfg.agenda.fila.filter((x) => x.estado === 'fila').length + ' na fila, ' + cfg.agenda.dias + ' dia(s) por anúncio)' : 'Agendamento desligado', 'info'); sujo = true; }
-    else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, renovarAoPostar: m.renovarAoPostar, permanece: m.permanece })); cfg.agenda.dias = n.dias; cfg.agenda.permanece = n.permanece; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
+    else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, espera: m.espera, renovarAoPostar: m.renovarAoPostar, permanece: m.permanece })); cfg.agenda.dias = n.dias; cfg.agenda.espera = n.espera; cfg.agenda.permanece = n.permanece; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
     else if (m.type === 'agenda-add') {
       const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
-      for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; n.iv = c.iv; n.q = c.q; n.n = c.nota; n.p = c.potencia; n.sh = c.shiny ? 1 : 0; cfg.agenda.fila.push(n); }
+      for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.pronto = 0; n.level = c.level; n.iv = c.iv; n.q = c.q; n.n = c.nota; n.p = c.potencia; n.sh = c.shiny ? 1 : 0; cfg.agenda.fila.push(n); }
       cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true;
     }
-    else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent }); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent, pronto: 0 }); if (ag.armado && ag.armado.pid === x.pid) ag.armado = null; salvar(); sujo = true; } }
+    else if (m.type === 'agenda-retry') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; x.pronto = 0; salvar(); sujo = true; } }
+    else if (m.type === 'agenda-pronto') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'fila') { x.pronto = m.value && x.preco >= 2 ? 1 : 0; if (!x.pronto && ag.armado && ag.armado.pid === x.pid) { ag.armado = null; log('Agendamento: ' + x.nome + ' voltou para rascunho (anúncio cancelado antes de enviar)', 'info'); } else if (x.pronto) log('Agendamento: ' + x.nome + ' liberado para anunciar por ' + fmtN(x.preco) + ' (aguarda vaga)', 'info'); salvar(); sujo = true; } }
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && cfg.agenda.fila[k2].estado === 'postado') k2 += d; /* pula os já anunciados */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
