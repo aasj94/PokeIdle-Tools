@@ -132,7 +132,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .agst i.t4 { --s: #be66ff; --l: #ebcaff; --e: #5c13a8; --h: 0 0 7px #be66ff99; }
 .agst i.t5 { --s: #ffc02e; --l: #fff0b4; --e: #9a6210; --h: 0 0 7px #ffc02e66; }
 .agst i.sh { --s: #ff9fe0; --l: #ffd6f3; --e: #a8338a; }
-.agf { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 6px; }
+.agf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; } .agit.fila { border-color: #4a7bd0; gap: 3px; padding: 6px 10px; } .agpreco { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; } .agpreco label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); } .agit details summary { cursor: pointer; font-size: 11px; color: var(--mut); }
 .agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
 .agf input { width: 100%; box-sizing: border-box; }
 .agf input.pend { border-color: var(--bad); }

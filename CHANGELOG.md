@@ -1,3 +1,6 @@
+## 2.3.74
+- Agendamento reorganizado em três etapas: Pendentes (o que você está preenchendo), Em fila (pronto, aguardando vaga) e Anunciados. Em Pendentes você define o preço inicial e, se quiser, a renovação automática (A, B e intervalo, recolhida por padrão); o botão ✓ Enviar para a fila é a única confirmação, sem janela. Em fila o item fica compacto (Pokémon, nível, P/IV/Q/N e preço inicial) e, quando há vaga, mostra a contagem regressiva configurável (padrão 30 s) com botão cancelar, que devolve o item a Pendentes. Itens antigos já liberados aparecem em Em fila.
+
 ## 2.3.73
 - Agendamento mais seguro. Um Pokémon só é anunciado depois que você clica em Liberar para anunciar e confirma o diálogo (que mostra o preço por extenso, a pensão e a renovação). Enquanto está em rascunho, mesmo com preço preenchido e vaga livre, nunca é enviado; qualquer edição volta o item a rascunho. Com vaga e um Pokémon liberado, há uma contagem regressiva configurável (padrão 60 s, mínimo 5 s) com botão Cancelar anúncio antes de enviar. Itens antigos da fila voltam como rascunho e precisam ser liberados de novo. Corrigido: o card de um Pokémon anunciado agora sai de Pendentes e vai para Anunciados mesmo com o cursor em um campo da fila, sem perder o que você estava digitando. Itens recusados têm o botão Tentar de novo.
 

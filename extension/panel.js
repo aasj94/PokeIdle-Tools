@@ -345,7 +345,7 @@
             </div>
             <div class="row inline"><label class="switch"><input id="agOn" type="checkbox"><span class="slider"></span></label> <span id="agInfo" class="mut"></span></div>
             <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label> <span id="agCusto" class="mut"></span></div>
-            <div class="row"><label>Aviso de segurança antes de anunciar (segundos) <input id="agEspera" type="number" min="5" max="600" value="60"></label> <span class="mut">Com vaga e um Pokémon liberado, espera esse tempo (cancelável na tela) antes de enviar.</span></div>
+            <div class="row"><label>Contagem antes de anunciar (segundos) <input id="agEspera" type="number" min="5" max="600" value="30"></label> <span class="mut">Quando um Pokémon em fila tem vaga, a extensão conta esse tempo e só então envia. Dá para cancelar em "Em fila".</span></div>
             <div class="row inline"><label class="chk"><input id="agPerm" type="checkbox" checked> Permanecer ativo ao se logar</label> <span class="mut">A fila continua salva de qualquer forma.</span></div>
             <div class="row inline"><label class="chk"><input id="agRenov" type="checkbox" checked> Já entrar marcado na renovação automática (usando os preços A, B e intervalo de renovação de cada Pokémon)</label></div>
           </div>
@@ -357,8 +357,13 @@
           </div>
           <div class="card">
             <h2>PENDENTES <small id="agFilaN"></small></h2>
-            <div class="mut">Defina, para cada Pokémon, o <b>preço inicial</b> (o anúncio nasce com ele) e, se quiser renovação automática, os preços <b>A</b> e <b>B</b> e o <b>intervalo de renovação</b>. Deixe A e B em branco para não renovar esse Pokémon. Borda amarela: aguardando vaga para anunciar.</div>
+            <div class="mut">Pokémon que você está preenchendo. Defina o <b>preço inicial</b> e clique em <b>✓ Enviar para a fila</b>. A renovação automática (preços A, B e intervalo) é opcional.</div>
             <div id="agFila" class="agfila"></div>
+          </div>
+          <div class="card">
+            <h2>EM FILA <small id="agProntosN"></small></h2>
+            <div class="mut">Prontos, aguardando vaga para serem anunciados, na ordem abaixo.</div>
+            <div id="agProntos" class="agfila"></div>
           </div>
           <div class="card">
             <h2>ANUNCIADOS <small id="agFeitosN"></small> <button id="agLimpar" class="link">limpar anunciados</button></h2>
