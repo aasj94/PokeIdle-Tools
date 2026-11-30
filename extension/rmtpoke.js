@@ -35,7 +35,7 @@
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -83,6 +83,10 @@
     const im = num(a.intervaloMin), pg = num(a.paginas);
     return { ativo: !!a.ativo, permanece: a.permanece !== false, nicks, intervaloMin: im >= 1 && im <= 120 ? im : 2, paginas: pg >= 1 && pg <= 15 ? Math.floor(pg) : 15, feitos: (Array.isArray(a.feitos) ? a.feitos : []).map(Number).filter((x) => x > 0).slice(-1500) };
   }
+  function normLimpaFav(a) {
+    a = a || {}; const im = num(a.intervaloMin);
+    return { ativo: !!a.ativo, intervaloMin: im >= 5 && im <= 1440 ? Math.floor(im) : 30, permanece: a.permanece !== false };
+  }
   function normCfg(c) {
     const o = JSON.parse(JSON.stringify(PADRAO));
     c = c || {};
@@ -93,6 +97,7 @@
     o.renAtivo = !!c.renAtivo;
     o.renTotal = Math.max(0, Math.floor(Number(c.renTotal) || 0));
     o.apoiar = normApoiar(c.apoiar);
+    o.limpaFav = normLimpaFav(c.limpaFav);
     o.agenda = normAgenda(c.agenda);
     return o;
   }
@@ -352,9 +357,11 @@
     if (d.charCodeAt(0) !== 123) return;
     const m6 = d.slice(0, 24);
     if (m6.indexOf('"t":"welcome"') === 1) agLerWelcome(d);
+    else if (m6.indexOf('"t":"estado"') === 1 && (d.indexOf('"pkMud"') !== -1 || d.indexOf('"pkFora"') !== -1 || d.indexOf('"pokemons":[') !== -1 || d.indexOf('"activeId"') !== -1)) { try { agAplicarEstado(JSON.parse(d).estado); } catch (e) { /* ignora */ } }
     else if (ag.voo && /"t":"erro"/.test(d.slice(0, 40)) && !/devagar|muitas mensagens/i.test(d)) agErro(d);
     else if (ag.voo && /tfa|2fa|verifica/i.test(d.slice(0, 120)) && d.indexOf('"t":"market"') !== 1) { const f = ag.voo.item; ag.voo = null; f.estado = 'recusado'; f.msg = 'o jogo pediu código de verificação (2FA)'; cfg.agenda.ativo = false; salvar(); log('Agendamento DESLIGADO: o jogo pediu o código de verificação (2FA) para anunciar. Isso não dá para automatizar.', 'erro'); sujo = true; }
     if (m6.indexOf('"t":"market"') === 1 || d.indexOf('"t":"market"') === 1) {
+      if (d.slice(0, 90).indexOf('"aba":"favoritos"') !== -1) { lfResposta(d); return; }
       if (/turnstile|captcha/i.test(d)) { ativo = false; S.msg = 'O jogo pediu verificação (anti-bot). Compra automática DESLIGADA — resolva no jogo e ligue de novo.'; log(S.msg, 'erro'); sujo = true; return; }
       if (d.indexOf('"aba":"meus"') !== -1) { try { aoMeus(JSON.parse(d)); } catch (e) { /* ignora */ } return; }
       if (d.indexOf('"linhas"') !== -1 && (d.indexOf('"pokemonId"') !== -1 || d.indexOf('"linhas":[]') !== -1)) { try { tratarLista(JSON.parse(d)); } catch (e) { /* ignora */ } }
@@ -412,17 +419,33 @@
   }
   // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
   // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
-  const ag = { colecao: [], ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
+  // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
+  ag.pk = new Map(); ag.uiPediu = false; ag.ultCol = 0; ag.colSuja = false;
+  const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
+  function agAplicarEstado(eu) {
+    if (!eu || typeof eu !== 'object') return;
+    if (eu.activeId !== undefined) ag.ativoId = eu.activeId != null ? eu.activeId : null;
+    if (eu.gold != null) ag.gold = Number(eu.gold);
+    if (Array.isArray(eu.pokemons)) { ag.pk = new Map(); for (const p of eu.pokemons) if (p && p.id != null) ag.pk.set(p.id, agNorm(p)); ag.colSuja = true; }
+    if (Array.isArray(eu.pkMud)) { for (const p of eu.pkMud) if (p && p.id != null) ag.pk.set(p.id, agNorm(p)); ag.colSuja = true; }
+    if (Array.isArray(eu.pkFora)) { for (const id of eu.pkFora) ag.pk.delete(id); ag.colSuja = true; }
+    if (ag.colSuja) ag.colecao = [...ag.pk.values()];
+  }
+  function agTirar(id) { ag.pk.delete(id); ag.colecao = [...ag.pk.values()]; ag.colSuja = true; }
   function agLerWelcome(d) {
     try {
       const w = JSON.parse(d); const eu = w.estado || {};
-      ag.ativoId = eu.activeId != null ? eu.activeId : null; if (eu.gold != null) ag.gold = Number(eu.gold);
       const mk = w.mercado || {}; if (mk.pokemonMin) { ag.minNivel = Number(mk.pokemonMin.level) || 50; ag.minNota = Number(mk.pokemonMin.nota) || 3.5; } if (mk.maxAnunciosPokemon) ag.max = Number(mk.maxAnunciosPokemon) || 10;
-      ag.colecao = (Array.isArray(eu.pokemons) ? eu.pokemons : []).filter((p) => p && p.id != null).map((p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, held: p.heldItemId != null }));
+      if (mk.diasMin) ag.diasMin = Number(mk.diasMin) || 1; if (mk.diasMax) ag.diasMax = Number(mk.diasMax) || 30; if (mk.taxaDiaria != null) ag.taxaDia = Number(mk.taxaDiaria) || 0;
+      agAplicarEstado(Object.assign({}, eu, { pokemons: Array.isArray(eu.pokemons) ? eu.pokemons : [] }));
       sujo = true;
     } catch (e) { /* ignora */ }
   }
-  const agApto = (p) => p.id !== ag.ativoId && !p.starter && p.slot == null && !p.held && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
+  // mesmo critério do botão Anunciar > Pokémon do jogo: fora o ativo, inicial, XP Share equipado e skin vestida; e shiny, P5, lendário/mítico
+  // ou nível e nota mínimos. A equipe PODE ser anunciada.
+  const agApto = (p) => p.id !== ag.ativoId && !p.starter && !p.xpshare && !p.skin && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
   function agDisponiveis() {
     const meus = new Set(ren.meus.map((l) => l.pokemonId)); const fila = new Set(cfg.agenda.fila.map((x) => x.pid));
     return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level).slice(0, 3000);
@@ -434,7 +457,7 @@
     if (!ag.voo) return;
     const f = ag.voo.item; const l = ren.meus.find((x) => x.pokemonId === f.pid);
     if (l) {
-      f.estado = 'postado'; f.msg = ''; f.em = Date.now(); ag.voo = null; ag.ultPost = Date.now(); ag.colecao = ag.colecao.filter((p) => p.id !== f.pid);
+      f.estado = 'postado'; f.msg = ''; f.em = Date.now(); ag.voo = null; ag.ultPost = Date.now(); agTirar(f.pid);
       let extra = '';
       if (cfg.agenda.renovarAoPostar && f.a >= 2 && f.b >= 2 && f.a !== f.b) {
         const ex = cfg.renova.find((x) => x.id === l.id);
@@ -524,6 +547,42 @@
       log('Apoiar amigo · favoritei ' + f.desc + ' (anúncio ' + f.id + ')', 'ok'); sujo = true;
     } else apFeitos.delete(f.id);
   }
+  // ---------- limpeza automática de favoritos ----------
+  // É o que o botão "Limpar" de Mercado > Meus favoritos faz: pede a lista de favoritos ({"t":"market.favoritos"}) e, para cada anúncio
+  // que já não está "aberto" (vendido, expirado ou retirado), manda {"t":"market.favoritar","id":<anúncio>,"ativo":false}.
+  // Tudo por mensagem, sem abrir tela: o jogo ignora a resposta de favoritos quando você não está olhando essa grade.
+  if (!cfg.limpaFav.permanece) cfg.limpaFav.ativo = false;
+  const lf = { voo: 0, fila: [], ultEnv: 0, prox: 0, msg: '', ult: 0, removidos: 0, ultQtd: 0 };
+  function lfConsulta() {
+    if (!cfg.limpaFav.ativo || lf.voo || lf.fila.length || Date.now() < lf.prox) return;
+    if (!podeConsultar(true)) return;
+    if (!enviar({ t: 'market.favoritos' })) return;
+    marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000;
+  }
+  function lfResposta(d) {
+    if (!lf.voo) return; // resposta de uma tela aberta pelo jogador: não é minha
+    lf.voo = 0;
+    let m; try { m = JSON.parse(d); } catch (e) { return; }
+    const fechados = (Array.isArray(m.linhas) ? m.linhas : []).filter((a) => a && a.id != null && a.estado && a.estado !== 'aberto');
+    lf.ult = Date.now(); lf.ultQtd = fechados.length;
+    lf.fila = fechados.map((a) => ({ id: a.id, estado: a.estado, nome: (a.ficha && a.ficha.nome) || (a.tipo || 'anúncio') }));
+    lf.msg = fechados.length ? 'Removendo ' + fechados.length + ' favorito(s) que saíram do mercado…' : 'Nenhum favorito para limpar.';
+    log('Limpeza de favoritos · ' + (Array.isArray(m.linhas) ? m.linhas.length : 0) + ' favorito(s) consultado(s), ' + fechados.length + ' para limpar', fechados.length ? 'ok' : 'info');
+    sujo = true;
+  }
+  function lfTick() {
+    if (lf.voo && Date.now() - lf.voo > 12000) { lf.voo = 0; lf.msg = 'A lista de favoritos não respondeu; tento de novo no próximo ciclo.'; sujo = true; }
+    if (lf.fila.length && Date.now() - lf.ultEnv >= 1500) {
+      const f = lf.fila.shift();
+      if (enviar({ t: 'market.favoritar', id: f.id, ativo: false })) {
+        lf.ultEnv = Date.now(); lf.removidos++;
+        log('Limpeza de favoritos · removi ' + f.nome + ' (' + f.estado + ', anúncio ' + f.id + ')', 'ok');
+        if (!lf.fila.length) { lf.msg = 'Limpei ' + lf.ultQtd + ' favorito(s) às ' + new Date().toLocaleTimeString('pt-BR') + '.'; }
+        sujo = true;
+      } else lf.fila.unshift(f);
+    }
+    lfConsulta();
+  }
   // ---------- laço principal ----------
   function consultaRegra() {
     const regras = cfg.regras.filter(regraValida);
@@ -540,7 +599,8 @@
   }
   function tick() {
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
-    pump(); renTick(); if (aberto && lider) apFavoritar(); agTick();
+    pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
+    if (ag.uiPediu && ag.colSuja && Date.now() - ag.ultCol > 1500) { ag.ultCol = Date.now(); ag.colSuja = false; agEnviarColecao(); }
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
     if (cons.carregando && !fila.length && pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em > 10000) {
       pendConsulta = null; cons.tent = (cons.tent || 0) + 1;
@@ -654,7 +714,8 @@
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
-        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg, msg: S.msg, stats: S,
         hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
@@ -701,7 +762,7 @@
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
@@ -724,7 +785,9 @@
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; if (k >= 0 && k + d >= 0 && k + d < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k + d, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); salvar(); sujo = true; }
-    else if (m.type === 'agenda-colecao') agEnviarColecao();
+    else if (m.type === 'agenda-colecao') { ag.uiPediu = true; agEnviarColecao(); }
+    else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
+    else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
     else if (m.type === 'apoiar-cfg') { const f = cfg.apoiar.feitos, at = cfg.apoiar.ativo; cfg.apoiar = normApoiar(Object.assign({}, m.apoiar, { ativo: at, feitos: f })); if (!cfg.apoiar.permanece) log('Apoiar amigo: ao logar de novo ele começa desligado (a lista de amigos continua salva)', 'info'); salvar(); sujo = true; }
     else if (m.type === 'ren-limpar') {

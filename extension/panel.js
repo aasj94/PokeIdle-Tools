@@ -341,10 +341,10 @@
             <h2>AGENDAMENTO DE ANÚNCIOS <small id="agHint"></small></h2>
             <div class="mut">
               O jogo limita você a <span id="agMax">10</span> anúncios de Pokémon por vez. Com o agendamento ligado, quando houver vaga a extensão anuncia o próximo Pokémon da fila pelo preço inicial que você definiu. Você escolhe quais Pokémon entram e em que ordem; a lista abaixo só mostra os aptos da sua coleção.<br>
-              <b>Custo:</b> cada anúncio paga a pensão diária do jogo (100.000 coins × dias). <b>A ordem da fila é respeitada.</b> Se o jogo recusar um anúncio, ele é marcado como recusado e o próximo segue. Fica desligado até você ligar.
+              <b>Custo:</b> cada anúncio paga a pensão diária do jogo (<span id="agTaxa">100.000</span> coins × dias). <b>A ordem da fila é respeitada.</b> Se o jogo recusar um anúncio, ele é marcado como recusado e o próximo segue. Fica desligado até você ligar.
             </div>
             <div class="row inline"><label class="switch"><input id="agOn" type="checkbox"><span class="slider"></span></label> <span id="agInfo" class="mut"></span></div>
-            <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label></div>
+            <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label> <span id="agCusto" class="mut"></span></div>
             <div class="row inline"><label><input id="agRenov" type="checkbox" checked> Já entrar marcado na renovação automática (com os valores A, B e intervalo abaixo)</label></div>
           </div>
           <div class="card">
@@ -397,6 +397,15 @@
             <div class="row"><input id="apNick" type="text" maxlength="40" placeholder="nick do amigo"> <button id="apAdd" class="icon">Adicionar</button></div>
             <div id="apLista"></div>
             <div class="row"><label>Varrer a cada (min) <input id="apInt" type="number" min="1" max="120" value="2"></label> <label>Páginas por varredura <input id="apPag" type="number" min="1" max="15" value="15"></label></div>
+          </div>
+          <div class="card" id="lfCard">
+            <h2>LIMPEZA AUTOMÁTICA DE FAVORITOS <small id="lfHint"></small></h2>
+            <div class="mut">
+              Faz o mesmo que o botão <b>Limpar</b> de Mercado &gt; Meus favoritos: de tempos em tempos a extensão consulta seus favoritos e tira os anúncios que já foram vendidos, expiraram ou foram retirados. Acontece nos bastidores, sem abrir nem trocar nenhuma tela do jogo, e só remove os que já saíram do mercado (favoritos de anúncios abertos ficam). Fica desligado até você ligar.
+            </div>
+            <div class="row inline"><label class="switch"><input id="lfOn" type="checkbox"><span class="slider"></span></label> <span id="lfInfo" class="mut"></span></div>
+            <div class="row inline"><label><input id="lfPerm" type="checkbox" checked> Permanecer ativo ao se logar</label></div>
+            <div class="row"><label>Limpar a cada (min) <input id="lfInt" type="number" min="5" max="1440" value="30"></label> <button id="lfAgora" class="icon">Limpar agora</button></div>
           </div>
         </div>
         </div>

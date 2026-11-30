@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.66
+// @version      2.3.67
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2096,7 +2096,7 @@ function definirCaptura(v) {
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -2144,6 +2144,10 @@ function definirCaptura(v) {
     const im = num(a.intervaloMin), pg = num(a.paginas);
     return { ativo: !!a.ativo, permanece: a.permanece !== false, nicks, intervaloMin: im >= 1 && im <= 120 ? im : 2, paginas: pg >= 1 && pg <= 15 ? Math.floor(pg) : 15, feitos: (Array.isArray(a.feitos) ? a.feitos : []).map(Number).filter((x) => x > 0).slice(-1500) };
   }
+  function normLimpaFav(a) {
+    a = a || {}; const im = num(a.intervaloMin);
+    return { ativo: !!a.ativo, intervaloMin: im >= 5 && im <= 1440 ? Math.floor(im) : 30, permanece: a.permanece !== false };
+  }
   function normCfg(c) {
     const o = JSON.parse(JSON.stringify(PADRAO));
     c = c || {};
@@ -2154,6 +2158,7 @@ function definirCaptura(v) {
     o.renAtivo = !!c.renAtivo;
     o.renTotal = Math.max(0, Math.floor(Number(c.renTotal) || 0));
     o.apoiar = normApoiar(c.apoiar);
+    o.limpaFav = normLimpaFav(c.limpaFav);
     o.agenda = normAgenda(c.agenda);
     return o;
   }
@@ -2413,9 +2418,11 @@ function definirCaptura(v) {
     if (d.charCodeAt(0) !== 123) return;
     const m6 = d.slice(0, 24);
     if (m6.indexOf('"t":"welcome"') === 1) agLerWelcome(d);
+    else if (m6.indexOf('"t":"estado"') === 1 && (d.indexOf('"pkMud"') !== -1 || d.indexOf('"pkFora"') !== -1 || d.indexOf('"pokemons":[') !== -1 || d.indexOf('"activeId"') !== -1)) { try { agAplicarEstado(JSON.parse(d).estado); } catch (e) { /* ignora */ } }
     else if (ag.voo && /"t":"erro"/.test(d.slice(0, 40)) && !/devagar|muitas mensagens/i.test(d)) agErro(d);
     else if (ag.voo && /tfa|2fa|verifica/i.test(d.slice(0, 120)) && d.indexOf('"t":"market"') !== 1) { const f = ag.voo.item; ag.voo = null; f.estado = 'recusado'; f.msg = 'o jogo pediu código de verificação (2FA)'; cfg.agenda.ativo = false; salvar(); log('Agendamento DESLIGADO: o jogo pediu o código de verificação (2FA) para anunciar. Isso não dá para automatizar.', 'erro'); sujo = true; }
     if (m6.indexOf('"t":"market"') === 1 || d.indexOf('"t":"market"') === 1) {
+      if (d.slice(0, 90).indexOf('"aba":"favoritos"') !== -1) { lfResposta(d); return; }
       if (/turnstile|captcha/i.test(d)) { ativo = false; S.msg = 'O jogo pediu verificação (anti-bot). Compra automática DESLIGADA — resolva no jogo e ligue de novo.'; log(S.msg, 'erro'); sujo = true; return; }
       if (d.indexOf('"aba":"meus"') !== -1) { try { aoMeus(JSON.parse(d)); } catch (e) { /* ignora */ } return; }
       if (d.indexOf('"linhas"') !== -1 && (d.indexOf('"pokemonId"') !== -1 || d.indexOf('"linhas":[]') !== -1)) { try { tratarLista(JSON.parse(d)); } catch (e) { /* ignora */ } }
@@ -2473,17 +2480,33 @@ function definirCaptura(v) {
   }
   // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
   // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
-  const ag = { colecao: [], ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
+  // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
+  ag.pk = new Map(); ag.uiPediu = false; ag.ultCol = 0; ag.colSuja = false;
+  const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
+  function agAplicarEstado(eu) {
+    if (!eu || typeof eu !== 'object') return;
+    if (eu.activeId !== undefined) ag.ativoId = eu.activeId != null ? eu.activeId : null;
+    if (eu.gold != null) ag.gold = Number(eu.gold);
+    if (Array.isArray(eu.pokemons)) { ag.pk = new Map(); for (const p of eu.pokemons) if (p && p.id != null) ag.pk.set(p.id, agNorm(p)); ag.colSuja = true; }
+    if (Array.isArray(eu.pkMud)) { for (const p of eu.pkMud) if (p && p.id != null) ag.pk.set(p.id, agNorm(p)); ag.colSuja = true; }
+    if (Array.isArray(eu.pkFora)) { for (const id of eu.pkFora) ag.pk.delete(id); ag.colSuja = true; }
+    if (ag.colSuja) ag.colecao = [...ag.pk.values()];
+  }
+  function agTirar(id) { ag.pk.delete(id); ag.colecao = [...ag.pk.values()]; ag.colSuja = true; }
   function agLerWelcome(d) {
     try {
       const w = JSON.parse(d); const eu = w.estado || {};
-      ag.ativoId = eu.activeId != null ? eu.activeId : null; if (eu.gold != null) ag.gold = Number(eu.gold);
       const mk = w.mercado || {}; if (mk.pokemonMin) { ag.minNivel = Number(mk.pokemonMin.level) || 50; ag.minNota = Number(mk.pokemonMin.nota) || 3.5; } if (mk.maxAnunciosPokemon) ag.max = Number(mk.maxAnunciosPokemon) || 10;
-      ag.colecao = (Array.isArray(eu.pokemons) ? eu.pokemons : []).filter((p) => p && p.id != null).map((p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, held: p.heldItemId != null }));
+      if (mk.diasMin) ag.diasMin = Number(mk.diasMin) || 1; if (mk.diasMax) ag.diasMax = Number(mk.diasMax) || 30; if (mk.taxaDiaria != null) ag.taxaDia = Number(mk.taxaDiaria) || 0;
+      agAplicarEstado(Object.assign({}, eu, { pokemons: Array.isArray(eu.pokemons) ? eu.pokemons : [] }));
       sujo = true;
     } catch (e) { /* ignora */ }
   }
-  const agApto = (p) => p.id !== ag.ativoId && !p.starter && p.slot == null && !p.held && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
+  // mesmo critério do botão Anunciar > Pokémon do jogo: fora o ativo, inicial, XP Share equipado e skin vestida; e shiny, P5, lendário/mítico
+  // ou nível e nota mínimos. A equipe PODE ser anunciada.
+  const agApto = (p) => p.id !== ag.ativoId && !p.starter && !p.xpshare && !p.skin && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
   function agDisponiveis() {
     const meus = new Set(ren.meus.map((l) => l.pokemonId)); const fila = new Set(cfg.agenda.fila.map((x) => x.pid));
     return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level).slice(0, 3000);
@@ -2495,7 +2518,7 @@ function definirCaptura(v) {
     if (!ag.voo) return;
     const f = ag.voo.item; const l = ren.meus.find((x) => x.pokemonId === f.pid);
     if (l) {
-      f.estado = 'postado'; f.msg = ''; f.em = Date.now(); ag.voo = null; ag.ultPost = Date.now(); ag.colecao = ag.colecao.filter((p) => p.id !== f.pid);
+      f.estado = 'postado'; f.msg = ''; f.em = Date.now(); ag.voo = null; ag.ultPost = Date.now(); agTirar(f.pid);
       let extra = '';
       if (cfg.agenda.renovarAoPostar && f.a >= 2 && f.b >= 2 && f.a !== f.b) {
         const ex = cfg.renova.find((x) => x.id === l.id);
@@ -2585,6 +2608,42 @@ function definirCaptura(v) {
       log('Apoiar amigo · favoritei ' + f.desc + ' (anúncio ' + f.id + ')', 'ok'); sujo = true;
     } else apFeitos.delete(f.id);
   }
+  // ---------- limpeza automática de favoritos ----------
+  // É o que o botão "Limpar" de Mercado > Meus favoritos faz: pede a lista de favoritos ({"t":"market.favoritos"}) e, para cada anúncio
+  // que já não está "aberto" (vendido, expirado ou retirado), manda {"t":"market.favoritar","id":<anúncio>,"ativo":false}.
+  // Tudo por mensagem, sem abrir tela: o jogo ignora a resposta de favoritos quando você não está olhando essa grade.
+  if (!cfg.limpaFav.permanece) cfg.limpaFav.ativo = false;
+  const lf = { voo: 0, fila: [], ultEnv: 0, prox: 0, msg: '', ult: 0, removidos: 0, ultQtd: 0 };
+  function lfConsulta() {
+    if (!cfg.limpaFav.ativo || lf.voo || lf.fila.length || Date.now() < lf.prox) return;
+    if (!podeConsultar(true)) return;
+    if (!enviar({ t: 'market.favoritos' })) return;
+    marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000;
+  }
+  function lfResposta(d) {
+    if (!lf.voo) return; // resposta de uma tela aberta pelo jogador: não é minha
+    lf.voo = 0;
+    let m; try { m = JSON.parse(d); } catch (e) { return; }
+    const fechados = (Array.isArray(m.linhas) ? m.linhas : []).filter((a) => a && a.id != null && a.estado && a.estado !== 'aberto');
+    lf.ult = Date.now(); lf.ultQtd = fechados.length;
+    lf.fila = fechados.map((a) => ({ id: a.id, estado: a.estado, nome: (a.ficha && a.ficha.nome) || (a.tipo || 'anúncio') }));
+    lf.msg = fechados.length ? 'Removendo ' + fechados.length + ' favorito(s) que saíram do mercado…' : 'Nenhum favorito para limpar.';
+    log('Limpeza de favoritos · ' + (Array.isArray(m.linhas) ? m.linhas.length : 0) + ' favorito(s) consultado(s), ' + fechados.length + ' para limpar', fechados.length ? 'ok' : 'info');
+    sujo = true;
+  }
+  function lfTick() {
+    if (lf.voo && Date.now() - lf.voo > 12000) { lf.voo = 0; lf.msg = 'A lista de favoritos não respondeu; tento de novo no próximo ciclo.'; sujo = true; }
+    if (lf.fila.length && Date.now() - lf.ultEnv >= 1500) {
+      const f = lf.fila.shift();
+      if (enviar({ t: 'market.favoritar', id: f.id, ativo: false })) {
+        lf.ultEnv = Date.now(); lf.removidos++;
+        log('Limpeza de favoritos · removi ' + f.nome + ' (' + f.estado + ', anúncio ' + f.id + ')', 'ok');
+        if (!lf.fila.length) { lf.msg = 'Limpei ' + lf.ultQtd + ' favorito(s) às ' + new Date().toLocaleTimeString('pt-BR') + '.'; }
+        sujo = true;
+      } else lf.fila.unshift(f);
+    }
+    lfConsulta();
+  }
   // ---------- laço principal ----------
   function consultaRegra() {
     const regras = cfg.regras.filter(regraValida);
@@ -2601,7 +2660,8 @@ function definirCaptura(v) {
   }
   function tick() {
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
-    pump(); renTick(); if (aberto && lider) apFavoritar(); agTick();
+    pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
+    if (ag.uiPediu && ag.colSuja && Date.now() - ag.ultCol > 1500) { ag.ultCol = Date.now(); ag.colSuja = false; agEnviarColecao(); }
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
     if (cons.carregando && !fila.length && pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em > 10000) {
       pendConsulta = null; cons.tent = (cons.tent || 0) + 1;
@@ -2715,7 +2775,8 @@ function definirCaptura(v) {
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
-        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
+        limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg, msg: S.msg, stats: S,
         hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
@@ -2762,7 +2823,7 @@ function definirCaptura(v) {
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
@@ -2785,7 +2846,9 @@ function definirCaptura(v) {
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; if (k >= 0 && k + d >= 0 && k + d < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k + d, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); salvar(); sujo = true; }
-    else if (m.type === 'agenda-colecao') agEnviarColecao();
+    else if (m.type === 'agenda-colecao') { ag.uiPediu = true; agEnviarColecao(); }
+    else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
+    else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
     else if (m.type === 'apoiar-cfg') { const f = cfg.apoiar.feitos, at = cfg.apoiar.ativo; cfg.apoiar = normApoiar(Object.assign({}, m.apoiar, { ativo: at, feitos: f })); if (!cfg.apoiar.permanece) log('Apoiar amigo: ao logar de novo ele começa desligado (a lista de amigos continua salva)', 'info'); salvar(); sujo = true; }
     else if (m.type === 'ren-limpar') {
@@ -3279,6 +3342,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.67", "itens": ["Agendamento: a lista de Pokémon aptos agora acompanha a sua coleção em tempo real (capturas, evoluções, vendas e trocas), sem precisar de F5, e segue o mesmo critério do botão Anunciar do jogo (só ficam de fora o Pokémon ativo, o inicial, o com XP Share equipado e o com skin; quem está na equipe aparece). A tela mostra o custo por anúncio (taxa diária × dias que você definir). Novo, na aba Anúncios > Apoiar: Limpeza automática de favoritos. De X em X minutos a extensão consulta seus favoritos e remove os anúncios vendidos, expirados ou retirados (o mesmo que o botão Limpar do jogo), em segundo plano e sem mexer na tela. Tem opção de permanecer ativo ao logar e botão Limpar agora."]},
      {"v": "2.3.66", "itens": ["Nova aba Mercado RMT > Pokémon > Anúncios (antes \"Renovar anúncios\"), dividida em Agendamento, Renovação e Apoiar. Agendamento: você escolhe, na lista de Pokémon aptos da sua coleção, quais entram na fila e define preço inicial, A, B e intervalo; quando houver 9 anúncios ou menos e o agendamento estiver ligado, a extensão posta o próximo da fila pelo preço inicial (taxa do jogo: 100.000 de gold por dia de anúncio) e, se quiser, já o coloca marcado na renovação automática com A/B/intervalo. A lista da coleção é lida no login/F5. Postagem que exija código 2FA não pode ser automática: o agendamento desliga e avisa. Apoiar amigo ficou na aba Apoiar."]},
      {"v": "2.3.65", "itens": ["Removido o Shiny Hunt (botão do Shinx e cartão em PvE > Captura) e a opção de usar Beast Ball em shiny: os dados do Shiny Monitor mostraram que o jogo só revela o shiny no lançamento da bola, então não dá para achá-lo antes olhando os mapas. O botão Escape imediato continua. A caixa de ferramentas voltou a ter 3 botões em coluna (Gyarados, PvP e chave inglesa). O Shiny Monitor continua."]},
      {"v": "2.3.64", "itens": ["Renovação de anúncios: regras de anúncios que não estão mais com você (vendidos, removidos ou expirados) agora saem da lista sozinhas depois de 2 consultas seguidas sem eles, com um aviso no registro. Também há o botão Limpar vendidos para fazer isso na hora."]},
@@ -4036,6 +4100,7 @@ function definirCaptura(v) {
         $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
         if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
         $('agRenov').checked = !!a.renovarAoPostar;
+        { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
         $('agFilaN').textContent = '(' + a.fila.length + ')';
         // lista de aptos
         const q = $('agBusca').value.trim().toLowerCase();
@@ -4096,12 +4161,19 @@ function definirCaptura(v) {
     
       // ---------- Apoiar amigo ----------
       let apNicks = null, apSig = '';
+      let lfInit = false;
+      const lfEnviar = () => rpCmd({ type: 'limpafav-cfg', limpaFav: { permanece: $('lfPerm').checked, intervaloMin: Number($('lfInt').value) || 30 } });
       const apEnviar = () => rpCmd({ type: 'apoiar-cfg', apoiar: { permanece: $('apPerm').checked, nicks: apNicks || [], intervaloMin: Number($('apInt').value) || 2, paginas: Number($('apPag').value) || 15 } });
       function renderApoiar() {
         if (!rp || !rp.apoiar) return;
         const a = rp.apoiar, c = (rp.cfg && rp.cfg.apoiar) || { nicks: [] };
         if (!apNicks) { apNicks = (c.nicks || []).slice(); $('apPerm').checked = c.permanece !== false; $('apInt').value = c.intervaloMin || 2; $('apPag').value = c.paginas || 15; }
         $('apOn').checked = !!a.ativo;
+        { const l = rp.limpaFav || {}, lc = (rp.cfg && rp.cfg.limpaFav) || {};
+          if (!lfInit) { lfInit = true; $('lfPerm').checked = lc.permanece !== false; $('lfInt').value = lc.intervaloMin || 30; }
+          $('lfOn').checked = !!l.ativo; $('lfHint').textContent = l.ativo ? 'ligada' : 'desligada';
+          $('lfInfo').textContent = (l.consultando ? 'Consultando favoritos… ' : '') + (l.msg || '') + (l.removidos ? ' · removidos: ' + l.removidos : '') + (l.ativo && l.prox ? ' · próxima: ' + when(l.prox) : '');
+        }
         $('apHint').textContent = a.ativo ? 'ligado' : 'desligado';
         $('apInfo').textContent = !a.ativo ? '' : (a.varrendo ? 'Varrendo o mercado… ' : '') + (a.ultCiclo ? a.msg + ' ' : '') + 'Favoritados: ' + a.feitos + (a.fila ? ' · na fila: ' + a.fila : '');
         const sig = JSON.stringify(apNicks);
@@ -4114,6 +4186,8 @@ function definirCaptura(v) {
       $('apOn').addEventListener('change', (e) => rpCmd({ type: 'apoiar-ativo', value: e.target.checked }));
       $('apAdd').addEventListener('click', () => { const v = $('apNick').value.trim(); if (!v || (apNicks || []).some((x) => x.toLowerCase() === v.toLowerCase())) return; (apNicks = apNicks || []).push(v); $('apNick').value = ''; apEnviar(); renderApoiar(); });
       $('apNick').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('apAdd').click(); });
+      $('lfOn').addEventListener('change', (e) => rpCmd({ type: 'limpafav-cfg', limpaFav: { ativo: e.target.checked, permanece: $('lfPerm').checked, intervaloMin: Number($('lfInt').value) || 30 } }));
+      $('lfPerm').addEventListener('change', lfEnviar); $('lfInt').addEventListener('change', lfEnviar); $('lfAgora').addEventListener('click', () => rpCmd({ type: 'limpafav-agora' }));
       $('apPerm').addEventListener('change', apEnviar); $('apInt').addEventListener('change', apEnviar); $('apPag').addEventListener('change', apEnviar);
       const rnExp = {};
       const rnTodosAbertos = () => !!(rp && rp.ren && rp.ren.meus.length) && rp.ren.meus.every((l) => rnExp[l.id]);
@@ -5078,10 +5152,10 @@ function definirCaptura(v) {
                 <h2>AGENDAMENTO DE ANÚNCIOS <small id="agHint"></small></h2>
                 <div class="mut">
                   O jogo limita você a <span id="agMax">10</span> anúncios de Pokémon por vez. Com o agendamento ligado, quando houver vaga a extensão anuncia o próximo Pokémon da fila pelo preço inicial que você definiu. Você escolhe quais Pokémon entram e em que ordem; a lista abaixo só mostra os aptos da sua coleção.<br>
-                  <b>Custo:</b> cada anúncio paga a pensão diária do jogo (100.000 coins × dias). <b>A ordem da fila é respeitada.</b> Se o jogo recusar um anúncio, ele é marcado como recusado e o próximo segue. Fica desligado até você ligar.
+                  <b>Custo:</b> cada anúncio paga a pensão diária do jogo (<span id="agTaxa">100.000</span> coins × dias). <b>A ordem da fila é respeitada.</b> Se o jogo recusar um anúncio, ele é marcado como recusado e o próximo segue. Fica desligado até você ligar.
                 </div>
                 <div class="row inline"><label class="switch"><input id="agOn" type="checkbox"><span class="slider"></span></label> <span id="agInfo" class="mut"></span></div>
-                <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label></div>
+                <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label> <span id="agCusto" class="mut"></span></div>
                 <div class="row inline"><label><input id="agRenov" type="checkbox" checked> Já entrar marcado na renovação automática (com os valores A, B e intervalo abaixo)</label></div>
               </div>
               <div class="card">
@@ -5134,6 +5208,15 @@ function definirCaptura(v) {
                 <div class="row"><input id="apNick" type="text" maxlength="40" placeholder="nick do amigo"> <button id="apAdd" class="icon">Adicionar</button></div>
                 <div id="apLista"></div>
                 <div class="row"><label>Varrer a cada (min) <input id="apInt" type="number" min="1" max="120" value="2"></label> <label>Páginas por varredura <input id="apPag" type="number" min="1" max="15" value="15"></label></div>
+              </div>
+              <div class="card" id="lfCard">
+                <h2>LIMPEZA AUTOMÁTICA DE FAVORITOS <small id="lfHint"></small></h2>
+                <div class="mut">
+                  Faz o mesmo que o botão <b>Limpar</b> de Mercado &gt; Meus favoritos: de tempos em tempos a extensão consulta seus favoritos e tira os anúncios que já foram vendidos, expiraram ou foram retirados. Acontece nos bastidores, sem abrir nem trocar nenhuma tela do jogo, e só remove os que já saíram do mercado (favoritos de anúncios abertos ficam). Fica desligado até você ligar.
+                </div>
+                <div class="row inline"><label class="switch"><input id="lfOn" type="checkbox"><span class="slider"></span></label> <span id="lfInfo" class="mut"></span></div>
+                <div class="row inline"><label><input id="lfPerm" type="checkbox" checked> Permanecer ativo ao se logar</label></div>
+                <div class="row"><label>Limpar a cada (min) <input id="lfInt" type="number" min="5" max="1440" value="30"></label> <button id="lfAgora" class="icon">Limpar agora</button></div>
               </div>
             </div>
             </div>

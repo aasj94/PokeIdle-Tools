@@ -651,6 +651,7 @@ function createUI(root) {
     $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
     if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
     $('agRenov').checked = !!a.renovarAoPostar;
+    { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
     $('agFilaN').textContent = '(' + a.fila.length + ')';
     // lista de aptos
     const q = $('agBusca').value.trim().toLowerCase();
@@ -711,12 +712,19 @@ function createUI(root) {
 
   // ---------- Apoiar amigo ----------
   let apNicks = null, apSig = '';
+  let lfInit = false;
+  const lfEnviar = () => rpCmd({ type: 'limpafav-cfg', limpaFav: { permanece: $('lfPerm').checked, intervaloMin: Number($('lfInt').value) || 30 } });
   const apEnviar = () => rpCmd({ type: 'apoiar-cfg', apoiar: { permanece: $('apPerm').checked, nicks: apNicks || [], intervaloMin: Number($('apInt').value) || 2, paginas: Number($('apPag').value) || 15 } });
   function renderApoiar() {
     if (!rp || !rp.apoiar) return;
     const a = rp.apoiar, c = (rp.cfg && rp.cfg.apoiar) || { nicks: [] };
     if (!apNicks) { apNicks = (c.nicks || []).slice(); $('apPerm').checked = c.permanece !== false; $('apInt').value = c.intervaloMin || 2; $('apPag').value = c.paginas || 15; }
     $('apOn').checked = !!a.ativo;
+    { const l = rp.limpaFav || {}, lc = (rp.cfg && rp.cfg.limpaFav) || {};
+      if (!lfInit) { lfInit = true; $('lfPerm').checked = lc.permanece !== false; $('lfInt').value = lc.intervaloMin || 30; }
+      $('lfOn').checked = !!l.ativo; $('lfHint').textContent = l.ativo ? 'ligada' : 'desligada';
+      $('lfInfo').textContent = (l.consultando ? 'Consultando favoritos… ' : '') + (l.msg || '') + (l.removidos ? ' · removidos: ' + l.removidos : '') + (l.ativo && l.prox ? ' · próxima: ' + when(l.prox) : '');
+    }
     $('apHint').textContent = a.ativo ? 'ligado' : 'desligado';
     $('apInfo').textContent = !a.ativo ? '' : (a.varrendo ? 'Varrendo o mercado… ' : '') + (a.ultCiclo ? a.msg + ' ' : '') + 'Favoritados: ' + a.feitos + (a.fila ? ' · na fila: ' + a.fila : '');
     const sig = JSON.stringify(apNicks);
@@ -729,6 +737,8 @@ function createUI(root) {
   $('apOn').addEventListener('change', (e) => rpCmd({ type: 'apoiar-ativo', value: e.target.checked }));
   $('apAdd').addEventListener('click', () => { const v = $('apNick').value.trim(); if (!v || (apNicks || []).some((x) => x.toLowerCase() === v.toLowerCase())) return; (apNicks = apNicks || []).push(v); $('apNick').value = ''; apEnviar(); renderApoiar(); });
   $('apNick').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('apAdd').click(); });
+  $('lfOn').addEventListener('change', (e) => rpCmd({ type: 'limpafav-cfg', limpaFav: { ativo: e.target.checked, permanece: $('lfPerm').checked, intervaloMin: Number($('lfInt').value) || 30 } }));
+  $('lfPerm').addEventListener('change', lfEnviar); $('lfInt').addEventListener('change', lfEnviar); $('lfAgora').addEventListener('click', () => rpCmd({ type: 'limpafav-agora' }));
   $('apPerm').addEventListener('change', apEnviar); $('apInt').addEventListener('change', apEnviar); $('apPag').addEventListener('change', apEnviar);
   const rnExp = {};
   const rnTodosAbertos = () => !!(rp && rp.ren && rp.ren.meus.length) && rp.ren.meus.every((l) => rnExp[l.id]);

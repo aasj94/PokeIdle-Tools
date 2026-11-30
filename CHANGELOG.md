@@ -1,3 +1,6 @@
+## 2.3.67
+- Agendamento: a lista de Pokémon aptos agora acompanha a sua coleção em tempo real (capturas, evoluções, vendas e trocas), sem precisar de F5, e segue o mesmo critério do botão Anunciar do jogo (só ficam de fora o Pokémon ativo, o inicial, o com XP Share equipado e o com skin; quem está na equipe aparece). A tela mostra o custo por anúncio (taxa diária × dias que você definir). Novo, na aba Anúncios > Apoiar: Limpeza automática de favoritos. De X em X minutos a extensão consulta seus favoritos e remove os anúncios vendidos, expirados ou retirados (o mesmo que o botão Limpar do jogo), em segundo plano e sem mexer na tela. Tem opção de permanecer ativo ao logar e botão Limpar agora.
+
 ## 2.3.66
 - Nova aba Mercado RMT > Pokémon > Anúncios (antes "Renovar anúncios"), dividida em Agendamento, Renovação e Apoiar. Agendamento: você escolhe, na lista de Pokémon aptos da sua coleção, quais entram na fila e define preço inicial, A, B e intervalo; quando houver 9 anúncios ou menos e o agendamento estiver ligado, a extensão posta o próximo da fila pelo preço inicial (taxa do jogo: 100.000 de gold por dia de anúncio) e, se quiser, já o coloca marcado na renovação automática com A/B/intervalo. A lista da coleção é lida no login/F5. Postagem que exija código 2FA não pode ser automática: o agendamento desliga e avisa. Apoiar amigo ficou na aba Apoiar.
 
