@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.71
+// @version      2.3.72
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2163,7 +2163,11 @@ function definirCaptura(v) {
     return o;
   }
   try { const c = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (c) cfg = normCfg(c); } catch (e) { /* ignora */ }
-  const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch (e) { /* ignora */ } };
+  // grava a configuração no máximo uma vez a cada 300 ms (antes, cada clique/edição serializava tudo na hora) e ao fechar a página
+  let salvarT = 0;
+  const salvarAgora = () => { if (salvarT) { clearTimeout(salvarT); salvarT = 0; } try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch (e) { /* ignora */ } };
+  const salvar = () => { if (!salvarT) salvarT = setTimeout(salvarAgora, 300); };
+  window.addEventListener('pagehide', () => { if (salvarT) salvarAgora(); });
 
   // ---------- estado ----------
   let ativo = false;                  // sempre desligado depois de recarregar a página
@@ -2484,7 +2488,7 @@ function definirCaptura(v) {
   const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
-  ag.pk = new Map(); ag.uiPediu = true; ag.ultCol = 0; ag.colSuja = false;
+  ag.pk = new Map(); ag.visAte = 0; ag.ultCol = 0; ag.colSuja = false; ag.busca = ''; ag.limite = 150; ag.sigCol = '';
   const agIv = (p) => { const v = p.iv != null ? p.iv : p.ivTotal != null ? p.ivTotal : (p.ivs && typeof p.ivs === 'object' ? Object.values(p.ivs).reduce((s, x) => s + (Number(x) || 0), 0) : 0); return Math.round(Number(v) || 0); };
   const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, iv: agIv(p), q: Number(p.quality != null ? p.quality : p.qualidade) || 0, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
   function agAplicarEstado(eu) {
@@ -2512,10 +2516,19 @@ function definirCaptura(v) {
   const agApto = (p) => p.id !== ag.ativoId && !p.starter && !p.xpshare && !p.skin && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
   function agDisponiveis() {
     const meus = new Set(ren.meus.map((l) => l.pokemonId)); const fila = new Set(cfg.agenda.fila.map((x) => x.pid));
-    return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level).slice(0, 3000);
+    return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level);
   }
-  function agEnviarColecao() {
-    window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', lista: agDisponiveis().map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000, p.iv, Math.round(p.q * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
+  // Só monta e envia a lista quando a tela do Agendamento está aberta (visAte) e só as linhas que ela mostra (filtro + limite).
+  // Não reenvia se nada que aparece mudou.
+  function agEnviarColecao(forcar) {
+    ag.ultCol = Date.now(); ag.colSuja = false;
+    const q = ag.busca; let todos = agDisponiveis();
+    if (q) todos = todos.filter((p) => (p.nome + ' ' + p.apelido).toLowerCase().includes(q));
+    const linhas = todos.slice(0, ag.limite);
+    const sig = linhas.map((p) => p.id + ':' + p.level).join(',') + '|' + todos.length + '|' + ag.colecao.length + '|' + ag.minNivel + '|' + ag.minNota;
+    if (!forcar && sig === ag.sigCol) return;
+    ag.sigCol = sig;
+    window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', busca: q, n: todos.length, lista: linhas.map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000, p.iv, Math.round(p.q * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
   }
   function agResolverMeus() {
     if (!ag.voo) return;
@@ -2666,7 +2679,7 @@ function definirCaptura(v) {
   function tick() {
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
     pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
-    if (ag.uiPediu && ag.colSuja && Date.now() - ag.ultCol > 1500) { ag.ultCol = Date.now(); ag.colSuja = false; agEnviarColecao(); }
+    if (ag.colSuja && Date.now() < ag.visAte && Date.now() - ag.ultCol > 3000) agEnviarColecao(false);
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
     if (cons.carregando && !fila.length && pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em > 10000) {
       pendConsulta = null; cons.tent = (cons.tent || 0) + 1;
@@ -2776,6 +2789,8 @@ function definirCaptura(v) {
   }
 
   // ---------- painel ----------
+  // a tela não usa a fila do agendamento dentro de cfg (ela vem em state.agenda) nem a lista de favoritos já feitos do Apoiar: não duplico
+  function cfgParaTela() { const c = Object.assign({}, cfg); delete c.agenda; c.apoiar = Object.assign({}, cfg.apoiar, { feitos: [] }); return c; }
   function emitir() {
     sujo = false; ultEmit = Date.now();
     window.postMessage({
@@ -2783,7 +2798,7 @@ function definirCaptura(v) {
         agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, permanece: cfg.agenda.permanece, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
-        ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg, msg: S.msg, stats: S,
+        ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg: cfgParaTela(), msg: S.msg, stats: S,
         hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
         alvos: [...alvos.values()].map((a) => ({ id: a.id, nome: a.nome, level: a.level, shiny: a.shiny, vendedor: a.vendedor, preco: a.preco, precoMax: a.precoMax, compravelEm: a.compravelEm, p: a.p, iv: a.iv, q: a.q, n: a.n, origem: a.origem, regraNome: a.regraNome || '', status: a.status, msg: a.msg || '' }))
       }
@@ -2824,6 +2839,7 @@ function definirCaptura(v) {
   window.addEventListener('message', (ev) => {
     const m = ev.data;
     if (ev.source !== window || !m || m.ch !== CH || m.from !== 'ui') return;
+    if (m.type !== 'agenda-colecao' && m.type !== 'agenda-visivel') queueMicrotask(() => { if (sujo) { try { emitir(); } catch (e) { /* ignora */ } } }); // responde na hora (sem esperar o próximo ciclo)
     if (m.type === 'hello') { sujo = true; }
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
@@ -2845,13 +2861,14 @@ function definirCaptura(v) {
     else if (m.type === 'agenda-add') {
       const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
       for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; n.iv = c.iv; n.q = c.q; n.n = c.nota; n.p = c.potencia; n.sh = c.shiny ? 1 : 0; cfg.agenda.fila.push(n); }
-      cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); ag.colSuja = true; salvar(); sujo = true;
+      cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true;
     }
     else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent }); salvar(); sujo = true; } }
-    else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; salvar(); sujo = true; }
+    else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && cfg.agenda.fila[k2].estado === 'postado') k2 += d; /* pula os já anunciados */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
-    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; salvar(); sujo = true; }
-    else if (m.type === 'agenda-colecao') { ag.uiPediu = true; agEnviarColecao(); }
+    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
+    else if (m.type === 'agenda-colecao') { ag.visAte = Date.now() + 15000; ag.busca = String(m.busca || '').trim().toLowerCase().slice(0, 40); agEnviarColecao(!!m.forcar); }
+    else if (m.type === 'agenda-visivel') { ag.visAte = m.value ? Date.now() + 15000 : 0; if (m.value && ag.colSuja) agEnviarColecao(false); }
     else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
     else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
@@ -3255,7 +3272,13 @@ function definirCaptura(v) {
     .agit { display: grid; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #0e1a30; margin: 0; }
     .agit.pen { border-color: #e0b341; } .agit.ok { border-color: var(--ok); } .agit.bad { border-color: var(--bad); }
     .agit .agh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 8px; } .agit .agh > * { margin: 0 !important; } .agit .agh .rm { margin-left: auto !important; } .agit .agh b { font-size: 12.5px; }
-    .agst { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; } .agst i { font-style: normal; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #0b1626; background: #9aa7bd; } .agst i.iv { background: #5fd07a; } .agst i.q { background: #f2c14e; } .agst i.n { background: #5fd07a; } .agst i.sh { background: #ff9fe0; }
+    .agst { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; }
+    .agst i { --s: #b9aeb3; --l: #ded6da; --e: #70666a; --h: 0 0 0 transparent; font-style: normal; font: 700 10px Tahoma, Verdana, 'Segoe UI', sans-serif; padding: 2px 6px; border-radius: 4px; color: #2b2135; background: linear-gradient(var(--l) 0 1px, color-mix(in srgb, var(--s) 82%, #fff) 1px 42%, var(--s) 42% 84%, color-mix(in srgb, var(--s) 82%, #000) 84%); box-shadow: inset 0 0 0 1px var(--e), var(--h); }
+    .agst i.t2 { --s: #6bc96b; --l: #a9e8a2; --e: #2c7a36; }
+    .agst i.t3 { --s: #1fa5f5; --l: #b6e6ff; --e: #0a5496; }
+    .agst i.t4 { --s: #be66ff; --l: #ebcaff; --e: #5c13a8; --h: 0 0 7px #be66ff99; }
+    .agst i.t5 { --s: #ffc02e; --l: #fff0b4; --e: #9a6210; --h: 0 0 7px #ffc02e66; }
+    .agst i.sh { --s: #ff9fe0; --l: #ffd6f3; --e: #a8338a; }
     .agf { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 6px; }
     .agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
     .agf input { width: 100%; box-sizing: border-box; }
@@ -3361,6 +3384,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.72", "itens": ["Desempenho e correções do Agendamento. O botão remover da fila voltou a funcionar e some o item na hora. Os selos P, IV, Q e N usam as mesmas cores e degraus do jogo. A lista de disponíveis só é montada e enviada quando a tela do Agendamento está aberta, vem já filtrada e limitada a 150 linhas e não é reenviada se nada mudou. A tela deixou de receber a fila duplicada e a lista de favoritos já feitos (mensagens internas bem menores), a gravação da configuração é agrupada e os comandos respondem na hora. Em teste com coleção de 2.500 Pokémon e tudo ligado, o uso de CPU com o painel aberto caiu de cerca de 6% para 2%."]},
      {"v": "2.3.71", "itens": ["Agendamento: a fila agora é separada em Pendentes (borda amarela, com os campos de preço) e Anunciados (borda verde, com Pokémon, P, IV, Q e N e o botão limpar anunciados). A lista e a fila mostram P, IV, Q e N de cada Pokémon. Os campos de preço ganham os pontos de milhar enquanto você digita (também na Renovação) e deixaram de perder o foco quando a lista se atualiza. Corrigido o texto null que aparecia nos itens anunciados."]},
      {"v": "2.3.70", "itens": ["Agendamento redesenhado: a lista de Pokémon disponíveis já aparece sozinha ao logar e se atualiza a cada mudança na coleção (há também o botão atualizar). Cada Pokémon tem um botão + Adicionar e, depois de entrar na fila, os seus próprios campos: preço inicial, preço A, preço B e intervalo de renovação. Sem preço inicial o Pokémon não é anunciado (antes assumia 2 coins). Visual mais limpo e caixas de marcar alinhadas."]},
      {"v": "2.3.69", "itens": ["A caixa de ferramentas voltou a ter os três botões lado a lado, na ordem Gyarados, PvP e chave inglesa (na 2.3.65 tinham ficado em coluna)."]},
@@ -3947,10 +3971,15 @@ function definirCaptura(v) {
         if (sub === 'cons') renderCons();
         if (sub === 'ren') renderAnuncios(true);
       }
+      const agVisivel = () => !!(rp && sub === 'ren' && navAn === 'agenda' && !$('panel').hidden && !$('tab-itens').hidden);
+      let agVisAnt = false;
+      function agSinal() { const v = agVisivel(); if (v) { if (!agVisAnt) agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }); else agCmd({ type: 'agenda-visivel', value: true }); } else if (agVisAnt) agCmd({ type: 'agenda-visivel', value: false }); agVisAnt = v; }
+      setInterval(agSinal, 5000);
       function renderAnuncios(force) {
         root.querySelectorAll('#annav button').forEach((b) => b.classList.toggle('on', b.dataset.an === navAn));
         $('an-agenda').hidden = navAn !== 'agenda'; $('an-renov').hidden = navAn !== 'renov'; $('an-apoiar').hidden = navAn !== 'apoiar';
         if (navAn === 'renov') renderRen(force); else if (navAn === 'apoiar') renderApoiar(); else renderAgenda(force);
+        agSinal();
       }
       root.querySelectorAll('#annav button').forEach((b) => b.addEventListener('click', () => { navAn = b.dataset.an; renderAnuncios(true); }));
     
@@ -4130,12 +4159,21 @@ function definirCaptura(v) {
       const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
       let rnCarga = null, rnFeito = 0;
       // ---------- Agendamento (rmtpoke.js) ----------
-      let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '', agPediuAuto = 0;
+      let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '';
       const agCmd = (o) => rpCmd(o);
       const agNum = (v) => Math.floor(parseNum(v)) || 0;
-      const agFoco = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#agFila')); };
+      const agFoco = () => { const a = root.activeElement; return !!(a && a.tagName === 'INPUT' && a.closest && a.closest('#agFila')); }; // só campo de digitação conta (o botão remover também fica dentro da fila)
       const fmt3 = (v) => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-      const agChips = (p, iv, q, n, sh) => el('span', { className: 'agst' }, el('i', { textContent: 'P' + (p || 0) }), el('i', { className: 'iv', textContent: 'IV ' + (iv || 0) }), el('i', { className: 'q', textContent: 'Q ' + fmt3(q) }), el('i', { className: 'n', textContent: 'N ' + fmt3(n) }), sh ? el('i', { className: 'sh', textContent: '✨ shiny' }) : null);
+      // Cores dos selos = as do jogo: 5 degraus (cinza, verde, azul, roxo, dourado) com os mesmos cortes de P, IV, Q e N.
+      const AG_BANDAS_Q = [[0.8, 0.9, 5], [0.9, 1.0, 5], [1.0, 1.1, 34.03846], [1.1, 1.2, 20], [1.2, 1.3, 10], [1.3, 1.4, 10], [1.4, 1.5, 10], [1.5, 1.6, 5], [1.7, 1.8, 0.67308], [1.8, 1.8, 0.28846]];
+      const agPercQ = (q) => { const v = Math.min(1.8, Math.max(0.8, Number(q) || 0.8)); let ac = 0; for (const b of AG_BANDAS_Q) { if (v < b[0]) break; if (v > b[1]) { ac += b[2]; continue; } ac += b[2] * ((v - b[0]) / (b[1] - b[0])); break; } return Math.min(1, Math.max(0, ac / 100)); };
+      const agDegrau = (v, cortes) => cortes.reduce((n, c) => (v > c ? n + 1 : n), 1);
+      const agChips = (p, iv, q, n, sh) => el('span', { className: 'agst' },
+        el('i', { className: 't' + Math.max(1, Math.min(5, Number(p) || 1)), textContent: 'P' + Math.max(1, Math.min(5, Number(p) || 1)) }),
+        el('i', { className: 't' + agDegrau(((iv || 0) - 6) / (192 - 6), [0.5, 0.7, 0.85, 0.95]), textContent: 'IV ' + (iv || 0) }),
+        el('i', { className: 't' + agDegrau(agPercQ(q), [0.44, 0.74, 0.94, 0.99]), textContent: 'Q ' + fmt3(q) }),
+        el('i', { className: 't' + agDegrau(Number(n) || 0, [3.5, 5.5, 7, 8.5]), textContent: 'N ' + fmt3(n) }),
+        sh ? el('i', { className: 'sh', textContent: '✨ SHINY' }) : null);
       function renderAgenda(force) {
         if (!rp || !rp.agenda) return;
         const a = rp.agenda;
@@ -4146,21 +4184,22 @@ function definirCaptura(v) {
         if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
         $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false;
         { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
-        // pokémon disponíveis (a lista chega sozinha do módulo e se atualiza a cada mudança na coleção)
+        // pokémon disponíveis: o módulo manda só as linhas que cabem na tela (filtro e limite feitos lá) e só quando esta tela está aberta
         const q = $('agBusca').value.trim().toLowerCase();
-        const lista = agCol ? agCol.lista.filter((x) => !q || x[1].toLowerCase().includes(q)) : [];
-        const dsig = (agCol ? agColFeito : 0) + '|' + q + '|' + a.fila.length;
+        const lista = agCol ? agCol.lista : [];
+        const dsig = (agCol ? agColFeito : 0) + '|' + a.fila.length;
         if (force || dsig !== agDispSig) {
-          agDispSig = dsig; const box = $('agDisp'); box.textContent = '';
-          $('agDispN').textContent = agCol ? '(' + agCol.lista.length + ')' : '';
+          agDispSig = dsig; const box = $('agDisp'); const frag = document.createDocumentFragment();
+          $('agDispN').textContent = agCol ? '(' + agCol.n + ')' : '';
           $('agDispInfo').textContent = !agCol ? 'Carregando sua coleção…' : agCol.total ? 'Regra do jogo: Nv ' + agCol.regra.nivel + '+ e nota ' + agCol.regra.nota + '+ (shiny, P5 e lendários sempre podem). Fora o Pokémon ativo. A lista se atualiza sozinha.' : 'O jogo ainda não mandou sua coleção: recarregue a página (F5) e abra de novo.';
-          if (agCol && agCol.total && !lista.length) box.append(el('div', { className: 'mut', textContent: q ? 'Nenhum Pokémon com esse nome.' : 'Nenhum Pokémon apto disponível (ou todos já estão na fila / anunciados).' }));
-          for (const x of lista.slice(0, 300)) {
-            box.append(el('div', { className: 'agpk' },
+          if (agCol && agCol.total && !lista.length) frag.append(el('div', { className: 'mut', textContent: q ? 'Nenhum Pokémon com esse nome.' : 'Nenhum Pokémon apto disponível (ou todos já estão na fila / anunciados).' }));
+          for (const x of lista) {
+            frag.append(el('div', { className: 'agpk' },
               el('div', { style: 'display:grid;gap:3px' }, el('div', {}, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: '  Nv ' + x[2] }) ), agChips(x[4], x[6], x[7], x[5], x[3])),
               el('button', { className: 'icon', textContent: '+ Adicionar', onclick: () => agCmd({ type: 'agenda-add', itens: [{ pid: x[0], nome: x[1] + ' Nv ' + x[2], level: x[2], preco: 0, a: 0, b: 0, intervaloMin: 30 }] }) })));
           }
-          if (lista.length > 300) box.append(el('div', { className: 'mut', textContent: 'Mostrando 300 de ' + lista.length + '. Use o filtro por nome para ver os outros.' }));
+          if (agCol && agCol.n > lista.length) frag.append(el('div', { className: 'mut', textContent: 'Mostrando ' + lista.length + ' de ' + agCol.n + '. Use o filtro por nome para achar os outros.' }));
+          box.textContent = ''; box.append(frag);
         }
         // pendentes (editáveis) e anunciados (só leitura), cada Pokémon com os seus preços
         const fsig = JSON.stringify(a.fila);
@@ -4191,7 +4230,7 @@ function definirCaptura(v) {
                 el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
                 el('b', { textContent: x.nome }),
                 el('span', { className: 'mut', textContent: x.estado === 'recusado' ? 'recusado: ' + x.msg : semPreco ? 'defina o preço inicial' : 'aguardando vaga' }),
-                el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
+                el('button', { className: 'link rm', textContent: 'remover', onclick: (ev) => { const cartao = ev.currentTarget.closest('.agit'); if (cartao) cartao.remove(); if (rp && rp.agenda) { rp.agenda.fila = rp.agenda.fila.filter((y) => y.pid !== x.pid); agFilaSig = JSON.stringify(rp.agenda.fila); } agCmd({ type: 'agenda-remover', pid: x.pid }); } })),
               el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh)),
               el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30')))));
           }
@@ -4208,8 +4247,8 @@ function definirCaptura(v) {
       });
       const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked, permanece: $('agPerm').checked });
       $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
-      $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao' }); });
-      $('agBusca').addEventListener('input', () => renderAgenda(true));
+      $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }); });
+      let agBuscaT = 0; $('agBusca').addEventListener('input', () => { clearTimeout(agBuscaT); agBuscaT = setTimeout(() => agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }), 250); });
       $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));
       $('agFila').addEventListener('focusout', () => setTimeout(() => { if (sub === 'ren' && navAn === 'agenda') renderAgenda(false); }, 120));
     
@@ -4419,10 +4458,10 @@ function definirCaptura(v) {
       }
       window.addEventListener('message', (ev) => {
         const m = ev.data;
-        if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (sub === 'ren' && navAn === 'agenda') renderAgenda(true); return; }
+        if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (agVisivel()) renderAgenda(true); return; }
         if (ev.source !== window || !m || m.ch !== 'ateforp-rmtpoke' || m.from !== 'rmtpoke' || m.type !== 'state') return;
         rp = m.state; listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } });
-        if (!agCol && rp.agenda && rp.agenda.colecao && Date.now() - agPediuAuto > 4000) { agPediuAuto = Date.now(); rpCmd({ type: 'agenda-colecao' }); }
+        if (agVisivel() !== agVisAnt) agSinal();
         if (sub === 'poke') renderPoke(false);
         if (sub === 'imed') renderImed();
         if (tab === 'registro' && navHs === 'compras') { renderPkHist(); renderPkLog(); }

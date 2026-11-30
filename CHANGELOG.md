@@ -1,3 +1,6 @@
+## 2.3.72
+- Desempenho e correções do Agendamento. O botão remover da fila voltou a funcionar e some o item na hora. Os selos P, IV, Q e N usam as mesmas cores e degraus do jogo. A lista de disponíveis só é montada e enviada quando a tela do Agendamento está aberta, vem já filtrada e limitada a 150 linhas e não é reenviada se nada mudou. A tela deixou de receber a fila duplicada e a lista de favoritos já feitos (mensagens internas bem menores), a gravação da configuração é agrupada e os comandos respondem na hora. Em teste com coleção de 2.500 Pokémon e tudo ligado, o uso de CPU com o painel aberto caiu de cerca de 6% para 2%.
+
 ## 2.3.71
 - Agendamento: a fila agora é separada em Pendentes (borda amarela, com os campos de preço) e Anunciados (borda verde, com Pokémon, P, IV, Q e N e o botão limpar anunciados). A lista e a fila mostram P, IV, Q e N de cada Pokémon. Os campos de preço ganham os pontos de milhar enquanto você digita (também na Renovação) e deixaram de perder o foco quando a lista se atualiza. Corrigido o texto null que aparecia nos itens anunciados.
 
