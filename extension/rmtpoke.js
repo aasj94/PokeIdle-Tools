@@ -35,7 +35,7 @@
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -77,8 +77,9 @@
     if (num(c.intervaloS) >= INTERVALO_MIN && num(c.intervaloS) <= 600) o.intervaloS = num(c.intervaloS);
     if (num(c.antecipaMs) >= 0 && num(c.antecipaMs) <= 1000) o.antecipaMs = Math.floor(num(c.antecipaMs));
     if (Array.isArray(c.regras)) o.regras = c.regras.slice(0, 20).map(normRegra);
-    if (Array.isArray(c.renova)) o.renova = c.renova.slice(0, 30).map(normRen);
+    if (Array.isArray(c.renova)) o.renova = c.renova.slice(0, 200).map(normRen);
     o.renAtivo = !!c.renAtivo;
+    o.renTotal = Math.max(0, Math.floor(Number(c.renTotal) || 0));
     o.apoiar = normApoiar(c.apoiar);
     return o;
   }
@@ -493,7 +494,7 @@
 
   // ---------- renovação automática de anúncios (Meus anúncios) ----------
   // O jogo só deixa mudar o preço de novo 30 min depois; a edição leva o anúncio ao topo dos recentes.
-  const ren = { ativo: !!cfg.renAtivo, meus: [], em: 0, pend: 0, forcar: !!cfg.renAtivo, msg: cfg.renAtivo ? 'Ligada · carregando seus anúncios…' : 'Desligada.', voo: new Map(), renovadas: 0 };
+  const ren = { ativo: !!cfg.renAtivo, meus: [], em: 0, pend: 0, forcar: !!cfg.renAtivo, msg: cfg.renAtivo ? 'Ligada · carregando seus anúncios…' : 'Desligada.', voo: new Map(), renovadas: cfg.renTotal || 0 };
   function aoMeus(m) {
     ren.pend = 0; ren.em = Date.now();
     const linhas = (m.linhas || []).filter((l) => l && l.tipo === 'pokemon').map((l) => Object.assign(ln(l), { editavelEm: Number(l.editavelEm) || 0, qtd: l.qtd || 1 }));
@@ -506,7 +507,7 @@
         ren.voo.delete(id);
         const r = cfg.renova.find((x) => x.id === id);
         if (r) { r.renovacoes++; r.ultima = Date.now(); salvar(); }
-        ren.renovadas++;
+        ren.renovadas++; cfg.renTotal = ren.renovadas; salvar();
         log('Anúncio renovado: ' + l.nome + ' Nv ' + l.level + ' (' + id + ') agora por ' + fmtN(l.preco) + (r ? ' · renovações: ' + r.renovacoes : ''), 'ok');
       }
     }
@@ -611,7 +612,7 @@
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, rt = cfg.renTotal; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.renTotal = rt; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
@@ -625,7 +626,12 @@
     else if (m.type === 'ren-carregar') { ren.forcar = true; ren.em = 0; if (!ren.ativo) { const ws = getWs(); if (ws && ws.readyState === 1 && podeConsultar(true) && enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } sujo = true; }
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
     else if (m.type === 'apoiar-cfg') { const f = cfg.apoiar.feitos, at = cfg.apoiar.ativo; cfg.apoiar = normApoiar(Object.assign({}, m.apoiar, { ativo: at, feitos: f })); if (!cfg.apoiar.permanece) log('Apoiar amigo: ao logar de novo ele começa desligado (a lista de amigos continua salva)', 'info'); salvar(); sujo = true; }
-    else if (m.type === 'ren-cfg') { cfg.renova = (Array.isArray(m.regras) ? m.regras : []).slice(0, 30).map(normRen); salvar(); sujo = true; }
+    else if (m.type === 'ren-cfg') {
+      const novas = (Array.isArray(m.regras) ? m.regras : []).slice(0, 200).map(normRen).filter((x) => x.id);
+      const mapa = new Map(cfg.renova.map((x) => [x.id, x]));
+      for (const n of novas) { const o = mapa.get(n.id); if (o) { n.renovacoes = Math.max(n.renovacoes, o.renovacoes); n.ultima = Math.max(n.ultima, o.ultima); } mapa.set(n.id, n); }
+      cfg.renova = [...mapa.values()].slice(0, 200); salvar(); sujo = true;
+    }
     else if (m.type === 'armar') {
       const a = busca.rows.find((r) => r.id === m.id);
       if (!a) return;

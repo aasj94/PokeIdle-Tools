@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## v2.3.63
+- Renovação: total de renovados persiste após atualizar a página; regras salvas por mesclagem (não apagam as outras); limite 200.
+
 ## v2.3.62
 - Renovação: lista recolhível, Selecionar todos/Desmarcar todos, resumo; Apoiar amigo abaixo da lista, com Permanecer ativo ao se logar.
 
