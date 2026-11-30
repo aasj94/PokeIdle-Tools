@@ -668,7 +668,7 @@
 @keyframes ate-brilho { 0%, 100% { filter: drop-shadow(0 0 1px rgba(255,220,120,.4)) brightness(1); } 50% { filter: drop-shadow(0 0 7px rgba(255,225,120,.95)) brightness(1.18); } }
 .ate-dock .at-open.on { box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(6,22,48,.45), inset 0 0 0 1px #ffd166, 0 0 0 1px #14355f, 0 2px 0 1px #0b1b33, 0 0 14px rgba(255,209,102,.6); }
 /* caixa de ferramentas: a cor da borda mostra a conexão (verde = conectado, amarelo = aguardando, vermelho = sem conexão) */
-.ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: auto; align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
+.ate-dock.toolbox { --tb: #ff4d4f; position: relative; display: grid; grid-template-columns: repeat(3, auto); grid-auto-flow: column; align-items: center; justify-items: center; justify-content: center; gap: 9px; box-sizing: border-box; width: fit-content; max-width: 100%;
   margin: 16px auto 6px; padding: 9px 12px; border: 2px solid var(--tb); border-radius: 12px; background: linear-gradient(180deg, #14263f 0%, #0b1627 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px #0b1b33, 0 0 12px color-mix(in srgb, var(--tb) 55%, transparent); transition: border-color .25s, box-shadow .25s; }
 .ate-dock.toolbox::before { content: ""; position: absolute; top: -11px; left: 50%; width: 30px; height: 10px; transform: translateX(-50%); box-sizing: border-box;

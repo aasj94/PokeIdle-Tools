@@ -1,3 +1,6 @@
+## 2.3.69
+- A caixa de ferramentas voltou a ter os três botões lado a lado, na ordem Gyarados, PvP e chave inglesa (na 2.3.65 tinham ficado em coluna).
+
 ## 2.3.68
 - Agendamento: nova opção "Permanecer ativo ao se logar". Ligada (padrão), o agendamento volta ligado depois de F5 ou queda; desligada, volta desligado ao logar. A fila de Pokémon agendados fica salva nos dois casos.
 
