@@ -71,7 +71,7 @@
     const fila = [];
     for (const x of Array.isArray(a.fila) ? a.fila : []) {
       const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
-      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), preco: Math.max(2, i(x.preco)), a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
@@ -423,7 +423,7 @@
   const ag = { colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
-  ag.pk = new Map(); ag.uiPediu = false; ag.ultCol = 0; ag.colSuja = false;
+  ag.pk = new Map(); ag.uiPediu = true; ag.ultCol = 0; ag.colSuja = false;
   const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
   function agAplicarEstado(eu) {
     if (!eu || typeof eu !== 'object') return;
@@ -492,7 +492,9 @@
     if (n >= ag.max) { ag.msg = n + ' de ' + ag.max + ' anúncios: sem vaga, aguardando.'; return; }
     if (Date.now() < ag.pausaAte) { ag.msg = 'Pausa curta depois de uma recusa.'; return; }
     if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) return;
-    const f = pend[0];
+    const prontos = pend.filter((x) => x.preco >= 2);
+    if (!prontos.length) { ag.msg = 'Defina o preço inicial dos Pokémon da fila.'; return; }
+    const f = prontos[0];
     if (!ag.colecao.some((p) => p.id === f.pid)) { f.estado = 'recusado'; f.msg = 'não está mais na sua coleção'; salvar(); log('Agendamento: ' + f.nome + ' não está mais na coleção; pulado', 'erro'); sujo = true; return; }
     if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: 'gold', dias: cfg.agenda.dias })) {
       marcarReq(); ag.voo = { item: f, em: Date.now() }; ren.em = 0; ag.msg = 'Anunciando ' + f.nome + '…';
@@ -780,12 +782,12 @@
     else if (m.type === 'agenda-add') {
       const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
       for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; cfg.agenda.fila.push(n); }
-      cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); salvar(); sujo = true;
+      cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); ag.colSuja = true; salvar(); sujo = true;
     }
     else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent }); salvar(); sujo = true; } }
-    else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); salvar(); sujo = true; }
+    else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; if (k >= 0 && k + d >= 0 && k + d < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k + d, 0, x); salvar(); sujo = true; } }
-    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); salvar(); sujo = true; }
+    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); ag.colSuja = true; salvar(); sujo = true; }
     else if (m.type === 'agenda-colecao') { ag.uiPediu = true; agEnviarColecao(); }
     else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
     else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }

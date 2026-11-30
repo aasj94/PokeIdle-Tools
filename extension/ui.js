@@ -637,8 +637,7 @@ function createUI(root) {
   const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
   let rnCarga = null, rnFeito = 0;
   // ---------- Agendamento (rmtpoke.js) ----------
-  let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '';
-  const agSel = new Set();
+  let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '', agPediuAuto = 0;
   const agCmd = (o) => rpCmd(o);
   const agNum = (v) => Math.floor(parseNum(v)) || 0;
   const agFoco = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#agFila')); };
@@ -653,36 +652,44 @@ function createUI(root) {
     $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false;
     { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
     $('agFilaN').textContent = '(' + a.fila.length + ')';
-    // lista de aptos
+    // pokémon disponíveis (a lista chega sozinha do módulo e se atualiza a cada mudança na coleção)
     const q = $('agBusca').value.trim().toLowerCase();
     const lista = agCol ? agCol.lista.filter((x) => !q || x[1].toLowerCase().includes(q)) : [];
-    const dsig = (agCol ? agColFeito : 0) + '|' + q + '|' + agSel.size + '|' + a.fila.length;
+    const dsig = (agCol ? agColFeito : 0) + '|' + q + '|' + a.fila.length;
     if (force || dsig !== agDispSig) {
       agDispSig = dsig; const box = $('agDisp'); box.textContent = '';
-      $('agDispInfo').textContent = !agCol ? 'Clique em "Listar Pokémon aptos" para ver os da sua coleção.' : agCol.total ? lista.length + ' apto(s)' + (q ? ' com esse filtro' : '') + ' · ' + agSel.size + ' selecionado(s) · regra do jogo: Nv ' + agCol.regra.nivel + '+ e nota ' + agCol.regra.nota + '+ (shiny e P5 sempre podem); fora da equipe' : 'O jogo ainda não mandou sua coleção: recarregue a página (F5) e tente de novo.';
+      $('agDispN').textContent = agCol ? '(' + agCol.lista.length + ')' : '';
+      $('agDispInfo').textContent = !agCol ? 'Carregando sua coleção…' : agCol.total ? 'Regra do jogo: Nv ' + agCol.regra.nivel + '+ e nota ' + agCol.regra.nota + '+ (shiny, P5 e lendários sempre podem). Fora o Pokémon ativo. A lista se atualiza sozinha.' : 'O jogo ainda não mandou sua coleção: recarregue a página (F5) e abra de novo.';
+      if (agCol && agCol.total && !lista.length) box.append(el('div', { className: 'mut', textContent: q ? 'Nenhum Pokémon com esse nome.' : 'Nenhum Pokémon apto disponível (ou todos já estão na fila / anunciados).' }));
       for (const x of lista.slice(0, 300)) {
-        const cb = el('input', { type: 'checkbox', checked: agSel.has(x[0]) });
-        cb.addEventListener('change', () => { if (cb.checked) agSel.add(x[0]); else agSel.delete(x[0]); agDispSig = ''; $('agDispInfo').textContent = lista.length + ' apto(s) · ' + agSel.size + ' selecionado(s)'; });
-        box.append(el('div', { className: 'row-poke' }, el('label', { style: 'display:inline-flex;align-items:center;gap:6px' }, cb, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: ' Nv ' + x[2] + ' · P' + x[4] + ' · N ' + fmt(x[5]) + (x[3] ? ' ✨' : '') }))));
+        box.append(el('div', { className: 'agpk' },
+          el('div', {}, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: '  Nv ' + x[2] + ' · P' + x[4] + ' · N ' + fmt(x[5]) + (x[3] ? ' ✨' : '') })),
+          el('button', { className: 'icon', textContent: '+ Adicionar', onclick: () => agCmd({ type: 'agenda-add', itens: [{ pid: x[0], nome: x[1] + ' Nv ' + x[2], level: x[2], preco: 0, a: 0, b: 0, intervaloMin: 30 }] }) })));
       }
       if (lista.length > 300) box.append(el('div', { className: 'mut', textContent: 'Mostrando 300 de ' + lista.length + '. Use o filtro por nome para ver os outros.' }));
     }
-    // fila
+    // fila: cada Pokémon com os seus preços
     const fsig = JSON.stringify(a.fila);
     if (force || (fsig !== agFilaSig && !agFoco())) {
       agFilaSig = fsig; const box = $('agFila'); box.textContent = '';
-      if (!a.fila.length) box.append(el('div', { className: 'mut', textContent: 'A fila está vazia.' }));
+      if (!a.fila.length) box.append(el('div', { className: 'mut', textContent: 'A fila está vazia. Use "+ Adicionar" na lista acima.' }));
       a.fila.forEach((x) => {
-        const campo = (k, ph) => { const i = el('input', { type: 'text', placeholder: ph, value: String(x[k] || ''), style: 'width:112px' }); i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } })); return i; };
+        const campo = (k, ph) => {
+          const i = el('input', { type: 'text', placeholder: ph, value: x[k] ? (k === 'intervaloMin' ? String(x[k]) : fmt(x[k])) : '' });
+          if (k === 'preco' && !(x.preco >= 2) && x.estado === 'fila') i.className = 'pend';
+          i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } }));
+          return i;
+        };
         const tag = x.estado === 'postado' ? 'ok' : x.estado === 'recusado' ? 'bad' : '';
-        box.append(el('div', { className: 'card ' + tag },
-          el('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px' },
+        const semPreco = x.estado === 'fila' && !(x.preco >= 2);
+        box.append(el('div', { className: 'agit ' + tag },
+          el('div', { className: 'agh' },
             el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }),
             el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
             el('b', { textContent: x.nome }),
-            el('span', { className: 'mut', textContent: x.estado === 'postado' ? 'anunciado ' + when(x.em) : x.estado === 'recusado' ? 'recusado: ' + x.msg : 'na fila' }),
-            el('button', { className: 'link', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
-          x.estado === 'fila' ? el('div', { className: 'row inline', style: 'flex-wrap:wrap;gap:4px 8px' }, el('label', {}, 'Inicial ', campo('preco', 'preço')), el('label', {}, 'A ', campo('a', 'A')), el('label', {}, 'B ', campo('b', 'B')), el('label', {}, 'Intervalo ', campo('intervaloMin', 'min'))) : null));
+            el('span', { className: 'mut', textContent: x.estado === 'postado' ? 'anunciado ' + when(x.em) : x.estado === 'recusado' ? 'recusado: ' + x.msg : semPreco ? 'defina o preço inicial' : 'na fila' }),
+            el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
+          x.estado === 'fila' ? el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30'))) : null));
       });
     }
   }
@@ -699,16 +706,8 @@ function createUI(root) {
   $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
   $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao' }); });
   $('agBusca').addEventListener('input', () => renderAgenda(true));
-  $('agTodos').addEventListener('click', () => { const q = $('agBusca').value.trim().toLowerCase(); for (const x of (agCol ? agCol.lista : [])) if (!q || x[1].toLowerCase().includes(q)) agSel.add(x[0]); renderAgenda(true); });
-  $('agNenhum').addEventListener('click', () => { agSel.clear(); renderAgenda(true); });
-  $('agAdd').addEventListener('click', () => {
-    const preco = agNum($('agPreco').value), A = agNum($('agA').value), B = agNum($('agB').value), iv = Number($('agInt').value) || 30;
-    if (!agSel.size) { $('agDispInfo').textContent = 'Selecione ao menos um Pokémon.'; return; }
-    if (preco < 2) { $('agDispInfo').textContent = 'Informe o preço inicial (mínimo 2).'; return; }
-    const itens = [...agSel].map((id) => { const x = agCol && agCol.lista.find((y) => y[0] === id); return { pid: id, nome: x ? x[1] + ' Nv ' + x[2] : '', level: x ? x[2] : 0, preco, a: A, b: B, intervaloMin: iv }; });
-    agCmd({ type: 'agenda-add', itens }); agSel.clear(); setTimeout(() => agCmd({ type: 'agenda-colecao' }), 400);
-  });
   $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));
+  $('agFila').addEventListener('focusout', () => setTimeout(() => { if (sub === 'ren' && navAn === 'agenda') renderAgenda(false); }, 120));
 
   // ---------- Apoiar amigo ----------
   let apNicks = null, apSig = '';
@@ -919,6 +918,7 @@ function createUI(root) {
     if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (sub === 'ren' && navAn === 'agenda') renderAgenda(true); return; }
     if (ev.source !== window || !m || m.ch !== 'ateforp-rmtpoke' || m.from !== 'rmtpoke' || m.type !== 'state') return;
     rp = m.state; listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } });
+    if (!agCol && rp.agenda && rp.agenda.colecao && Date.now() - agPediuAuto > 4000) { agPediuAuto = Date.now(); rpCmd({ type: 'agenda-colecao' }); }
     if (sub === 'poke') renderPoke(false);
     if (sub === 'imed') renderImed();
     if (tab === 'registro' && navHs === 'compras') { renderPkHist(); renderPkLog(); }

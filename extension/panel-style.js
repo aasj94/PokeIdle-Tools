@@ -118,6 +118,19 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: grid; gap: 8px; }
 .card h2 { margin: 0; }
+.agdisp { display: grid; gap: 4px; max-height: 280px; overflow-y: auto; }
+.agpk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #0e1a30; }
+.agpk b { font-size: 12px; } .agpk .mut { font-size: 10.5px; }
+.agfila { display: grid; gap: 8px; }
+.agit { display: grid; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #0e1a30; margin: 0; }
+.agit.ok { border-color: var(--ok); } .agit.bad { border-color: var(--bad); }
+.agit .agh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 8px; } .agit .agh > * { margin: 0 !important; } .agit .agh .rm { margin-left: auto !important; } .agit .agh b { font-size: 12.5px; }
+.agf { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 6px; }
+.agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
+.agf input { width: 100%; box-sizing: border-box; }
+.agf input.pend { border-color: var(--bad); }
+.chk { display: flex !important; align-items: center; gap: 8px; text-align: left; } .chk input { margin: 0; flex: 0 0 auto; }
+
 .card.master { gap: 10px; }
 .row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fld { display: grid; gap: 3px; }
