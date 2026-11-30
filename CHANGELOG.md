@@ -1,3 +1,6 @@
+## 2.3.66
+- Nova aba Mercado RMT > Pokémon > Anúncios (antes "Renovar anúncios"), dividida em Agendamento, Renovação e Apoiar. Agendamento: você escolhe, na lista de Pokémon aptos da sua coleção, quais entram na fila e define preço inicial, A, B e intervalo; quando houver 9 anúncios ou menos e o agendamento estiver ligado, a extensão posta o próximo da fila pelo preço inicial (taxa do jogo: 100.000 de gold por dia de anúncio) e, se quiser, já o coloca marcado na renovação automática com A/B/intervalo. A lista da coleção é lida no login/F5. Postagem que exija código 2FA não pode ser automática: o agendamento desliga e avisa. Apoiar amigo ficou na aba Apoiar.
+
 # Histórico de versões
 
 ## v2.3.65
