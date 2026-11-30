@@ -355,9 +355,13 @@
             <div id="agDisp" class="agdisp"></div>
           </div>
           <div class="card">
-            <h2>FILA DE AGENDAMENTO <small id="agFilaN"></small> <button id="agLimpar" class="link">limpar concluídos</button></h2>
-            <div class="mut">Defina, para cada Pokémon, o <b>preço inicial</b> (o anúncio nasce com ele) e, se quiser renovação automática, os preços <b>A</b> e <b>B</b> e o <b>intervalo de renovação</b>. Deixe A e B em branco para não renovar esse Pokémon.</div>
+            <h2>PENDENTES <small id="agFilaN"></small></h2>
+            <div class="mut">Defina, para cada Pokémon, o <b>preço inicial</b> (o anúncio nasce com ele) e, se quiser renovação automática, os preços <b>A</b> e <b>B</b> e o <b>intervalo de renovação</b>. Deixe A e B em branco para não renovar esse Pokémon. Borda amarela: aguardando vaga para anunciar.</div>
             <div id="agFila" class="agfila"></div>
+          </div>
+          <div class="card">
+            <h2>ANUNCIADOS <small id="agFeitosN"></small> <button id="agLimpar" class="link">limpar anunciados</button></h2>
+            <div id="agFeitos" class="agfila"></div>
           </div>
         </div>
         <div id="an-renov" hidden>

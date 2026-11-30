@@ -51,6 +51,26 @@ function parseNum(s) {
   return Number.isFinite(v) ? Math.round(v * mult) : 0;
 }
 
+// Campo de dinheiro: põe os pontos de milhar ENQUANTO você digita (1234567 -> 1.234.567), mantendo o cursor no lugar.
+// Se você usar atalho (50m, 1,5b, 300k) o campo não mexe no que está sendo escrito.
+function dinheiroAoDigitar(input) {
+  input.setAttribute('inputmode', 'numeric'); input.setAttribute('autocomplete', 'off');
+  input.addEventListener('input', () => {
+    const v = input.value;
+    if (/[a-z,]/i.test(v)) return;
+    const pos = input.selectionStart == null ? v.length : input.selectionStart;
+    const digitosAntes = v.slice(0, pos).replace(/\D/g, '').length;
+    const dig = v.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    const novo = dig.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    if (novo === v) return;
+    input.value = novo;
+    let n = 0, p = 0;
+    while (p < novo.length && n < digitosAntes) { if (/\d/.test(novo[p])) n++; p++; }
+    try { input.setSelectionRange(p, p); } catch (e) { /* ignora */ }
+  });
+  return input;
+}
+
 function createUI(root) {
   const $ = (id) => root.getElementById(id);
   let cfg = { enabled: false, intervalMs: 5000, rules: [] };
@@ -94,7 +114,7 @@ function createUI(root) {
   function el(tag, props, ...kids) {
     const e = document.createElement(tag);
     Object.assign(e, props || {});
-    for (const k of kids) e.append(k);
+    for (const k of kids) if (k != null && k !== false) e.append(k);
     return e;
   }
 
@@ -108,6 +128,7 @@ function createUI(root) {
 
   function numField(label, value, onChange, opts) {
     const input = el('input', { type: 'text', value: opts && opts.raw ? String(value) : fmt(value) });
+    if (!(opts && opts.raw)) dinheiroAoDigitar(input);
     input.addEventListener('change', () => {
       const v = parseNum(input.value);
       onChange(v);
@@ -641,6 +662,8 @@ function createUI(root) {
   const agCmd = (o) => rpCmd(o);
   const agNum = (v) => Math.floor(parseNum(v)) || 0;
   const agFoco = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#agFila')); };
+  const fmt3 = (v) => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const agChips = (p, iv, q, n, sh) => el('span', { className: 'agst' }, el('i', { textContent: 'P' + (p || 0) }), el('i', { className: 'iv', textContent: 'IV ' + (iv || 0) }), el('i', { className: 'q', textContent: 'Q ' + fmt3(q) }), el('i', { className: 'n', textContent: 'N ' + fmt3(n) }), sh ? el('i', { className: 'sh', textContent: '✨ shiny' }) : null);
   function renderAgenda(force) {
     if (!rp || !rp.agenda) return;
     const a = rp.agenda;
@@ -651,7 +674,6 @@ function createUI(root) {
     if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
     $('agRenov').checked = !!a.renovarAoPostar; $('agPerm').checked = a.permanece !== false;
     { const taxa = Number(a.taxaDia) || 0, dd = Number(a.dias) || 1; $('agTaxa').textContent = fmt(taxa); $('agDias').max = String(a.diasMax || 30); $('agCusto').textContent = taxa ? '= ' + fmt(taxa * dd) + ' coins por anúncio' : ''; }
-    $('agFilaN').textContent = '(' + a.fila.length + ')';
     // pokémon disponíveis (a lista chega sozinha do módulo e se atualiza a cada mudança na coleção)
     const q = $('agBusca').value.trim().toLowerCase();
     const lista = agCol ? agCol.lista.filter((x) => !q || x[1].toLowerCase().includes(q)) : [];
@@ -663,34 +685,44 @@ function createUI(root) {
       if (agCol && agCol.total && !lista.length) box.append(el('div', { className: 'mut', textContent: q ? 'Nenhum Pokémon com esse nome.' : 'Nenhum Pokémon apto disponível (ou todos já estão na fila / anunciados).' }));
       for (const x of lista.slice(0, 300)) {
         box.append(el('div', { className: 'agpk' },
-          el('div', {}, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: '  Nv ' + x[2] + ' · P' + x[4] + ' · N ' + fmt(x[5]) + (x[3] ? ' ✨' : '') })),
+          el('div', { style: 'display:grid;gap:3px' }, el('div', {}, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: '  Nv ' + x[2] }) ), agChips(x[4], x[6], x[7], x[5], x[3])),
           el('button', { className: 'icon', textContent: '+ Adicionar', onclick: () => agCmd({ type: 'agenda-add', itens: [{ pid: x[0], nome: x[1] + ' Nv ' + x[2], level: x[2], preco: 0, a: 0, b: 0, intervaloMin: 30 }] }) })));
       }
       if (lista.length > 300) box.append(el('div', { className: 'mut', textContent: 'Mostrando 300 de ' + lista.length + '. Use o filtro por nome para ver os outros.' }));
     }
-    // fila: cada Pokémon com os seus preços
+    // pendentes (editáveis) e anunciados (só leitura), cada Pokémon com os seus preços
     const fsig = JSON.stringify(a.fila);
-    if (force || (fsig !== agFilaSig && !agFoco())) {
-      agFilaSig = fsig; const box = $('agFila'); box.textContent = '';
-      if (!a.fila.length) box.append(el('div', { className: 'mut', textContent: 'A fila está vazia. Use "+ Adicionar" na lista acima.' }));
-      a.fila.forEach((x) => {
+    if (fsig !== agFilaSig && !agFoco()) { // nunca recria a fila enquanto você digita num campo dela (nem com "force", que vem da lista de aptos)
+      agFilaSig = fsig; const box = $('agFila'), feitos = $('agFeitos'); box.textContent = ''; feitos.textContent = '';
+      const pendentes = a.fila.filter((x) => x.estado !== 'postado'), anunciados = a.fila.filter((x) => x.estado === 'postado').reverse();
+      $('agFilaN').textContent = '(' + pendentes.length + ')'; $('agFeitosN').textContent = '(' + anunciados.length + ')';
+      if (!pendentes.length) box.append(el('div', { className: 'mut', textContent: 'Nenhum Pokémon pendente. Use "+ Adicionar" na lista acima.' }));
+      if (!anunciados.length) feitos.append(el('div', { className: 'mut', textContent: 'Nenhum anúncio feito pelo agendamento ainda.' }));
+      for (const x of anunciados) {
+        feitos.append(el('div', { className: 'agit ok' },
+          el('div', { className: 'agh' }, el('b', { textContent: x.nome }), el('span', { className: 'mut', textContent: 'anunciado ' + when(x.em) + ' por ' + fmt(x.preco) }),
+            el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
+          el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh))));
+      }
+      for (const x of pendentes) {
         const campo = (k, ph) => {
           const i = el('input', { type: 'text', placeholder: ph, value: x[k] ? (k === 'intervaloMin' ? String(x[k]) : fmt(x[k])) : '' });
-          if (k === 'preco' && !(x.preco >= 2) && x.estado === 'fila') i.className = 'pend';
+          if (k !== 'intervaloMin') dinheiroAoDigitar(i);
+          if (k === 'preco' && !(x.preco >= 2)) i.className = 'pend';
           i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } }));
           return i;
         };
-        const tag = x.estado === 'postado' ? 'ok' : x.estado === 'recusado' ? 'bad' : '';
         const semPreco = x.estado === 'fila' && !(x.preco >= 2);
-        box.append(el('div', { className: 'agit ' + tag },
+        box.append(el('div', { className: 'agit ' + (x.estado === 'recusado' ? 'bad' : 'pen') },
           el('div', { className: 'agh' },
             el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }),
             el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
             el('b', { textContent: x.nome }),
-            el('span', { className: 'mut', textContent: x.estado === 'postado' ? 'anunciado ' + when(x.em) : x.estado === 'recusado' ? 'recusado: ' + x.msg : semPreco ? 'defina o preço inicial' : 'na fila' }),
+            el('span', { className: 'mut', textContent: x.estado === 'recusado' ? 'recusado: ' + x.msg : semPreco ? 'defina o preço inicial' : 'aguardando vaga' }),
             el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
-          x.estado === 'fila' ? el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30'))) : null));
-      });
+          el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh)),
+          el('div', { className: 'agf' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo de renovação (min)', campo('intervaloMin', '30')))));
+      }
     }
   }
   $('agOn').addEventListener('change', async (e) => {
@@ -779,11 +811,11 @@ function createUI(root) {
     for (const l of rp.ren.meus) {
       let r = rnRegras.find((x) => x.id === l.id);
       const on = el('input', { type: 'checkbox', checked: !!(r && r.ativo) });
-      const a = el('input', { type: 'text', placeholder: 'Preço A', value: r && r.a ? String(r.a) : '' });
-      const b = el('input', { type: 'text', placeholder: 'Preço B', value: r && r.b ? String(r.b) : '' });
+      const a = dinheiroAoDigitar(el('input', { type: 'text', placeholder: 'Preço A', value: r && r.a ? fmt(r.a) : '' }));
+      const b = dinheiroAoDigitar(el('input', { type: 'text', placeholder: 'Preço B', value: r && r.b ? fmt(r.b) : '' }));
       const iv = el('input', { type: 'number', min: '30', max: '1440', step: '5', value: String(r ? r.intervaloMin : 30) });
       const set = () => {
-        if (!r) { r = criaRegra(l); a.value = String(r.a); b.value = String(r.b); }
+        if (!r) { r = criaRegra(l); a.value = fmt(r.a); b.value = fmt(r.b); }
         r.ativo = on.checked; r.a = Math.floor(parseNum(a.value)) || 0; r.b = Math.floor(parseNum(b.value)) || 0; r.intervaloMin = Math.max(30, Math.floor(Number(iv.value) || 30)); r.nome = l.nome + ' Nv ' + l.level;
         rnEnviar(); rnTempos();
       };

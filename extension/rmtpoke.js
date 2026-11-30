@@ -71,7 +71,7 @@
     const fila = [];
     for (const x of Array.isArray(a.fila) ? a.fila : []) {
       const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
-      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
@@ -424,7 +424,8 @@
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
   ag.pk = new Map(); ag.uiPediu = true; ag.ultCol = 0; ag.colSuja = false;
-  const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
+  const agIv = (p) => { const v = p.iv != null ? p.iv : p.ivTotal != null ? p.ivTotal : (p.ivs && typeof p.ivs === 'object' ? Object.values(p.ivs).reduce((s, x) => s + (Number(x) || 0), 0) : 0); return Math.round(Number(v) || 0); };
+  const agNorm = (p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, iv: agIv(p), q: Number(p.quality != null ? p.quality : p.qualidade) || 0, starter: !!p.starter, xpshare: Number(p.heldItemId) === 70050, skin: !!p.skin });
   function agAplicarEstado(eu) {
     if (!eu || typeof eu !== 'object') return;
     if (eu.activeId !== undefined) ag.ativoId = eu.activeId != null ? eu.activeId : null;
@@ -441,6 +442,7 @@
       const mk = w.mercado || {}; if (mk.pokemonMin) { ag.minNivel = Number(mk.pokemonMin.level) || 50; ag.minNota = Number(mk.pokemonMin.nota) || 3.5; } if (mk.maxAnunciosPokemon) ag.max = Number(mk.maxAnunciosPokemon) || 10;
       if (mk.diasMin) ag.diasMin = Number(mk.diasMin) || 1; if (mk.diasMax) ag.diasMax = Number(mk.diasMax) || 30; if (mk.taxaDiaria != null) ag.taxaDia = Number(mk.taxaDiaria) || 0;
       agAplicarEstado(Object.assign({}, eu, { pokemons: Array.isArray(eu.pokemons) ? eu.pokemons : [] }));
+      for (const x of cfg.agenda.fila) { const c = ag.pk.get(x.pid); if (c && x.estado === 'fila') { x.iv = c.iv; x.q = c.q; x.n = c.nota; x.p = c.potencia; x.sh = c.shiny ? 1 : 0; x.level = c.level; } }
       sujo = true;
     } catch (e) { /* ignora */ }
   }
@@ -452,7 +454,7 @@
     return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level).slice(0, 3000);
   }
   function agEnviarColecao() {
-    window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', lista: agDisponiveis().map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
+    window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', lista: agDisponiveis().map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000, p.iv, Math.round(p.q * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
   }
   function agResolverMeus() {
     if (!ag.voo) return;
@@ -781,13 +783,13 @@
     else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, renovarAoPostar: m.renovarAoPostar, permanece: m.permanece })); cfg.agenda.dias = n.dias; cfg.agenda.permanece = n.permanece; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
     else if (m.type === 'agenda-add') {
       const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
-      for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; cfg.agenda.fila.push(n); }
+      for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; n.iv = c.iv; n.q = c.q; n.n = c.nota; n.p = c.potencia; n.sh = c.shiny ? 1 : 0; cfg.agenda.fila.push(n); }
       cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); ag.colSuja = true; salvar(); sujo = true;
     }
     else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent }); salvar(); sujo = true; } }
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; salvar(); sujo = true; }
-    else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; if (k >= 0 && k + d >= 0 && k + d < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k + d, 0, x); salvar(); sujo = true; } }
-    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); ag.colSuja = true; salvar(); sujo = true; }
+    else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && cfg.agenda.fila[k2].estado === 'postado') k2 += d; /* pula os já anunciados */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; salvar(); sujo = true; }
     else if (m.type === 'agenda-colecao') { ag.uiPediu = true; agEnviarColecao(); }
     else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
     else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }

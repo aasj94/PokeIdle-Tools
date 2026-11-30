@@ -1,3 +1,6 @@
+## 2.3.71
+- Agendamento: a fila agora é separada em Pendentes (borda amarela, com os campos de preço) e Anunciados (borda verde, com Pokémon, P, IV, Q e N e o botão limpar anunciados). A lista e a fila mostram P, IV, Q e N de cada Pokémon. Os campos de preço ganham os pontos de milhar enquanto você digita (também na Renovação) e deixaram de perder o foco quando a lista se atualiza. Corrigido o texto null que aparecia nos itens anunciados.
+
 ## 2.3.70
 - Agendamento redesenhado: a lista de Pokémon disponíveis já aparece sozinha ao logar e se atualiza a cada mudança na coleção (há também o botão atualizar). Cada Pokémon tem um botão + Adicionar e, depois de entrar na fila, os seus próprios campos: preço inicial, preço A, preço B e intervalo de renovação. Sem preço inicial o Pokémon não é anunciado (antes assumia 2 coins). Visual mais limpo e caixas de marcar alinhadas.
 
