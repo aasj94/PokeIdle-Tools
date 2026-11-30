@@ -435,7 +435,7 @@ function createUI(root) {
     $('enabledHint').textContent = cfg.enabled ? 'ligada — comprando de verdade' : 'desligada';
   }
 
-  let navTop = 'compras', navPk = 'auto', navAu = 'cons';
+  let navTop = 'compras', navPk = 'auto', navAu = 'cons', navAn = 'agenda';
   const calcSub = () => (navTop === 'pokemon' ? (navPk === 'ren' ? 'ren' : navAu) : navTop);
   function renderMercadoSub() {
     sub = calcSub();
@@ -452,8 +452,14 @@ function createUI(root) {
     if (sub === 'poke') renderPoke(true);
     if (sub === 'imed') renderImed();
     if (sub === 'cons') renderCons();
-    if (sub === 'ren') { renderRen(true); renderApoiar(); }
+    if (sub === 'ren') renderAnuncios(true);
   }
+  function renderAnuncios(force) {
+    root.querySelectorAll('#annav button').forEach((b) => b.classList.toggle('on', b.dataset.an === navAn));
+    $('an-agenda').hidden = navAn !== 'agenda'; $('an-renov').hidden = navAn !== 'renov'; $('an-apoiar').hidden = navAn !== 'apoiar';
+    if (navAn === 'renov') renderRen(force); else if (navAn === 'apoiar') renderApoiar(); else renderAgenda(force);
+  }
+  root.querySelectorAll('#annav button').forEach((b) => b.addEventListener('click', () => { navAn = b.dataset.an; renderAnuncios(true); }));
 
   // ---------- Compra de Pokémon no Mercado (rmtpoke.js) ----------
   const rpCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-rmtpoke', from: 'ui' }, o), '*');
@@ -630,6 +636,79 @@ function createUI(root) {
   const rnEnviar = () => { for (const x of rnRegras || []) rnPend.add(x.id); clearTimeout(rnEnvio); rnEnvio = setTimeout(() => { rpCmd({ type: 'ren-cfg', regras: rnRegras }); setTimeout(() => rnPend.clear(), 1500); }, 300); };
   const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
   let rnCarga = null, rnFeito = 0;
+  // ---------- Agendamento (rmtpoke.js) ----------
+  let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '';
+  const agSel = new Set();
+  const agCmd = (o) => rpCmd(o);
+  const agNum = (v) => Math.floor(parseNum(v)) || 0;
+  const agFoco = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#agFila')); };
+  function renderAgenda(force) {
+    if (!rp || !rp.agenda) return;
+    const a = rp.agenda;
+    $('agOn').checked = !!a.ativo; $('agMax').textContent = a.max || 10;
+    $('agHint').textContent = a.ativo ? 'ligado' : 'desligado';
+    const pend = a.fila.filter((x) => x.estado === 'fila').length;
+    $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
+    if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
+    $('agRenov').checked = !!a.renovarAoPostar;
+    $('agFilaN').textContent = '(' + a.fila.length + ')';
+    // lista de aptos
+    const q = $('agBusca').value.trim().toLowerCase();
+    const lista = agCol ? agCol.lista.filter((x) => !q || x[1].toLowerCase().includes(q)) : [];
+    const dsig = (agCol ? agColFeito : 0) + '|' + q + '|' + agSel.size + '|' + a.fila.length;
+    if (force || dsig !== agDispSig) {
+      agDispSig = dsig; const box = $('agDisp'); box.textContent = '';
+      $('agDispInfo').textContent = !agCol ? 'Clique em "Listar Pokémon aptos" para ver os da sua coleção.' : agCol.total ? lista.length + ' apto(s)' + (q ? ' com esse filtro' : '') + ' · ' + agSel.size + ' selecionado(s) · regra do jogo: Nv ' + agCol.regra.nivel + '+ e nota ' + agCol.regra.nota + '+ (shiny e P5 sempre podem); fora da equipe' : 'O jogo ainda não mandou sua coleção: recarregue a página (F5) e tente de novo.';
+      for (const x of lista.slice(0, 300)) {
+        const cb = el('input', { type: 'checkbox', checked: agSel.has(x[0]) });
+        cb.addEventListener('change', () => { if (cb.checked) agSel.add(x[0]); else agSel.delete(x[0]); agDispSig = ''; $('agDispInfo').textContent = lista.length + ' apto(s) · ' + agSel.size + ' selecionado(s)'; });
+        box.append(el('div', { className: 'row-poke' }, el('label', { style: 'display:inline-flex;align-items:center;gap:6px' }, cb, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: ' Nv ' + x[2] + ' · P' + x[4] + ' · N ' + fmt(x[5]) + (x[3] ? ' ✨' : '') }))));
+      }
+      if (lista.length > 300) box.append(el('div', { className: 'mut', textContent: 'Mostrando 300 de ' + lista.length + '. Use o filtro por nome para ver os outros.' }));
+    }
+    // fila
+    const fsig = JSON.stringify(a.fila);
+    if (force || (fsig !== agFilaSig && !agFoco())) {
+      agFilaSig = fsig; const box = $('agFila'); box.textContent = '';
+      if (!a.fila.length) box.append(el('div', { className: 'mut', textContent: 'A fila está vazia.' }));
+      a.fila.forEach((x) => {
+        const campo = (k, ph) => { const i = el('input', { type: 'text', placeholder: ph, value: String(x[k] || ''), style: 'width:112px' }); i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } })); return i; };
+        const tag = x.estado === 'postado' ? 'ok' : x.estado === 'recusado' ? 'bad' : '';
+        box.append(el('div', { className: 'card ' + tag },
+          el('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px' },
+            el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }),
+            el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
+            el('b', { textContent: x.nome }),
+            el('span', { className: 'mut', textContent: x.estado === 'postado' ? 'anunciado ' + when(x.em) : x.estado === 'recusado' ? 'recusado: ' + x.msg : 'na fila' }),
+            el('button', { className: 'link', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
+          x.estado === 'fila' ? el('div', { className: 'row inline', style: 'flex-wrap:wrap;gap:4px 8px' }, el('label', {}, 'Inicial ', campo('preco', 'preço')), el('label', {}, 'A ', campo('a', 'A')), el('label', {}, 'B ', campo('b', 'B')), el('label', {}, 'Intervalo ', campo('intervaloMin', 'min'))) : null));
+      });
+    }
+  }
+  $('agOn').addEventListener('change', async (e) => {
+    const on = e.target.checked;
+    if (on) {
+      e.target.checked = false;
+      const ok = await confirmar('O Agendamento vai ANUNCIAR sozinho os Pokémon da fila sempre que houver vaga, e cada anúncio paga a pensão do jogo (100.000 coins × dias, não volta se você cancelar). Ligar?');
+      if (!ok) return;
+    }
+    agCmd({ type: 'agenda-ativo', value: on });
+  });
+  const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked });
+  $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg);
+  $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao' }); });
+  $('agBusca').addEventListener('input', () => renderAgenda(true));
+  $('agTodos').addEventListener('click', () => { const q = $('agBusca').value.trim().toLowerCase(); for (const x of (agCol ? agCol.lista : [])) if (!q || x[1].toLowerCase().includes(q)) agSel.add(x[0]); renderAgenda(true); });
+  $('agNenhum').addEventListener('click', () => { agSel.clear(); renderAgenda(true); });
+  $('agAdd').addEventListener('click', () => {
+    const preco = agNum($('agPreco').value), A = agNum($('agA').value), B = agNum($('agB').value), iv = Number($('agInt').value) || 30;
+    if (!agSel.size) { $('agDispInfo').textContent = 'Selecione ao menos um Pokémon.'; return; }
+    if (preco < 2) { $('agDispInfo').textContent = 'Informe o preço inicial (mínimo 2).'; return; }
+    const itens = [...agSel].map((id) => { const x = agCol && agCol.lista.find((y) => y[0] === id); return { pid: id, nome: x ? x[1] + ' Nv ' + x[2] : '', level: x ? x[2] : 0, preco, a: A, b: B, intervaloMin: iv }; });
+    agCmd({ type: 'agenda-add', itens }); agSel.clear(); setTimeout(() => agCmd({ type: 'agenda-colecao' }), 400);
+  });
+  $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));
+
   // ---------- Apoiar amigo ----------
   let apNicks = null, apSig = '';
   const apEnviar = () => rpCmd({ type: 'apoiar-cfg', apoiar: { permanece: $('apPerm').checked, nicks: apNicks || [], intervaloMin: Number($('apInt').value) || 2, paginas: Number($('apPag').value) || 15 } });
@@ -667,6 +746,7 @@ function createUI(root) {
     $('rnCarregar').textContent = rnCarga ? '↻ Carregando…' : '↻ Carregar meus anúncios';
     $('rnInfo').textContent = rnCarga ? 'Carregando seus anúncios…' : rnFeito > 0 && Date.now() - rnFeito < 5000 ? rp.ren.meus.length + ' anúncio(s) carregado(s).' : rnFeito < 0 && Date.now() + rnFeito < 6000 ? 'O jogo não respondeu a tempo. Tente de novo em alguns segundos.' : (rp.ren.msg || '');
     if (!rnRegras) rnRegras = JSON.parse(JSON.stringify((rp.cfg && rp.cfg.renova) || []));
+    for (const x of ((rp.cfg && rp.cfg.renova) || [])) if (!rnRegras.some((y) => y.id === x.id)) rnRegras.push(JSON.parse(JSON.stringify(x)));
     { const vivos = new Set(((rp.cfg && rp.cfg.renova) || []).map((x) => x.id)); const sobra = rnRegras.filter((x) => !vivos.has(x.id) && !rnPend.has(x.id)); if (sobra.length) rnRegras = rnRegras.filter((x) => !sobra.includes(x)); }
     // a contagem de renovações é do módulo: traz para a cópia da tela
     for (const r of rnRegras) { const m = ((rp.cfg && rp.cfg.renova) || []).find((x) => x.id === r.id); if (m) { r.renovacoes = m.renovacoes; r.ultima = m.ultima; } }
@@ -826,13 +906,14 @@ function createUI(root) {
   }
   window.addEventListener('message', (ev) => {
     const m = ev.data;
+    if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (sub === 'ren' && navAn === 'agenda') renderAgenda(true); return; }
     if (ev.source !== window || !m || m.ch !== 'ateforp-rmtpoke' || m.from !== 'rmtpoke' || m.type !== 'state') return;
     rp = m.state; listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } });
     if (sub === 'poke') renderPoke(false);
     if (sub === 'imed') renderImed();
     if (tab === 'registro' && navHs === 'compras') { renderPkHist(); renderPkLog(); }
     if (sub === 'cons') renderCons();
-    if (sub === 'ren') { renderRen(false); renderApoiar(); }
+    if (sub === 'ren') renderAnuncios(false);
   });
   rpCmd({ type: 'hello' });
   $('rnOn').addEventListener('change', (e) => rpCmd({ type: 'ren-ativo', value: e.target.checked }));

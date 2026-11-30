@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.65
+// @version      2.3.66
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2096,7 +2096,7 @@ function definirCaptura(v) {
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, agenda: { ativo: false, dias: 7, renovarAoPostar: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -2126,6 +2126,18 @@ function definirCaptura(v) {
     };
   }
   const renValida = (r) => r.ativo && r.id > 0 && r.a >= 2 && r.b >= 2 && r.a !== r.b;
+  function normAgenda(a) {
+    a = a || {};
+    const i = (v) => { const n = num(v); return n == null ? 0 : Math.floor(n); };
+    const fila = [];
+    for (const x of Array.isArray(a.fila) ? a.fila : []) {
+      const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), preco: Math.max(2, i(x.preco)), a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      if (fila.length >= 300) break;
+    }
+    const dias = i(a.dias);
+    return { ativo: !!a.ativo, dias: dias >= 1 && dias <= 30 ? dias : 7, renovarAoPostar: a.renovarAoPostar !== false, fila };
+  }
   function normApoiar(a) {
     a = a || {};
     const nicks = []; for (const n of Array.isArray(a.nicks) ? a.nicks : []) { const s = String(n || '').trim().slice(0, 40); if (s && !nicks.some((x) => x.toLowerCase() === s.toLowerCase())) nicks.push(s); if (nicks.length >= 100) break; }
@@ -2142,6 +2154,7 @@ function definirCaptura(v) {
     o.renAtivo = !!c.renAtivo;
     o.renTotal = Math.max(0, Math.floor(Number(c.renTotal) || 0));
     o.apoiar = normApoiar(c.apoiar);
+    o.agenda = normAgenda(c.agenda);
     return o;
   }
   try { const c = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (c) cfg = normCfg(c); } catch (e) { /* ignora */ }
@@ -2399,6 +2412,9 @@ function definirCaptura(v) {
     if (mo) { offsetAmostras.push(Number(mo[1]) - Date.now()); if (offsetAmostras.length > 12) offsetAmostras.shift(); offset = Math.max.apply(null, offsetAmostras); }
     if (d.charCodeAt(0) !== 123) return;
     const m6 = d.slice(0, 24);
+    if (m6.indexOf('"t":"welcome"') === 1) agLerWelcome(d);
+    else if (ag.voo && /"t":"erro"/.test(d.slice(0, 40)) && !/devagar|muitas mensagens/i.test(d)) agErro(d);
+    else if (ag.voo && /tfa|2fa|verifica/i.test(d.slice(0, 120)) && d.indexOf('"t":"market"') !== 1) { const f = ag.voo.item; ag.voo = null; f.estado = 'recusado'; f.msg = 'o jogo pediu código de verificação (2FA)'; cfg.agenda.ativo = false; salvar(); log('Agendamento DESLIGADO: o jogo pediu o código de verificação (2FA) para anunciar. Isso não dá para automatizar.', 'erro'); sujo = true; }
     if (m6.indexOf('"t":"market"') === 1 || d.indexOf('"t":"market"') === 1) {
       if (/turnstile|captcha/i.test(d)) { ativo = false; S.msg = 'O jogo pediu verificação (anti-bot). Compra automática DESLIGADA — resolva no jogo e ligue de novo.'; log(S.msg, 'erro'); sujo = true; return; }
       if (d.indexOf('"aba":"meus"') !== -1) { try { aoMeus(JSON.parse(d)); } catch (e) { /* ignora */ } return; }
@@ -2454,6 +2470,71 @@ function definirCaptura(v) {
     if (r.nivMin != null) x.nivelMin = String(r.nivMin);
     if (r.nivMax != null) x.nivelMax = String(r.nivMax);
     return x;
+  }
+  // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
+  // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
+  const ag = { colecao: [], ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  function agLerWelcome(d) {
+    try {
+      const w = JSON.parse(d); const eu = w.estado || {};
+      ag.ativoId = eu.activeId != null ? eu.activeId : null; if (eu.gold != null) ag.gold = Number(eu.gold);
+      const mk = w.mercado || {}; if (mk.pokemonMin) { ag.minNivel = Number(mk.pokemonMin.level) || 50; ag.minNota = Number(mk.pokemonMin.nota) || 3.5; } if (mk.maxAnunciosPokemon) ag.max = Number(mk.maxAnunciosPokemon) || 10;
+      ag.colecao = (Array.isArray(eu.pokemons) ? eu.pokemons : []).filter((p) => p && p.id != null).map((p) => ({ id: p.id, nome: p.nome || '?', apelido: p.apelido || '', level: Number(p.level) || 0, shiny: !!p.shiny, potencia: Number(p.potencia) || 0, nota: Number(p.nota) || 0, speciesId: p.speciesId || 0, slot: p.slot == null ? null : p.slot, starter: !!p.starter, held: p.heldItemId != null }));
+      sujo = true;
+    } catch (e) { /* ignora */ }
+  }
+  const agApto = (p) => p.id !== ag.ativoId && !p.starter && p.slot == null && !p.held && (p.shiny || p.potencia === 5 || (p.level >= ag.minNivel && p.nota >= ag.minNota));
+  function agDisponiveis() {
+    const meus = new Set(ren.meus.map((l) => l.pokemonId)); const fila = new Set(cfg.agenda.fila.map((x) => x.pid));
+    return ag.colecao.filter((p) => agApto(p) && !meus.has(p.id) && !fila.has(p.id)).sort((x, y) => y.level - x.level).slice(0, 3000);
+  }
+  function agEnviarColecao() {
+    window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', lista: agDisponiveis().map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
+  }
+  function agResolverMeus() {
+    if (!ag.voo) return;
+    const f = ag.voo.item; const l = ren.meus.find((x) => x.pokemonId === f.pid);
+    if (l) {
+      f.estado = 'postado'; f.msg = ''; f.em = Date.now(); ag.voo = null; ag.ultPost = Date.now(); ag.colecao = ag.colecao.filter((p) => p.id !== f.pid);
+      let extra = '';
+      if (cfg.agenda.renovarAoPostar && f.a >= 2 && f.b >= 2 && f.a !== f.b) {
+        const ex = cfg.renova.find((x) => x.id === l.id);
+        if (ex) { ex.a = f.a; ex.b = f.b; ex.intervaloMin = f.intervaloMin; ex.ativo = true; ex.nome = f.nome; } else cfg.renova.push({ id: l.id, nome: f.nome, a: f.a, b: f.b, intervaloMin: f.intervaloMin, ativo: true, renovacoes: 0, ultima: 0 });
+        extra = ' · entrou na renovação automática (A ' + fmtN(f.a) + ' / B ' + fmtN(f.b) + ', a cada ' + f.intervaloMin + ' min)';
+      }
+      salvar(); log('Agendamento: ' + f.nome + ' anunciado por ' + fmtN(f.preco) + ' (anúncio ' + l.id + ')' + extra, 'ok'); sujo = true;
+    }
+  }
+  function agErro(d) {
+    if (!ag.voo || Date.now() - ag.voo.em > 8000) return false;
+    let txt = d.slice(0, 160); try { const j = JSON.parse(d); txt = j.msg || j.erro || j.mensagem || txt; } catch (e) { /* ignora */ }
+    const f = ag.voo.item; ag.voo = null; f.estado = 'recusado'; f.msg = String(txt).slice(0, 150); ag.pausaAte = Date.now() + 30000; salvar();
+    log('Agendamento: o jogo recusou anunciar ' + f.nome + ': ' + f.msg, 'erro'); sujo = true; return true;
+  }
+  function agTick() {
+    if (!cfg.agenda.ativo || !lider) return;
+    const ws = getWs(); if (!ws || ws.readyState !== 1) { ag.msg = 'Sem conexão com o jogo.'; return; }
+    const pend = cfg.agenda.fila.filter((x) => x.estado === 'fila');
+    if (ag.voo) {
+      agResolverMeus();
+      if (ag.voo && Date.now() - ag.voo.em > 15000) { const f = ag.voo.item; ag.voo = null; f.tent++; if (f.tent >= 2) { f.estado = 'recusado'; f.msg = 'sem confirmação do jogo'; log('Agendamento: sem confirmação para ' + f.nome + ' (não vou tentar de novo)', 'erro'); } else log('Agendamento: sem confirmação para ' + f.nome + ', vou conferir de novo', 'info'); salvar(); sujo = true; }
+      else if (ag.voo && Date.now() - ren.em >= 2500 && !ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } }
+      return;
+    }
+    if (!pend.length) { ag.msg = 'Fila vazia.'; return; }
+    const stale = Date.now() - ren.em > 45000;
+    if (stale || !ren.meus) { if (!ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } ag.msg = 'Conferindo seus anúncios…'; return; }
+    if (ren.pend && Date.now() - ren.pend > 12000) ren.pend = 0;
+    const n = ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length;
+    if (n >= ag.max) { ag.msg = n + ' de ' + ag.max + ' anúncios: sem vaga, aguardando.'; return; }
+    if (Date.now() < ag.pausaAte) { ag.msg = 'Pausa curta depois de uma recusa.'; return; }
+    if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) return;
+    const f = pend[0];
+    if (!ag.colecao.some((p) => p.id === f.pid)) { f.estado = 'recusado'; f.msg = 'não está mais na sua coleção'; salvar(); log('Agendamento: ' + f.nome + ' não está mais na coleção; pulado', 'erro'); sujo = true; return; }
+    if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: 'gold', dias: cfg.agenda.dias })) {
+      marcarReq(); ag.voo = { item: f, em: Date.now() }; ren.em = 0; ag.msg = 'Anunciando ' + f.nome + '…';
+      log('Agendamento: anunciando ' + f.nome + ' Nv ' + f.level + ' por ' + fmtN(f.preco) + ' (' + cfg.agenda.dias + ' dia(s))', 'info');
+    }
   }
   // ---------- apoiar amigo: favorita os Pokémon à venda dos amigos cadastrados ----------
   // O jogo recebe {"t":"market.favoritar","id":<anúncio>,"ativo":true} (não alterna: sempre favorita). Favoritou, não desfaz.
@@ -2520,7 +2601,7 @@ function definirCaptura(v) {
   }
   function tick() {
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
-    pump(); renTick(); if (aberto && lider) apFavoritar();
+    pump(); renTick(); if (aberto && lider) apFavoritar(); agTick();
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
     if (cons.carregando && !fila.length && pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em > 10000) {
       pendConsulta = null; cons.tent = (cons.tent || 0) + 1;
@@ -2560,6 +2641,7 @@ function definirCaptura(v) {
     ren.pend = 0; ren.em = Date.now();
     const linhas = (m.linhas || []).filter((l) => l && l.tipo === 'pokemon').map((l) => Object.assign(ln(l), { editavelEm: Number(l.editavelEm) || 0, qtd: l.qtd || 1 }));
     ren.meus = linhas;
+    agResolverMeus();
     const ids = new Set(linhas.map((l) => l.id));
     // confirmações e anúncios que sumiram
     for (const [id, v] of [...ren.voo]) {
@@ -2633,6 +2715,7 @@ function definirCaptura(v) {
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
+        agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, renovarAoPostar: cfg.agenda.renovarAoPostar, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg, msg: S.msg, stats: S,
         hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
@@ -2679,7 +2762,7 @@ function definirCaptura(v) {
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, rt = cfg.renTotal; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.renTotal = rt; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
@@ -2691,6 +2774,18 @@ function definirCaptura(v) {
     else if (m.type === 'simular-antigo') { cfg.simular = !!m.value; salvar(); log(cfg.simular ? 'Modo SIMULAÇÃO ligado: as regras só avisam, não compram' : 'Modo SIMULAÇÃO desligado: as regras COMPRAM de verdade', 'info'); sujo = true; }
     else if (m.type === 'ren-ativo') { ren.ativo = !!m.value; cfg.renAtivo = ren.ativo; salvar(); ren.msg = ren.ativo ? 'Ligada.' : 'Desligada.'; if (ren.ativo) { ren.forcar = true; cfg.renova.forEach((r) => { r.sumiu = false; }); } log(ren.ativo ? 'Renovação automática LIGADA (' + cfg.renova.filter(renValida).length + ' anúncio(s))' : 'Renovação automática desligada', 'info'); sujo = true; }
     else if (m.type === 'ren-carregar') { ren.forcar = true; ren.em = 0; if (!ren.ativo) { const ws = getWs(); if (ws && ws.readyState === 1 && podeConsultar(true) && enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } sujo = true; }
+    else if (m.type === 'agenda-ativo') { cfg.agenda.ativo = !!m.value; ag.voo = null; ag.pausaAte = 0; if (cfg.agenda.ativo) { ren.em = 0; for (const x of cfg.agenda.fila) if (x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; } } salvar(); log(cfg.agenda.ativo ? 'Agendamento LIGADO (' + cfg.agenda.fila.filter((x) => x.estado === 'fila').length + ' na fila, ' + cfg.agenda.dias + ' dia(s) por anúncio)' : 'Agendamento desligado', 'info'); sujo = true; }
+    else if (m.type === 'agenda-cfg') { const n = normAgenda(Object.assign({}, cfg.agenda, { dias: m.dias, renovarAoPostar: m.renovarAoPostar })); cfg.agenda.dias = n.dias; cfg.agenda.renovarAoPostar = n.renovarAoPostar; salvar(); sujo = true; }
+    else if (m.type === 'agenda-add') {
+      const novos = normAgenda({ fila: (Array.isArray(m.itens) ? m.itens : []).map((x) => Object.assign({}, x, { estado: 'fila' })) }).fila;
+      for (const n of novos) { const c = ag.colecao.find((p) => p.id === n.pid); if (!c || cfg.agenda.fila.some((x) => x.pid === n.pid)) continue; n.nome = n.nome || (c.nome + ' Nv ' + c.level); n.level = c.level; cfg.agenda.fila.push(n); }
+      cfg.agenda.fila = cfg.agenda.fila.slice(0, 300); salvar(); sujo = true;
+    }
+    else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent }); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); salvar(); sujo = true; }
+    else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; if (k >= 0 && k + d >= 0 && k + d < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k + d, 0, x); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado === 'fila'); salvar(); sujo = true; }
+    else if (m.type === 'agenda-colecao') agEnviarColecao();
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
     else if (m.type === 'apoiar-cfg') { const f = cfg.apoiar.feitos, at = cfg.apoiar.ativo; cfg.apoiar = normApoiar(Object.assign({}, m.apoiar, { ativo: at, feitos: f })); if (!cfg.apoiar.permanece) log('Apoiar amigo: ao logar de novo ele começa desligado (a lista de amigos continua salva)', 'info'); salvar(); sujo = true; }
     else if (m.type === 'ren-limpar') {
@@ -3184,6 +3279,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.66", "itens": ["Nova aba Mercado RMT > Pokémon > Anúncios (antes \"Renovar anúncios\"), dividida em Agendamento, Renovação e Apoiar. Agendamento: você escolhe, na lista de Pokémon aptos da sua coleção, quais entram na fila e define preço inicial, A, B e intervalo; quando houver 9 anúncios ou menos e o agendamento estiver ligado, a extensão posta o próximo da fila pelo preço inicial (taxa do jogo: 100.000 de gold por dia de anúncio) e, se quiser, já o coloca marcado na renovação automática com A/B/intervalo. A lista da coleção é lida no login/F5. Postagem que exija código 2FA não pode ser automática: o agendamento desliga e avisa. Apoiar amigo ficou na aba Apoiar."]},
      {"v": "2.3.65", "itens": ["Removido o Shiny Hunt (botão do Shinx e cartão em PvE > Captura) e a opção de usar Beast Ball em shiny: os dados do Shiny Monitor mostraram que o jogo só revela o shiny no lançamento da bola, então não dá para achá-lo antes olhando os mapas. O botão Escape imediato continua. A caixa de ferramentas voltou a ter 3 botões em coluna (Gyarados, PvP e chave inglesa). O Shiny Monitor continua."]},
      {"v": "2.3.64", "itens": ["Renovação de anúncios: regras de anúncios que não estão mais com você (vendidos, removidos ou expirados) agora saem da lista sozinhas depois de 2 consultas seguidas sem eles, com um aviso no registro. Também há o botão Limpar vendidos para fazer isso na hora."]},
      {"v": "2.3.63", "itens": ["Renovação de anúncios: o total de renovados agora é guardado e continua depois de atualizar a página (antes voltava a 0). A lista de anúncios com renovação também ficou mais protegida: salvar uma alteração nunca apaga as outras regras já salvas e o limite subiu de 30 para 200 anúncios."]},
@@ -3724,7 +3820,7 @@ function definirCaptura(v) {
         $('enabledHint').textContent = cfg.enabled ? 'ligada — comprando de verdade' : 'desligada';
       }
     
-      let navTop = 'compras', navPk = 'auto', navAu = 'cons';
+      let navTop = 'compras', navPk = 'auto', navAu = 'cons', navAn = 'agenda';
       const calcSub = () => (navTop === 'pokemon' ? (navPk === 'ren' ? 'ren' : navAu) : navTop);
       function renderMercadoSub() {
         sub = calcSub();
@@ -3741,8 +3837,14 @@ function definirCaptura(v) {
         if (sub === 'poke') renderPoke(true);
         if (sub === 'imed') renderImed();
         if (sub === 'cons') renderCons();
-        if (sub === 'ren') { renderRen(true); renderApoiar(); }
+        if (sub === 'ren') renderAnuncios(true);
       }
+      function renderAnuncios(force) {
+        root.querySelectorAll('#annav button').forEach((b) => b.classList.toggle('on', b.dataset.an === navAn));
+        $('an-agenda').hidden = navAn !== 'agenda'; $('an-renov').hidden = navAn !== 'renov'; $('an-apoiar').hidden = navAn !== 'apoiar';
+        if (navAn === 'renov') renderRen(force); else if (navAn === 'apoiar') renderApoiar(); else renderAgenda(force);
+      }
+      root.querySelectorAll('#annav button').forEach((b) => b.addEventListener('click', () => { navAn = b.dataset.an; renderAnuncios(true); }));
     
       // ---------- Compra de Pokémon no Mercado (rmtpoke.js) ----------
       const rpCmd = (o) => window.postMessage(Object.assign({ ch: 'ateforp-rmtpoke', from: 'ui' }, o), '*');
@@ -3919,6 +4021,79 @@ function definirCaptura(v) {
       const rnEnviar = () => { for (const x of rnRegras || []) rnPend.add(x.id); clearTimeout(rnEnvio); rnEnvio = setTimeout(() => { rpCmd({ type: 'ren-cfg', regras: rnRegras }); setTimeout(() => rnPend.clear(), 1500); }, 300); };
       const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
       let rnCarga = null, rnFeito = 0;
+      // ---------- Agendamento (rmtpoke.js) ----------
+      let agCol = null, agColFeito = 0, agFilaSig = '', agDispSig = '';
+      const agSel = new Set();
+      const agCmd = (o) => rpCmd(o);
+      const agNum = (v) => Math.floor(parseNum(v)) || 0;
+      const agFoco = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#agFila')); };
+      function renderAgenda(force) {
+        if (!rp || !rp.agenda) return;
+        const a = rp.agenda;
+        $('agOn').checked = !!a.ativo; $('agMax').textContent = a.max || 10;
+        $('agHint').textContent = a.ativo ? 'ligado' : 'desligado';
+        const pend = a.fila.filter((x) => x.estado === 'fila').length;
+        $('agInfo').textContent = (a.anuncios != null ? a.anuncios + ' de ' + (a.max || 10) + ' anúncios · ' : '') + 'na fila: ' + pend + (a.ativo && a.msg ? ' · ' + a.msg : '');
+        if (root.activeElement !== $('agDias')) $('agDias').value = String(a.dias);
+        $('agRenov').checked = !!a.renovarAoPostar;
+        $('agFilaN').textContent = '(' + a.fila.length + ')';
+        // lista de aptos
+        const q = $('agBusca').value.trim().toLowerCase();
+        const lista = agCol ? agCol.lista.filter((x) => !q || x[1].toLowerCase().includes(q)) : [];
+        const dsig = (agCol ? agColFeito : 0) + '|' + q + '|' + agSel.size + '|' + a.fila.length;
+        if (force || dsig !== agDispSig) {
+          agDispSig = dsig; const box = $('agDisp'); box.textContent = '';
+          $('agDispInfo').textContent = !agCol ? 'Clique em "Listar Pokémon aptos" para ver os da sua coleção.' : agCol.total ? lista.length + ' apto(s)' + (q ? ' com esse filtro' : '') + ' · ' + agSel.size + ' selecionado(s) · regra do jogo: Nv ' + agCol.regra.nivel + '+ e nota ' + agCol.regra.nota + '+ (shiny e P5 sempre podem); fora da equipe' : 'O jogo ainda não mandou sua coleção: recarregue a página (F5) e tente de novo.';
+          for (const x of lista.slice(0, 300)) {
+            const cb = el('input', { type: 'checkbox', checked: agSel.has(x[0]) });
+            cb.addEventListener('change', () => { if (cb.checked) agSel.add(x[0]); else agSel.delete(x[0]); agDispSig = ''; $('agDispInfo').textContent = lista.length + ' apto(s) · ' + agSel.size + ' selecionado(s)'; });
+            box.append(el('div', { className: 'row-poke' }, el('label', { style: 'display:inline-flex;align-items:center;gap:6px' }, cb, el('b', { textContent: x[1] }), el('span', { className: 'mut', textContent: ' Nv ' + x[2] + ' · P' + x[4] + ' · N ' + fmt(x[5]) + (x[3] ? ' ✨' : '') }))));
+          }
+          if (lista.length > 300) box.append(el('div', { className: 'mut', textContent: 'Mostrando 300 de ' + lista.length + '. Use o filtro por nome para ver os outros.' }));
+        }
+        // fila
+        const fsig = JSON.stringify(a.fila);
+        if (force || (fsig !== agFilaSig && !agFoco())) {
+          agFilaSig = fsig; const box = $('agFila'); box.textContent = '';
+          if (!a.fila.length) box.append(el('div', { className: 'mut', textContent: 'A fila está vazia.' }));
+          a.fila.forEach((x) => {
+            const campo = (k, ph) => { const i = el('input', { type: 'text', placeholder: ph, value: String(x[k] || ''), style: 'width:112px' }); i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } })); return i; };
+            const tag = x.estado === 'postado' ? 'ok' : x.estado === 'recusado' ? 'bad' : '';
+            box.append(el('div', { className: 'card ' + tag },
+              el('div', { style: 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px' },
+                el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }),
+                el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) }),
+                el('b', { textContent: x.nome }),
+                el('span', { className: 'mut', textContent: x.estado === 'postado' ? 'anunciado ' + when(x.em) : x.estado === 'recusado' ? 'recusado: ' + x.msg : 'na fila' }),
+                el('button', { className: 'link', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
+              x.estado === 'fila' ? el('div', { className: 'row inline', style: 'flex-wrap:wrap;gap:4px 8px' }, el('label', {}, 'Inicial ', campo('preco', 'preço')), el('label', {}, 'A ', campo('a', 'A')), el('label', {}, 'B ', campo('b', 'B')), el('label', {}, 'Intervalo ', campo('intervaloMin', 'min'))) : null));
+          });
+        }
+      }
+      $('agOn').addEventListener('change', async (e) => {
+        const on = e.target.checked;
+        if (on) {
+          e.target.checked = false;
+          const ok = await confirmar('O Agendamento vai ANUNCIAR sozinho os Pokémon da fila sempre que houver vaga, e cada anúncio paga a pensão do jogo (100.000 coins × dias, não volta se você cancelar). Ligar?');
+          if (!ok) return;
+        }
+        agCmd({ type: 'agenda-ativo', value: on });
+      });
+      const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, renovarAoPostar: $('agRenov').checked });
+      $('agDias').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg);
+      $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao' }); });
+      $('agBusca').addEventListener('input', () => renderAgenda(true));
+      $('agTodos').addEventListener('click', () => { const q = $('agBusca').value.trim().toLowerCase(); for (const x of (agCol ? agCol.lista : [])) if (!q || x[1].toLowerCase().includes(q)) agSel.add(x[0]); renderAgenda(true); });
+      $('agNenhum').addEventListener('click', () => { agSel.clear(); renderAgenda(true); });
+      $('agAdd').addEventListener('click', () => {
+        const preco = agNum($('agPreco').value), A = agNum($('agA').value), B = agNum($('agB').value), iv = Number($('agInt').value) || 30;
+        if (!agSel.size) { $('agDispInfo').textContent = 'Selecione ao menos um Pokémon.'; return; }
+        if (preco < 2) { $('agDispInfo').textContent = 'Informe o preço inicial (mínimo 2).'; return; }
+        const itens = [...agSel].map((id) => { const x = agCol && agCol.lista.find((y) => y[0] === id); return { pid: id, nome: x ? x[1] + ' Nv ' + x[2] : '', level: x ? x[2] : 0, preco, a: A, b: B, intervaloMin: iv }; });
+        agCmd({ type: 'agenda-add', itens }); agSel.clear(); setTimeout(() => agCmd({ type: 'agenda-colecao' }), 400);
+      });
+      $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));
+    
       // ---------- Apoiar amigo ----------
       let apNicks = null, apSig = '';
       const apEnviar = () => rpCmd({ type: 'apoiar-cfg', apoiar: { permanece: $('apPerm').checked, nicks: apNicks || [], intervaloMin: Number($('apInt').value) || 2, paginas: Number($('apPag').value) || 15 } });
@@ -3956,6 +4131,7 @@ function definirCaptura(v) {
         $('rnCarregar').textContent = rnCarga ? '↻ Carregando…' : '↻ Carregar meus anúncios';
         $('rnInfo').textContent = rnCarga ? 'Carregando seus anúncios…' : rnFeito > 0 && Date.now() - rnFeito < 5000 ? rp.ren.meus.length + ' anúncio(s) carregado(s).' : rnFeito < 0 && Date.now() + rnFeito < 6000 ? 'O jogo não respondeu a tempo. Tente de novo em alguns segundos.' : (rp.ren.msg || '');
         if (!rnRegras) rnRegras = JSON.parse(JSON.stringify((rp.cfg && rp.cfg.renova) || []));
+        for (const x of ((rp.cfg && rp.cfg.renova) || [])) if (!rnRegras.some((y) => y.id === x.id)) rnRegras.push(JSON.parse(JSON.stringify(x)));
         { const vivos = new Set(((rp.cfg && rp.cfg.renova) || []).map((x) => x.id)); const sobra = rnRegras.filter((x) => !vivos.has(x.id) && !rnPend.has(x.id)); if (sobra.length) rnRegras = rnRegras.filter((x) => !sobra.includes(x)); }
         // a contagem de renovações é do módulo: traz para a cópia da tela
         for (const r of rnRegras) { const m = ((rp.cfg && rp.cfg.renova) || []).find((x) => x.id === r.id); if (m) { r.renovacoes = m.renovacoes; r.ultima = m.ultima; } }
@@ -4115,13 +4291,14 @@ function definirCaptura(v) {
       }
       window.addEventListener('message', (ev) => {
         const m = ev.data;
+        if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (sub === 'ren' && navAn === 'agenda') renderAgenda(true); return; }
         if (ev.source !== window || !m || m.ch !== 'ateforp-rmtpoke' || m.from !== 'rmtpoke' || m.type !== 'state') return;
         rp = m.state; listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } });
         if (sub === 'poke') renderPoke(false);
         if (sub === 'imed') renderImed();
         if (tab === 'registro' && navHs === 'compras') { renderPkHist(); renderPkLog(); }
         if (sub === 'cons') renderCons();
-        if (sub === 'ren') { renderRen(false); renderApoiar(); }
+        if (sub === 'ren') renderAnuncios(false);
       });
       rpCmd({ type: 'hello' });
       $('rnOn').addEventListener('change', (e) => rpCmd({ type: 'ren-ativo', value: e.target.checked }));
@@ -4821,7 +4998,7 @@ function definirCaptura(v) {
             <div id="sub-pokemon" hidden>
               <nav class="tabs sub" id="pknav">
                 <button data-pk="auto" class="on">Auto-compra</button>
-                <button data-pk="ren">Renovar anúncios</button>
+                <button data-pk="ren">Anúncios</button>
               </nav>
               <div id="pk-auto">
                 <nav class="tabs sub" id="autonav">
@@ -4891,6 +5068,47 @@ function definirCaptura(v) {
             </div>
               </div>
             <div id="sub-ren" hidden>
+            <nav class="tabs sub" id="annav">
+              <button data-an="agenda" class="on">Agendamento</button>
+              <button data-an="renov">Renovação</button>
+              <button data-an="apoiar">Apoiar</button>
+            </nav>
+            <div id="an-agenda">
+              <div class="card">
+                <h2>AGENDAMENTO DE ANÚNCIOS <small id="agHint"></small></h2>
+                <div class="mut">
+                  O jogo limita você a <span id="agMax">10</span> anúncios de Pokémon por vez. Com o agendamento ligado, quando houver vaga a extensão anuncia o próximo Pokémon da fila pelo preço inicial que você definiu. Você escolhe quais Pokémon entram e em que ordem; a lista abaixo só mostra os aptos da sua coleção.<br>
+                  <b>Custo:</b> cada anúncio paga a pensão diária do jogo (100.000 coins × dias). <b>A ordem da fila é respeitada.</b> Se o jogo recusar um anúncio, ele é marcado como recusado e o próximo segue. Fica desligado até você ligar.
+                </div>
+                <div class="row inline"><label class="switch"><input id="agOn" type="checkbox"><span class="slider"></span></label> <span id="agInfo" class="mut"></span></div>
+                <div class="row"><label>Dias de cada anúncio (1 a 30) <input id="agDias" type="number" min="1" max="30" value="7"></label></div>
+                <div class="row inline"><label><input id="agRenov" type="checkbox" checked> Já entrar marcado na renovação automática (com os valores A, B e intervalo abaixo)</label></div>
+              </div>
+              <div class="card">
+                <h2>ADICIONAR À FILA</h2>
+                <div class="mut">Valores que serão aplicados aos Pokémon que você adicionar (dá para ajustar cada um depois, na fila).</div>
+                <div class="row inline" style="flex-wrap:wrap;gap:6px 10px">
+                  <label>Preço inicial <input id="agPreco" type="text" placeholder="ex.: 50000000"></label>
+                  <label>Preço A <input id="agA" type="text" placeholder="ex.: 50000000"></label>
+                  <label>Preço B <input id="agB" type="text" placeholder="ex.: 49999999"></label>
+                  <label>Intervalo (min) <input id="agInt" type="number" min="30" max="1440" step="5" value="30"></label>
+                </div>
+                <div class="btns">
+                  <button id="agCarregar" class="icon">↻ Listar Pokémon aptos</button>
+                  <button id="agTodos" class="icon">Selecionar todos</button>
+                  <button id="agNenhum" class="icon">Limpar seleção</button>
+                  <button id="agAdd" class="icon">Adicionar à fila</button>
+                </div>
+                <div class="row"><input id="agBusca" type="text" placeholder="filtrar por nome" maxlength="40"></div>
+                <div class="mut" id="agDispInfo"></div>
+                <div id="agDisp" class="log"></div>
+              </div>
+              <div class="card">
+                <h2>FILA <small id="agFilaN"></small> <button id="agLimpar" class="link">limpar concluídos</button></h2>
+                <div id="agFila"></div>
+              </div>
+            </div>
+            <div id="an-renov" hidden>
               <div class="card">
                 <h2>RENOVAÇÃO AUTOMÁTICA DE ANÚNCIOS <small id="rnHint"></small></h2>
                 <div class="mut">
@@ -4904,6 +5122,8 @@ function definirCaptura(v) {
                 <div class="btns"><button id="rnCarregar" class="icon">↻ Carregar meus anúncios</button></div>
               </div>
               <div id="rnLista"></div>
+            </div>
+            <div id="an-apoiar" hidden>
               <div class="card" id="apCard">
                 <h2>APOIAR AMIGO <small id="apHint"></small></h2>
                 <div class="mut">
@@ -4915,6 +5135,7 @@ function definirCaptura(v) {
                 <div id="apLista"></div>
                 <div class="row"><label>Varrer a cada (min) <input id="apInt" type="number" min="1" max="120" value="2"></label> <label>Páginas por varredura <input id="apPag" type="number" min="1" max="15" value="15"></label></div>
               </div>
+            </div>
             </div>
             </div>
           </section>
