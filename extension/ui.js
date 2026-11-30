@@ -628,8 +628,8 @@ function createUI(root) {
     if (!alvos.length) arm.append(el('div', { className: 'mut', textContent: 'Nenhuma compra armada.' }));
     if (alvos.some((a) => a.status === 'agendado')) $('imHint').textContent += ' · armada';
   }
-  let rnRegras = null, rnSig = '', rnEnvio = null;
-  const rnEnviar = () => { clearTimeout(rnEnvio); rnEnvio = setTimeout(() => rpCmd({ type: 'ren-cfg', regras: rnRegras }), 300); };
+  let rnRegras = null, rnSig = '', rnEnvio = null; const rnPend = new Set();
+  const rnEnviar = () => { for (const x of rnRegras || []) rnPend.add(x.id); clearTimeout(rnEnvio); rnEnvio = setTimeout(() => { rpCmd({ type: 'ren-cfg', regras: rnRegras }); setTimeout(() => rnPend.clear(), 1500); }, 300); };
   const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
   let rnCarga = null, rnFeito = 0;
   // ---------- Apoiar amigo ----------
@@ -669,6 +669,7 @@ function createUI(root) {
     $('rnCarregar').textContent = rnCarga ? '↻ Carregando…' : '↻ Carregar meus anúncios';
     $('rnInfo').textContent = rnCarga ? 'Carregando seus anúncios…' : rnFeito > 0 && Date.now() - rnFeito < 5000 ? rp.ren.meus.length + ' anúncio(s) carregado(s).' : rnFeito < 0 && Date.now() + rnFeito < 6000 ? 'O jogo não respondeu a tempo. Tente de novo em alguns segundos.' : (rp.ren.msg || '');
     if (!rnRegras) rnRegras = JSON.parse(JSON.stringify((rp.cfg && rp.cfg.renova) || []));
+    { const vivos = new Set(((rp.cfg && rp.cfg.renova) || []).map((x) => x.id)); const sobra = rnRegras.filter((x) => !vivos.has(x.id) && !rnPend.has(x.id)); if (sobra.length) rnRegras = rnRegras.filter((x) => !sobra.includes(x)); }
     // a contagem de renovações é do módulo: traz para a cópia da tela
     for (const r of rnRegras) { const m = ((rp.cfg && rp.cfg.renova) || []).find((x) => x.id === r.id); if (m) { r.renovacoes = m.renovacoes; r.ultima = m.ultima; } }
     const sig = JSON.stringify(rp.ren.meus.map((l) => [l.id, l.preco, l.editavelEm, l.criadoEm])) + JSON.stringify(rnRegras.map((r) => [r.id, r.renovacoes]));
@@ -685,6 +686,7 @@ function createUI(root) {
         el('div', { className: 'btns' },
           el('button', { className: 'icon', textContent: 'Selecionar todos', onclick: () => marcarTodos(true) }),
           el('button', { className: 'icon', textContent: 'Desmarcar todos', onclick: () => marcarTodos(false) }),
+          el('button', { className: 'icon', textContent: 'Limpar vendidos', title: 'Tira da lista as regras de anúncios que não estão mais com você (vendidos, removidos ou expirados)', onclick: () => { rpCmd({ type: 'ren-limpar' }); } }),
           el('button', { className: 'icon', textContent: rnTodosAbertos() ? 'Recolher todos' : 'Expandir todos', onclick: () => { const ab = !rnTodosAbertos(); for (const l of rp.ren.meus) rnExp[l.id] = ab; renderRen(true); } }))));
     }
     for (const l of rp.ren.meus) {

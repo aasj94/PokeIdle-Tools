@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## v2.3.64
+- Renovação: limpa regras de anúncios que não são mais seus (automático após 2 consultas + botão Limpar vendidos).
+
 ## v2.3.63
 - Renovação: total de renovados persiste após atualizar a página; regras salvas por mesclagem (não apagam as outras); limite 200.
 

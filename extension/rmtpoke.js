@@ -511,6 +511,12 @@
         log('Anúncio renovado: ' + l.nome + ' Nv ' + l.level + ' (' + id + ') agora por ' + fmtN(l.preco) + (r ? ' · renovações: ' + r.renovacoes : ''), 'ok');
       }
     }
+    // regras de anúncios que não são mais seus (vendidos, removidos, expirados): saem da lista depois de 2 consultas seguidas sem eles
+    { const antes = cfg.renova.length;
+      for (const r of cfg.renova) { if (ids.has(r.id)) r.faltas = 0; else r.faltas = (r.faltas || 0) + 1; }
+      const saem = linhas.length ? cfg.renova.filter((r) => (r.faltas || 0) >= 2 && !ren.voo.has(r.id)) : [];
+      if (saem.length) { cfg.renova = cfg.renova.filter((r) => !saem.includes(r)); salvar(); log('Renovação: ' + saem.length + ' anúncio(s) que não estão mais com você foram tirados da lista (' + saem.map((x) => x.nome || x.id).slice(0, 5).join(', ') + (saem.length > 5 ? '…' : '') + ')', 'info'); }
+      void antes; }
     for (const r of cfg.renova) {
       if (r.ativo && r.id && !ids.has(r.id) && !r.sumiu) { r.sumiu = true; log('Anúncio ' + (r.nome || r.id) + ' não está mais em "Meus anúncios" (vendido, removido ou expirou). Renovação encerrada para ele.', 'info'); }
     }
@@ -626,6 +632,11 @@
     else if (m.type === 'ren-carregar') { ren.forcar = true; ren.em = 0; if (!ren.ativo) { const ws = getWs(); if (ws && ws.readyState === 1 && podeConsultar(true) && enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } sujo = true; }
     else if (m.type === 'apoiar-ativo') { cfg.apoiar.ativo = !!m.value; if (cfg.apoiar.ativo) ap.proxEm = 0; ap.ciclo = null; ap.fila = []; salvar(); log(cfg.apoiar.ativo ? 'Apoiar amigo LIGADO (' + cfg.apoiar.nicks.length + ' amigo(s))' : 'Apoiar amigo desligado', 'info'); sujo = true; }
     else if (m.type === 'apoiar-cfg') { const f = cfg.apoiar.feitos, at = cfg.apoiar.ativo; cfg.apoiar = normApoiar(Object.assign({}, m.apoiar, { ativo: at, feitos: f })); if (!cfg.apoiar.permanece) log('Apoiar amigo: ao logar de novo ele começa desligado (a lista de amigos continua salva)', 'info'); salvar(); sujo = true; }
+    else if (m.type === 'ren-limpar') {
+      if (!ren.em || !ren.meus) { log('Limpar anúncios: carregue seus anúncios primeiro', 'info'); }
+      else { const ids = new Set(ren.meus.map((l) => l.id)); const n = cfg.renova.length; cfg.renova = cfg.renova.filter((x) => ids.has(x.id)); salvar(); log('Limpar anúncios: ' + (n - cfg.renova.length) + ' regra(s) de anúncios que não são mais seus removida(s); ' + cfg.renova.length + ' mantida(s)', 'ok'); }
+      sujo = true;
+    }
     else if (m.type === 'ren-cfg') {
       const novas = (Array.isArray(m.regras) ? m.regras : []).slice(0, 200).map(normRen).filter((x) => x.id);
       const mapa = new Map(cfg.renova.map((x) => [x.id, x]));
