@@ -503,12 +503,12 @@
     }
     if (!pend.length) { ag.msg = 'Fila vazia.'; return; }
     const stale = Date.now() - ren.em > 45000;
-    if (stale || !ren.meus) { if (!ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } ag.msg = 'Conferindo seus anúncios…'; return; }
+    if (stale || !ren.meus) { if (!ren.pend && podeConsultar(true)) { if (enviar({ t: 'market.meus' })) { marcarReq(); ren.pend = Date.now(); } } if (mantem && ren.meus) ag.armado = mantem; else ag.msg = 'Conferindo seus anúncios…'; return; }
     if (ren.pend && Date.now() - ren.pend > 12000) ren.pend = 0;
     const n = ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length;
     if (n >= ag.max) { ag.msg = n + ' de ' + ag.max + ' anúncios: sem vaga, aguardando.'; return; }
-    if (Date.now() < ag.pausaAte) { ag.msg = 'Pausa curta depois de uma recusa.'; return; }
-    if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) return;
+    if (Date.now() < ag.pausaAte) { if (mantem) ag.armado = mantem; ag.msg = 'Pausa curta depois de uma recusa.'; return; }
+    if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) { if (mantem) ag.armado = mantem; return; }
     // só anuncia o que VOCÊ liberou (botão "Liberar para anunciar"); rascunho nunca é enviado
     const prontos = pend.filter((x) => x.pronto && x.preco >= 2);
     if (!prontos.length) { ag.msg = pend.length ? 'Nenhum Pokémon na fila: preencha o preço e clique em ✓ para enviar para a fila.' : 'Fila vazia.'; return; }

@@ -1,3 +1,6 @@
+## 2.3.75
+- Corrigido: a contagem regressiva de Em fila reiniciava no meio (por volta dos 27 s) mesmo com vagas livres, por causa da reconsulta periódica dos seus anúncios. Agora ela só reinicia se você cancelar, editar ou remover o item, ou se a vaga acabar.
+
 ## 2.3.74
 - Agendamento reorganizado em três etapas: Pendentes (o que você está preenchendo), Em fila (pronto, aguardando vaga) e Anunciados. Em Pendentes você define o preço inicial e, se quiser, a renovação automática (A, B e intervalo, recolhida por padrão); o botão ✓ Enviar para a fila é a única confirmação, sem janela. Em fila o item fica compacto (Pokémon, nível, P/IV/Q/N e preço inicial) e, quando há vaga, mostra a contagem regressiva configurável (padrão 30 s) com botão cancelar, que devolve o item a Pendentes. Itens antigos já liberados aparecem em Em fila.
 
