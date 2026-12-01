@@ -352,7 +352,7 @@
           <div class="card">
             <h2>POKÉMON DISPONÍVEIS <small id="agDispN"></small> <button id="agCarregar" class="link" title="A lista já se atualiza sozinha; use se quiser forçar">↻ atualizar</button></h2>
             <div class="mut" id="agDispInfo"></div>
-            <div class="row"><input id="agBusca" type="text" placeholder="filtrar por nome" maxlength="40"></div>
+            <div class="row inline"><input id="agBusca" type="text" placeholder="filtrar por nome" maxlength="40"> <label>Ordenar por <select id="agOrdem"><option value="level">Nível</option><option value="nome">Nome</option><option value="p">P</option><option value="iv">IV</option><option value="q">Q</option><option value="n">N</option><option value="recente">Mais recente</option></select></label></div>
             <div id="agDisp" class="agdisp"></div>
           </div>
           <div class="card">

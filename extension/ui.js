@@ -477,7 +477,7 @@ function createUI(root) {
   }
   const agVisivel = () => !!(rp && sub === 'ren' && navAn === 'agenda' && !$('panel').hidden && !$('tab-itens').hidden);
   let agVisAnt = false;
-  function agSinal() { const v = agVisivel(); if (v) { if (!agVisAnt) agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }); else agCmd({ type: 'agenda-visivel', value: true }); } else if (agVisAnt) agCmd({ type: 'agenda-visivel', value: false }); agVisAnt = v; }
+  function agSinal() { const v = agVisivel(); if (v) { if (!agVisAnt) agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, ordem: $('agOrdem').value, forcar: true }); else agCmd({ type: 'agenda-visivel', value: true }); } else if (agVisAnt) agCmd({ type: 'agenda-visivel', value: false }); agVisAnt = v; }
   setInterval(agSinal, 5000);
   function renderAnuncios(force) {
     root.querySelectorAll('#annav button').forEach((b) => b.classList.toggle('on', b.dataset.an === navAn));
@@ -663,6 +663,7 @@ function createUI(root) {
   const emFocoRn = () => { const a = root.activeElement; return !!(a && a.closest && a.closest('#rnLista')); };
   let rnCarga = null, rnFeito = 0;
   // ---------- Agendamento (rmtpoke.js) ----------
+  let agGiraIni = 0;
   let agCol = null, agColFeito = 0, agFilaSig = '', agEstSig = '', agDispSig = '';
   const agCmd = (o) => rpCmd(o);
   const agNum = (v) => Math.floor(parseNum(v)) || 0;
@@ -774,8 +775,11 @@ function createUI(root) {
   });
   const agCfg = () => agCmd({ type: 'agenda-cfg', dias: Number($('agDias').value) || 7, espera: Number($('agEspera').value) || 30, renovarAoPostar: $('agRenov').checked, permanece: $('agPerm').checked });
   $('agDias').addEventListener('change', agCfg); $('agEspera').addEventListener('change', agCfg); $('agRenov').addEventListener('change', agCfg); $('agPerm').addEventListener('change', agCfg);
-  $('agCarregar').addEventListener('click', () => { agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }); });
-  let agBuscaT = 0; $('agBusca').addEventListener('input', () => { clearTimeout(agBuscaT); agBuscaT = setTimeout(() => agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, forcar: true }), 250); });
+  $('agOrdem').addEventListener('change', () => agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, ordem: $('agOrdem').value, forcar: true }));
+  const agGira = (on) => { const b = $('agCarregar'); b.disabled = on; b.classList.toggle('gira', on); b.textContent = ''; b.append(el('span', { className: 'giro', textContent: '↻' }), on ? ' atualizando…' : ' atualizar'); };
+  let agGiraT = 0;
+  $('agCarregar').addEventListener('click', () => { agGira(true); agGiraT = setTimeout(() => agGira(false), 5000); agGiraIni = Date.now(); agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, ordem: $('agOrdem').value, forcar: true }); });
+  let agBuscaT = 0; $('agBusca').addEventListener('input', () => { clearTimeout(agBuscaT); agBuscaT = setTimeout(() => agCmd({ type: 'agenda-colecao', busca: $('agBusca').value, ordem: $('agOrdem').value, forcar: true }), 250); });
   $('agLimpar').addEventListener('click', () => agCmd({ type: 'agenda-limpar' }));
   $('agFila').addEventListener('focusout', () => setTimeout(() => { if (sub === 'ren' && navAn === 'agenda') renderAgenda(false); }, 120));
 
@@ -985,7 +989,7 @@ function createUI(root) {
   }
   window.addEventListener('message', (ev) => {
     const m = ev.data;
-    if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if (agVisivel()) renderAgenda(true); return; }
+    if (ev.source === window && m && m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'agenda-colecao') { agCol = m; agColFeito = Date.now(); if ($('agCarregar').disabled) { clearTimeout(agGiraT); agGiraT = setTimeout(() => agGira(false), Math.max(0, 700 - (Date.now() - agGiraIni))); } if (agVisivel()) renderAgenda(true); return; }
     if (ev.source !== window || !m || m.ch !== 'ateforp-rmtpoke' || m.from !== 'rmtpoke' || m.type !== 'state') return;
     rp = m.state; listeners.forEach((f) => { try { f(); } catch (e2) { /* ignora */ } });
     if (agVisivel() !== agVisAnt) agSinal();

@@ -118,6 +118,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: grid; gap: 8px; }
 .card h2 { margin: 0; }
+.gira { opacity: .7; } .giro { display: inline-block; } .gira .giro { animation: agspin .8s linear infinite; } @keyframes agspin { to { transform: rotate(360deg); } }
 .agdisp { display: grid; gap: 4px; max-height: 280px; overflow-y: auto; }
 .agpk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #0e1a30; }
 .agpk b { font-size: 12px; } .agpk .mut { font-size: 10.5px; }

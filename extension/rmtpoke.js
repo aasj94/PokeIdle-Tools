@@ -425,7 +425,7 @@
   // ---------- agendamento: posta Pokémon da fila quando há vaga (limite de anúncios do jogo) ----------
   // Usa o mesmo pedido que a tela do jogo envia: market.criar {tipo:'pokemon', pokemonId, preco, moeda, dias}. Cobra a pensão diária do jogo.
   if (!cfg.agenda.permanece) cfg.agenda.ativo = false; // sem "permanecer ativo": ao logar começa desligado (a fila continua salva)
-  const ag = { armado: null, colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
+  const ag = { ordem: 'level', armado: null, colecao: [], diasMin: 1, diasMax: 30, taxaDia: 100000, ativoId: null, minNivel: 50, minNota: 3.5, max: 10, voo: null, pausaAte: 0, ultPost: 0, msg: '', gold: null };
   // Coleção: o jogo manda o estado completo no login e, depois, só mudanças ("pokemons" = lista nova, "pkMud" = novos/alterados,
   // "pkFora" = ids que saíram). Aplico igual ao jogo, então a lista de aptos acompanha capturas, evoluções, vendas e trocas sem F5.
   ag.pk = new Map(); ag.visAte = 0; ag.ultCol = 0; ag.colSuja = false; ag.busca = ''; ag.limite = 150; ag.sigCol = '';
@@ -463,9 +463,13 @@
   function agEnviarColecao(forcar) {
     ag.ultCol = Date.now(); ag.colSuja = false;
     const q = ag.busca; let todos = agDisponiveis();
+    { const o = ag.ordem, v = (p) => o === 'p' ? p.potencia : o === 'iv' ? p.iv : o === 'q' ? p.q : o === 'n' ? p.nota : p.level;
+      if (o === 'nome') todos.sort((x, y) => String(x.nome).localeCompare(String(y.nome), 'pt-BR') || y.level - x.level);
+      else if (o === 'recente') todos.sort((x, y) => y.id - x.id);
+      else if (o !== 'level') todos.sort((x, y) => (v(y) || 0) - (v(x) || 0) || y.level - x.level); }
     if (q) todos = todos.filter((p) => (p.nome + ' ' + p.apelido).toLowerCase().includes(q));
     const linhas = todos.slice(0, ag.limite);
-    const sig = linhas.map((p) => p.id + ':' + p.level).join(',') + '|' + todos.length + '|' + ag.colecao.length + '|' + ag.minNivel + '|' + ag.minNota;
+    const sig = linhas.map((p) => p.id + ':' + p.level).join(',') + '|' + todos.length + '|' + ag.colecao.length + '|' + ag.minNivel + '|' + ag.minNota + '|' + ag.ordem;
     if (!forcar && sig === ag.sigCol) return;
     ag.sigCol = sig;
     window.postMessage({ ch: CH, from: 'rmtpoke', type: 'agenda-colecao', busca: q, n: todos.length, lista: linhas.map((p) => [p.id, p.nome + (p.apelido ? ' (' + p.apelido + ')' : ''), p.level, p.shiny ? 1 : 0, p.potencia, Math.round(p.nota * 1000) / 1000, p.iv, Math.round(p.q * 1000) / 1000]), total: ag.colecao.length, regra: { nivel: ag.minNivel, nota: ag.minNota } }, '*');
@@ -813,7 +817,7 @@
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && (cfg.agenda.fila[k2].estado === 'postado' || !!cfg.agenda.fila[k2].pronto !== !!cfg.agenda.fila[k].pronto)) k2 += d; /* pula anunciados e itens de outro grupo (pendentes x em fila) */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
-    else if (m.type === 'agenda-colecao') { ag.visAte = Date.now() + 15000; ag.busca = String(m.busca || '').trim().toLowerCase().slice(0, 40); agEnviarColecao(!!m.forcar); }
+    else if (m.type === 'agenda-colecao') { ag.visAte = Date.now() + 15000; ag.busca = String(m.busca || '').trim().toLowerCase().slice(0, 40); if (['level', 'nome', 'p', 'iv', 'q', 'n', 'recente'].includes(m.ordem)) ag.ordem = m.ordem; agEnviarColecao(!!m.forcar); }
     else if (m.type === 'agenda-visivel') { ag.visAte = m.value ? Date.now() + 15000 : 0; if (m.value && ag.colSuja) agEnviarColecao(false); }
     else if (m.type === 'limpafav-cfg') { const at = cfg.limpaFav.ativo; cfg.limpaFav = normLimpaFav(Object.assign({}, m.limpaFav, { ativo: m.limpaFav && m.limpaFav.ativo != null ? m.limpaFav.ativo : at })); if (cfg.limpaFav.ativo && !at) { lf.prox = 0; log('Limpeza automática de favoritos LIGADA (a cada ' + cfg.limpaFav.intervaloMin + ' min)', 'info'); } else if (!cfg.limpaFav.ativo && at) log('Limpeza automática de favoritos desligada', 'info'); salvar(); sujo = true; }
     else if (m.type === 'limpafav-agora') { lf.prox = 0; lf.msg = 'Consultando seus favoritos…'; if (!lf.voo && !lf.fila.length && podeConsultar(true) && enviar({ t: 'market.favoritos' })) { marcarReq(); lf.voo = Date.now(); lf.prox = Date.now() + cfg.limpaFav.intervaloMin * 60000; } else lf.msg = 'Já estou consultando ou aguardando o limite do jogo; tente de novo em instantes.'; sujo = true; }

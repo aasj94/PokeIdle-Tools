@@ -1,3 +1,6 @@
+## 2.3.76
+- Agendamento, lista de Pokémon disponíveis: o botão atualizar agora gira e mostra 'atualizando…' até a lista chegar, para dar para ver que funcionou; e há um seletor Ordenar por (Nível, Nome, P, IV, Q, N ou Mais recente). A ordenação vale antes do limite de 150 linhas, então o topo é sempre o certo.
+
 ## 2.3.75
 - Corrigido: a contagem regressiva de Em fila reiniciava no meio (por volta dos 27 s) mesmo com vagas livres, por causa da reconsulta periódica dos seus anúncios. Agora ela só reinicia se você cancelar, editar ou remover o item, ou se a vaga acabar.
 
