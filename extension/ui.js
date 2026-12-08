@@ -519,11 +519,13 @@ function createUI(root) {
     if (r.n != null) crit.push('Nota ≥ ' + fmt(r.n));
     const lvT = (r.nivMin != null || r.nivMax != null) ? ' Nível ' + (r.nivMin != null && r.nivMax != null ? 'entre ' + r.nivMin + ' e ' + r.nivMax : r.nivMin != null ? 'a partir de ' + r.nivMin : 'até ' + r.nivMax) + ' (obrigatório).' : '';
     const outT = r.outland === 'so' ? 'somente Outland' : r.outland === 'incluir' ? 'com ou sem Outland' : 'sem Outland';
-    const txt = !(r.precoMax > 0) ? 'Falta o preço máximo.' : !(crit.length || r.especie || r.shiny || lvT) ? 'Falta pelo menos um filtro.' :
-      'Vai comprar até ' + (r.qtd || 1) + ' ' + (r.especie || 'Pokémon de qualquer espécie') + (r.shiny ? ' shiny' : '') + ' (' + outT + ', só coins) ' +
+    const gOk = r.usaGold !== false && r.precoMax > 0, oOk = !!r.usaOrb && r.precoMaxOrb > 0;
+    const moedaT = gOk && oOk ? 'em coins ou em gemas' : oOk ? 'só gemas' : 'só coins';
+    const txt = !(gOk || oOk) ? 'Marque coins e/ou gemas e defina o preço máximo.' : !(crit.length || r.especie || r.shiny || lvT) ? 'Falta pelo menos um filtro.' :
+      'Vai comprar até ' + (r.qtd || 1) + ' ' + (r.especie || 'Pokémon de qualquer espécie') + (r.shiny ? ' shiny' : '') + ' (' + outT + ', ' + moedaT + ') ' +
       (crit.length ? (r.modo === 'ou' ? 'quando QUALQUER UM destes bater: ' : 'quando TODOS estes critérios baterem: ') + crit.join(' · ') + ' ' : '') +
-      'por no máximo ' + fmt(r.precoMax) + ' coins cada.' + lvT + ' Gasto máximo: ' + fmt(r.precoMax * (r.qtd || 1)) + ' coins.';
-    return { txt, ok: r.precoMax > 0 && (crit.length > 0 || !!r.especie || !!r.shiny || !!lvT) };
+      'por no máximo ' + [gOk ? fmt(r.precoMax) + ' coins' : '', oOk ? fmt(r.precoMaxOrb) + ' gemas' : ''].filter(Boolean).join(' ou ') + ' cada.' + lvT + ' Gasto máximo: ' + [gOk ? fmt(r.precoMax * (r.qtd || 1)) + ' coins' : '', oOk ? fmt(r.precoMaxOrb * (r.qtd || 1)) + ' gemas' : ''].filter(Boolean).join(' ou ') + '.';
+    return { txt, ok: (gOk || oOk) && (crit.length > 0 || !!r.especie || !!r.shiny || !!lvT) };
   }
   let rpCol = {}; try { rpCol = JSON.parse(localStorage.getItem('ateforp-rp-col') || '{}') || {}; } catch (e) { rpCol = {}; }
   function cartaoRegra(r, i) {
@@ -543,6 +545,13 @@ function createUI(root) {
     shiny.addEventListener('change', () => { r.shiny = shiny.checked; rpEnviarCfg(); });
     const preco = el('input', { type: 'text', placeholder: 'ex.: 30M', value: r.precoMax ? short(r.precoMax) : '' });
     preco.addEventListener('change', () => { r.precoMax = parseNum(preco.value); preco.value = r.precoMax ? short(r.precoMax) : ''; rpEnviarCfg(); });
+    const precoO = el('input', { type: 'text', placeholder: 'ex.: 500', value: r.precoMaxOrb ? short(r.precoMaxOrb) : '' });
+    precoO.addEventListener('change', () => { r.precoMaxOrb = parseNum(precoO.value); precoO.value = r.precoMaxOrb ? short(r.precoMaxOrb) : ''; rpEnviarCfg(); });
+    const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
+    const aplicaMoeda = () => { preco.disabled = !usaG.checked; precoO.disabled = !usaO.checked; };
+    usaG.addEventListener('change', () => { r.usaGold = usaG.checked; aplicaMoeda(); rpEnviarCfg(); });
+    usaO.addEventListener('change', () => { r.usaOrb = usaO.checked; aplicaMoeda(); rpEnviarCfg(); });
+    aplicaMoeda();
     const qtd = el('input', { type: 'number', min: '1', max: '999', step: '1', value: String(r.qtd || 1) });
     qtd.addEventListener('input', () => { r.qtd = Math.max(1, Number(qtd.value) || 1); rpEnviarCfg(); });
     const est = el('div', { className: 'est4' });
@@ -557,7 +566,7 @@ function createUI(root) {
       estIv.append(el('span', { textContent: rot }), inp);
     }
     const rem = el('button', { className: 'link', textContent: 'remover', onclick: () => { rpRegras.splice(i, 1); rpSig = ''; renderPoke(true); rpEnviarCfg(); } });
-    const valida = r.precoMax > 0 && (['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].some((k) => r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || r.nivMin != null || r.nivMax != null || r.especie || r.shiny);
+    const valida = ((r.usaGold !== false && r.precoMax > 0) || (r.usaOrb && r.precoMaxOrb > 0)) && (['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].some((k) => r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || r.nivMin != null || r.nivMax != null || r.especie || r.shiny);
     const rs0 = resumoDe(r); const resumoEl = el('div', { className: 'resumo' + (rs0.ok ? '' : ' bad'), textContent: rs0.txt });
     const compEl = el('div', { className: 'mut' });
     const textoComp = () => { compEl.textContent = 'Comprados: ' + (r.comprados || 0) + '/' + (r.qtd || 1); };
@@ -573,7 +582,9 @@ function createUI(root) {
       est, estLv,
       el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
       el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny')),
-      fld('Preço máximo por Pokémon (coins)', preco),
+      el('div', { className: 'mut', textContent: 'Moeda de compra (marque uma ou as duas; cada uma com o seu preço máximo):' }),
+      el('div', { className: 'fld' }, el('label', {}, usaG, ' Coins · preço máximo por Pokémon'), preco),
+      el('div', { className: 'fld' }, el('label', {}, usaO, ' Gemas · preço máximo por Pokémon'), precoO),
       fld('Quantidade máxima a comprar', qtd),
       el('div', { className: 'btns' }, rem));
     const colapsada = () => (rpCol[r.id] === undefined ? valida : !!rpCol[r.id]);
@@ -652,7 +663,7 @@ function createUI(root) {
       const st = a.status === 'agendado' ? (falta > 0 ? 'libera em ' + mmss(falta) + (falta < 10000 ? ' (' + (Math.max(0, falta) / 1000).toFixed(1) + ' s)' : '') : 'enviando…') : a.status === 'pedido' ? 'pedido enviado…' : a.status === 'comprado' ? 'COMPRADO ✔' : 'falhou';
       arm.append(el('div', { className: 'row-poke ' + (a.status === 'comprado' ? 'ok' : a.status === 'falhou' ? 'bad' : '') },
         el('b', { textContent: a.nome }), el('span', { className: 'mut', textContent: ' ' + infoPoke(a) + ' · ' + (a.origem === 'regra' ? 'regra: ' + a.regraNome : 'imediata') }),
-        el('div', { textContent: fmt(a.preco) + ' coins (máx. ' + fmt(a.precoMax) + ') · ' + st + (a.msg ? ' · ' + a.msg : '') }),
+        el('div', { textContent: fmt(a.preco) + (a.moeda === 'orb' ? ' gemas' : ' coins') + ' (máx. ' + fmt(a.precoMax) + ') · ' + st + (a.msg ? ' · ' + a.msg : '') }),
         a.status === 'agendado' ? el('button', { className: 'link', textContent: 'cancelar', onclick: () => rpCmd({ type: 'desarmar', id: a.id }) }) : ''));
     }
     if (!alvos.length) arm.append(el('div', { className: 'mut', textContent: 'Nenhuma compra armada.' }));
@@ -983,7 +994,7 @@ function createUI(root) {
       box.append(el('div', { className: 'row-poke ' + (x.status === 'comprado' ? 'ok' : x.status === 'pendente' ? '' : 'bad') },
         el('time', { textContent: when(x.em) + ' ' }), el('b', { textContent: x.nome + ' Nv ' + x.level }),
         el('span', { className: 'mut', textContent: ' P' + x.p + ' · IV ' + x.iv + ' · Q ' + fmt(x.q) + ' · N ' + fmt(x.n) + (x.shiny ? ' ✨' : '') }),
-        el('div', { textContent: fmt(x.preco) + ' coins · ' + (x.vendedor || '?') + ' · ' + (x.origem === 'regra' ? 'regra ' + x.regra : 'imediata') + ' · ' + x.status + (x.motivo ? ' — ' + x.motivo : '') })));
+        el('div', { textContent: fmt(x.preco) + (x.moeda === 'orb' ? ' gemas' : ' coins') + ' · ' + (x.vendedor || '?') + ' · ' + (x.origem === 'regra' ? 'regra ' + x.regra : 'imediata') + ' · ' + x.status + (x.motivo ? ' — ' + x.motivo : '') })));
     }
     if (!box.firstChild) box.append(el('div', { className: 'mut', textContent: 'Nenhuma compra de Pokémon ainda.' }));
   }
@@ -1011,17 +1022,18 @@ function createUI(root) {
   $('pkOn').addEventListener('change', async (e) => {
     const on = e.target.checked;
     if (on) {
-      const regs = (rpRegras || []).filter((r) => r.ativo !== false && r.precoMax > 0);
+      const regs = (rpRegras || []).filter((r) => r.ativo !== false && ((r.usaGold !== false && r.precoMax > 0) || (r.usaOrb && r.precoMaxOrb > 0)));
       if (!regs.length) { e.target.checked = false; $('pkInfo').textContent = 'Crie ao menos uma regra com preço máximo e um filtro antes de ligar.'; return; }
-      const total = regs.reduce((s, r) => s + r.precoMax * (r.qtd || 1), 0);
-      const ok = await confirmar(regs.length + ' regra(s) ativa(s). Vou COMPRAR DE VERDADE Pokémon que atendam às regras. Gasto máximo possível: ' + fmt(total) + ' coins.', 'Ligar compra automática', 'Ligar');
+      const totalG = regs.reduce((s, r) => s + (r.usaGold !== false ? r.precoMax : 0) * (r.qtd || 1), 0), totalO = regs.reduce((s, r) => s + (r.usaOrb ? r.precoMaxOrb : 0) * (r.qtd || 1), 0);
+      const total = [totalG ? fmt(totalG) + ' coins' : '', totalO ? fmt(totalO) + ' gemas' : ''].filter(Boolean).join(' + ');
+      const ok = await confirmar(regs.length + ' regra(s) ativa(s). Vou COMPRAR DE VERDADE Pokémon que atendam às regras. Gasto máximo possível: ' + total + '.', 'Ligar compra automática', 'Ligar');
       if (!ok) { e.target.checked = false; return; }
     }
     rpCmd({ type: 'ativo', value: on });
   });
   $('pkInt').addEventListener('change', rpEnviarCfg);
   $('imAnte').addEventListener('change', rpEnviarCfg);
-  $('pkNova').addEventListener('click', () => { if (!rpRegras) rpRegras = []; { const nid = 'r' + Date.now().toString(36); rpCol[nid] = false; rpRegras.push({ id: nid, nome: '', ativo: true, especie: '', modo: 'e', outland: 'omitir', ivs: {}, p: null, iv: null, q: null, n: null, shiny: false, precoMax: 0, qtd: 1, comprados: 0 }); } rpSig = ''; renderPoke(true); rpEnviarCfg(); });
+  $('pkNova').addEventListener('click', () => { if (!rpRegras) rpRegras = []; { const nid = 'r' + Date.now().toString(36); rpCol[nid] = false; rpRegras.push({ id: nid, nome: '', ativo: true, especie: '', modo: 'e', outland: 'omitir', ivs: {}, p: null, iv: null, q: null, n: null, shiny: false, usaGold: true, usaOrb: false, precoMax: 0, precoMaxOrb: 0, qtd: 1, comprados: 0 }); } rpSig = ''; renderPoke(true); rpEnviarCfg(); });
   $('pkZerar').addEventListener('click', () => { rpCmd({ type: 'zerar-contagens' }); rpRegras = null; });
   $('pkLimpar').addEventListener('click', () => rpCmd({ type: 'limpar-hist' }));
   for (const id of ['pkLogLimpar']) $(id).addEventListener('click', () => rpCmd({ type: 'limpar-log' }));

@@ -1,3 +1,6 @@
+## 2.3.77
+- Compra automática de Pokémon (RMT) agora aceita gemas. Em cada regra você marca Coins e/ou Gemas (não precisa usar as duas) e define o preço máximo de cada moeda; a extensão consulta o mercado em cada moeda marcada, em rodízio, e compra pela moeda do anúncio que bateu. Regras antigas continuam só em coins. A confirmação ao ligar, o resumo da regra, a lista de alvos e o histórico mostram a moeda.
+
 ## 2.3.76
 - Agendamento, lista de Pokémon disponíveis: o botão atualizar agora gira e mostra 'atualizando…' até a lista chegar, para dar para ver que funcionou; e há um seletor Ordenar por (Nível, Nome, P, IV, Q, N ou Mais recente). A ordenação vale antes do limite de 150 linhas, então o topo é sempre o certo.
 

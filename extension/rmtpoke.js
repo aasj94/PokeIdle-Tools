@@ -50,7 +50,9 @@
       p: num(r.p), iv: num(r.iv), q: num(r.q), n: num(r.n), nivMin: num(r.nivMin), nivMax: num(r.nivMax),
       ivs: { hp: num(r.ivs && r.ivs.hp), atk: num(r.ivs && r.ivs.atk), def: num(r.ivs && r.ivs.def), spAtk: num(r.ivs && r.ivs.spAtk), spDef: num(r.ivs && r.ivs.spDef), speed: num(r.ivs && r.ivs.speed) },
       shiny: !!r.shiny,
+      usaGold: r.usaGold !== false, usaOrb: !!r.usaOrb,
       precoMax: Math.max(0, Math.floor(num(r.precoMax) || 0)),
+      precoMaxOrb: Math.max(0, Math.floor(num(r.precoMaxOrb) || 0)),
       qtd: Math.max(1, Math.min(999, Math.floor(num(r.qtd) || 1))),
       comprados: Math.max(0, Math.floor(num(r.comprados) || 0))
     };
@@ -162,9 +164,14 @@
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
   const temFiltro = (r) => IVS.some((k) => r.ivs && r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || !!r.especie || r.shiny;
-  const regraValida = (r) => r.ativo && r.precoMax > 0 && temFiltro(r) && r.comprados < r.qtd;
+  // moedas da regra: coins ('gold') e/ou gemas ('orb'), cada uma com o seu preço máximo; nenhuma é obrigatória
+  const moedasDe = (r) => { const m = []; if (r.usaGold && r.precoMax > 0) m.push('gold'); if (r.usaOrb && r.precoMaxOrb > 0) m.push('orb'); return m; };
+  const limiteDe = (r, moeda) => (moeda === 'orb' ? (r.usaOrb ? r.precoMaxOrb : 0) : (r.usaGold ? r.precoMax : 0));
+  const rotMoeda = (m) => (m === 'orb' ? 'gemas' : 'coins');
+  const regraValida = (r) => r.ativo && moedasDe(r).length > 0 && temFiltro(r) && r.comprados < r.qtd;
   function casa(r, a) {
-    if (a.moeda !== 'gold' || a.preco <= 0 || a.preco > r.precoMax) return false;
+    const lim = limiteDe(r, a.moeda);
+    if ((a.moeda !== 'gold' && a.moeda !== 'orb') || !(lim > 0) || a.preco <= 0 || a.preco > lim) return false;
     if (r.especie && nomeNorm(a.nome).indexOf(nomeNorm(r.especie)) === -1) return false;
     if (r.shiny && !a.shiny) return false;
     if (r.nivMin != null && !(a.level >= r.nivMin)) return false;
@@ -180,7 +187,7 @@
     if (!testes.length) return true;
     return r.modo === 'ou' ? testes.some(Boolean) : testes.every(Boolean);
   }
-  const resumoRegra = (r) => (r.nome || r.especie || 'regra') + ' ≤ ' + fmtN(r.precoMax);
+  const resumoRegra = (r) => (r.nome || r.especie || 'regra') + ' ≤ ' + moedasDe(r).map((m) => fmtN(limiteDe(r, m)) + ' ' + rotMoeda(m)).join(' / ');
 
   // ---------- envio ----------
   function enviar(obj) {
@@ -213,7 +220,7 @@
 
   // ---------- registro de compras ----------
   function registrar(a, status, motivo) {
-    const x = { em: Date.now(), id: a.id, nome: a.nome, level: a.level, preco: a.preco, vendedor: a.vendedor, origem: a.origem, regra: a.regraNome || '', status, motivo: motivo || '', p: a.p, iv: a.iv, q: a.q, n: a.n, shiny: !!a.shiny };
+    const x = { em: Date.now(), id: a.id, nome: a.nome, level: a.level, preco: a.preco, moeda: a.moeda === 'orb' ? 'orb' : 'gold', vendedor: a.vendedor, origem: a.origem, regra: a.regraNome || '', status, motivo: motivo || '', p: a.p, iv: a.iv, q: a.q, n: a.n, shiny: !!a.shiny };
     hist.unshift(x); hist = hist.slice(0, 100); salvarHist(); sujo = true;
     return x;
   }
@@ -224,7 +231,7 @@
     if (!ativoOuImediata(alvo)) return;
     const ja = emVoo.get(alvo.id);
     const tent = ja ? ja.tentativas + 1 : 1;
-    if (!enviar({ t: 'market.comprar', id: alvo.id, qtd: 1, preco: alvo.preco, moeda: 'gold', sorteioUi: 1 })) {
+    if (!enviar({ t: 'market.comprar', id: alvo.id, qtd: 1, preco: alvo.preco, moeda: alvo.moeda === 'orb' ? 'orb' : 'gold', sorteioUi: 1 })) {
       alvo.status = 'erro'; alvo.msg = 'sem conexão com o jogo'; sujo = true; return;
     }
     marcarReq();
@@ -232,7 +239,7 @@
     tentado.set(alvo.id, Date.now());
     const reg = ja ? ja.reg : registrar(alvo, 'pendente', 'pedido enviado' + (motivo ? ' (' + motivo + ')' : ''));
     emVoo.set(alvo.id, { alvo, em: Date.now(), tentativas: tent, reg });
-    log('Pedido de compra enviado: ' + alvo.nome + ' Nv ' + alvo.level + ' (anúncio ' + alvo.id + ') por ' + fmtN(alvo.preco) + ' — ' + (alvo.origem === 'regra' ? 'regra ' + (alvo.regraNome || '') : 'Compra Imediata') + (tent > 1 ? ', tentativa ' + tent : '') + (motivo ? ' [' + motivo + ']' : ''), 'info');
+    log('Pedido de compra enviado: ' + alvo.nome + ' Nv ' + alvo.level + ' (anúncio ' + alvo.id + ') por ' + fmtN(alvo.preco) + ' ' + rotMoeda(alvo.moeda) + ' — ' + (alvo.origem === 'regra' ? 'regra ' + (alvo.regraNome || '') : 'Compra Imediata') + (tent > 1 ? ', tentativa ' + tent : '') + (motivo ? ' [' + motivo + ']' : ''), 'info');
     alvo.status = 'pedido'; alvo.msg = 'pedido enviado' + (tent > 1 ? ' (tentativa ' + tent + ')' : '') + ', aguardando o resultado';
     alvo.enviadoEm = Date.now();
     sujo = true;
@@ -277,7 +284,7 @@
           dispararCompra(alvo, falta > 0 ? 'liberação em ' + Math.max(0, Math.round(falta)) + ' ms' : 'liberado');
         } else if (!alvo.refrescado && falta <= REFRESCO_MS && podeConsultar() && getWs() && getWs().readyState === 1) {
           alvo.refrescado = true;
-          if (enviar(pedidoLista({ busca: alvo.nome, precoMax: String(alvo.precoMax) }))) { marcarReq(); pendConsulta = { tipo: 'refresco', em: Date.now() }; S.consultas++; }
+          if (enviar(pedidoLista({ busca: alvo.nome, precoMax: String(alvo.precoMax), moeda: alvo.moeda === 'orb' ? 'orb' : 'gold' }))) { marcarReq(); pendConsulta = { tipo: 'refresco', em: Date.now() }; S.consultas++; }
         }
       } else if (alvo.status === 'pedido') {
         const v = emVoo.get(alvo.id);
@@ -346,9 +353,9 @@
           log('SIMULAÇÃO (não comprei): a regra ' + (r.nome || r.especie || 'sem nome') + ' compraria ' + a.nome + ' Nv ' + a.level + ' P' + a.p + ' IV ' + a.iv + ' [' + IVS.map((k) => a.ivs[k]).join('/') + '] Q ' + a.q + ' N ' + a.n + ' por ' + fmtN(a.preco) + ' (máx. ' + fmtN(r.precoMax) + ')', 'ok');
           S.simulados = (S.simulados || 0) + 1; S.msg = 'SIMULAÇÃO: acharia ' + a.nome + ' por ' + fmtN(a.preco) + ' (nada foi comprado)'; sujo = true; continue;
         }
-        const alvo = agendar(a, 'regra', { regraId: r.id, regraNome: r.nome || r.especie || 'regra', precoMax: r.precoMax });
+        const alvo = agendar(a, 'regra', { regraId: r.id, regraNome: r.nome || r.especie || 'regra', precoMax: limiteDe(r, a.moeda) });
         alvo.msg = a.compravelEm > t ? 'bateu na regra; compra na liberação' : 'bateu na regra';
-        S.msg = 'Achei: ' + a.nome + ' Nv ' + a.level + ' por ' + fmtN(a.preco) + ' (' + resumoRegra(r) + ')';
+        S.msg = 'Achei: ' + a.nome + ' Nv ' + a.level + ' por ' + fmtN(a.preco) + ' ' + rotMoeda(a.moeda) + ' (' + resumoRegra(r) + ')';
       }
     }
     sujo = true;
@@ -614,8 +621,9 @@
   function consultaRegra() {
     const regras = cfg.regras.filter(regraValida);
     if (!regras.length) return false;
-    const r = regras[rotor % regras.length]; rotor++;
-    const extra = { precoMax: String(r.precoMax) };
+    const pares = []; for (const x of regras) for (const m of moedasDe(x)) pares.push([x, m]); // cada regra consulta cada moeda marcada
+    const [r, moeda] = pares[rotor % pares.length]; rotor++;
+    const extra = { precoMax: String(limiteDe(r, moeda)), moeda };
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r));
     extra.semOutland = r.outland === 'omitir';
@@ -748,7 +756,7 @@
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg: cfgParaTela(), msg: S.msg, stats: S,
         hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
-        alvos: [...alvos.values()].map((a) => ({ id: a.id, nome: a.nome, level: a.level, shiny: a.shiny, vendedor: a.vendedor, preco: a.preco, precoMax: a.precoMax, compravelEm: a.compravelEm, p: a.p, iv: a.iv, q: a.q, n: a.n, origem: a.origem, regraNome: a.regraNome || '', status: a.status, msg: a.msg || '' }))
+        alvos: [...alvos.values()].map((a) => ({ id: a.id, moeda: a.moeda === 'orb' ? 'orb' : 'gold', nome: a.nome, level: a.level, shiny: a.shiny, vendedor: a.vendedor, preco: a.preco, precoMax: a.precoMax, compravelEm: a.compravelEm, p: a.p, iv: a.iv, q: a.q, n: a.n, origem: a.origem, regraNome: a.regraNome || '', status: a.status, msg: a.msg || '' }))
       }
     }, '*');
   }
