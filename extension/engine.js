@@ -50,6 +50,7 @@
     timers: new Map(),
     rows: {},
     rowsOrb: {},
+    recon: [], reconUsados: {},
     catalog: {},
     market: {},
     nameTries: {},
@@ -356,6 +357,35 @@
     }));
     S.history.updated = Date.now();
     S.dirty = true;
+    if (!m.pagina) reconciliarMoeda();
+  }
+
+  // O estoque não diz com qual moeda o item foi comprado: quando há sorteio em coins e em gemas ao mesmo tempo, a compra era
+  // atribuída ao pedido mais antigo (palpite). Aqui confiro com o histórico do jogo, que traz a moeda de verdade, e corrijo.
+  function reconciliarMoeda() {
+    const agora = Date.now();
+    S.recon = S.recon.filter((x) => agora - x.t < 180000);
+    const linhas = (S.history.pages[0] || []).filter((l) => l && l.moeda && String(l.tipo || '') !== 'pokemon');
+    for (const rc of S.recon) {
+      if (rc.ok || agora - rc.t < 2500) continue;
+      const r = S.cfg.rules.find((x) => x.id === rc.ruleId); if (!r) continue;
+      const nome = String(rc.nome || '').toLowerCase();
+      const achadas = linhas.filter((l) => !S.reconUsados[l.id] && String(l.desc || '').toLowerCase().indexOf(nome) !== -1
+        && Math.abs((l.em > 1e12 ? l.em : l.em * 1000) - rc.t) < 60000);
+      if (!achadas.length) continue;
+      achadas.forEach((l) => { S.reconUsados[l.id] = 1; });
+      rc.ok = true;
+      const moedas = new Set(achadas.map((l) => (l.moeda === 'orb' ? 'orb' : 'gold')));
+      if (moedas.size !== 1) continue; // misto/ambíguo: mantém o palpite
+      const real = [...moedas][0], atrib = rc.ent.moeda === 'orb' ? 'orb' : 'gold';
+      if (real === atrib) continue;
+      const k1 = chave(r, atrib), k2 = chave(r, real);
+      S.progress[k1] = Math.max(0, (S.progress[k1] || 0) - rc.qtd); S.progress[k2] = (S.progress[k2] || 0) + rc.qtd;
+      rc.ent.moeda = real; rc.ent.preco = achadas.length === 1 && rc.qtd > 0 && achadas[0].pago ? Math.round(achadas[0].pago / rc.qtd) : rc.ent.preco;
+      log('Corrigi a moeda de ' + rc.qtd + '× ' + rc.nome + ': foi em ' + rotMoeda(real) + ', não em ' + rotMoeda(atrib) + ' (confirmado pelo histórico do jogo)', 'info');
+      S.dirty = true;
+    }
+    if (Object.keys(S.reconUsados).length > 400) S.reconUsados = {};
   }
 
   // ---------- estoque = resultado das compras ----------
@@ -382,10 +412,12 @@
         if (credit <= 0) break;
         const head = t.x;
         const got = Math.min(head.qtd, credit);
-        S.compras.push({
+        const ent = {
           t: Date.now(), itemId: r.itemId, nome: ruleName(r), qtd: got,
           preco: head.preco, total: head.preco * got, vendedor: head.vendedor, moeda: t.m
-        });
+        };
+        S.compras.push(ent);
+        S.recon.push({ t: ent.t, ruleId: r.id, nome: ent.nome, qtd: got, ent }); // conferido depois com o histórico do jogo
         if (S.compras.length > 300) S.compras.shift();
         credit -= got; cr[t.m] += got;
         closeAttempt(head.att, 'ganhou', 'você levou o sorteio e pagou ' + fmt(head.preco * got) + ' ' + rotMoeda(t.m));

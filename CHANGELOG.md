@@ -1,3 +1,6 @@
+## 2.3.82
+- Itens com coins e gemas ao mesmo tempo: o contador podia atribuir a compra à moeda errada (ex.: mostrava 5/40 em gemas sem nenhuma compra em gemas no histórico do jogo), porque o estoque do jogo não diz com qual moeda o item foi comprado. Agora, depois de cada compra, o motor confere o histórico de compras do jogo (que traz a moeda real) e corrige a contagem e o registro, e avisa no log quando corrige. Se o histórico não trouxer a linha, mantém o palpite anterior. Para limpar uma contagem já errada, use o botão de recomeçar (↺) do item.
+
 ## 2.3.81
 - Regras de Pokémon e Compra Imediata não desligam mais sozinhas sem aviso. (1) Nova opção Manter ligada ao abrir ou recarregar o jogo, em Regras e em Compra Imediata: sem ela, recarregar a página sempre começava desligado; com ela, volta como estava (ligada se estava ligada, desligada se você tinha desligado), sem pedir confirmação. (2) Os avisos Devagar aí do jogo agora valem para qualquer pedido, e 6 avisos em 1 minuto só pausam as consultas por 2 minutos (a compra continua ligada); só desliga de vez se a pausa se repetir 3 vezes em 15 minutos, dizendo o motivo.
 
