@@ -122,8 +122,9 @@ function createUI(root) {
   function infoText(itemId) {
     const m = marketOf(itemId);
     if (!m) return 'sem dados do mercado ainda (abra o jogo)';
-    if (m.minGold == null) return 'sem anúncios em coins agora' + (m.minOrb != null ? ' · só em gemas' : '');
-    return 'menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios';
+    const orbT = m.minOrb != null ? ' · gemas: menor agora ' + fmt(m.minOrb) : '';
+    if (m.minGold == null) return 'sem anúncios em coins agora' + (m.minOrb != null ? ' · só em gemas: menor agora ' + fmt(m.minOrb) : '');
+    return 'menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios' + orbT;
   }
 
   function numField(label, value, onChange, opts) {
@@ -164,6 +165,15 @@ function createUI(root) {
         numField('Quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
         numField('Sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
       ));
+      // moeda de compra: coins e/ou gemas, nenhuma obrigatória; a faixa de preço é separada por moeda
+      const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
+      usaG.addEventListener('change', () => { const c = cur(r.id); if (c) c.usaGold = usaG.checked; save(); renderRules(); });
+      usaO.addEventListener('change', () => { const c = cur(r.id); if (c) c.usaOrb = usaO.checked; save(); renderRules(); });
+      card.append(el('div', { className: 'moedas' }, el('span', { className: 'mut', textContent: 'Comprar com: ' }), el('label', { className: 'chk' }, usaG, ' Coins'), el('label', { className: 'chk' }, usaO, ' Gemas')));
+      if (r.usaGold === false) card.querySelector('.grid').querySelectorAll('label:nth-child(-n+2) input').forEach((i) => { i.disabled = true; });
+      if (r.usaOrb) card.append(el('div', { className: 'grid' },
+        numField('Gemas: preço mín.', r.minOrb || 0, (v) => { const c = cur(r.id); if (c) c.minOrb = v; refreshRules(); }),
+        numField('Gemas: preço máx.', r.maxOrb || 0, (v) => { const c = cur(r.id); if (c) c.maxOrb = v; refreshRules(); })));
       card.append(el('div', { className: 'info', textContent: infoText(r.itemId) }));
       card.append(el('div', { className: 'bar' }, el('i', { className: 'fill' })));
       card.append(el('div', { className: 'prog' }, el('span', { className: 'got' }), el('span', { className: 'range' })));
@@ -183,7 +193,8 @@ function createUI(root) {
       card.classList.toggle('done', r.qtd > 0 && got >= r.qtd);
       card.querySelector('.fill').style.width = pct + '%';
       card.querySelector('.got').textContent = 'comprado ' + got + ' / ' + r.qtd;
-      card.querySelector('.range').textContent = r.max > 0 ? 'faixa ' + fmt(r.min) + ' – ' + fmt(r.max) : 'defina o preço máximo';
+      const fg = r.usaGold !== false && r.max > 0, fo = !!r.usaOrb && r.maxOrb > 0;
+      card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join(' · ') : 'defina o preço máximo';
       card.querySelector('.info').textContent = infoText(r.itemId);
     }
   }
@@ -191,7 +202,7 @@ function createUI(root) {
   // ---------- seletor de itens ----------
   function addRule(itemId) {
     if (!itemId || cfg.rules.some((r) => r.itemId === itemId)) return;
-    cfg.rules.push({ id: 'r' + Date.now().toString(36) + itemId, itemId, nome: itemInfo(itemId).nome, min: 0, max: 0, qtd: 1, simult: 0, v: 2, ativo: true });
+    cfg.rules.push({ id: 'r' + Date.now().toString(36) + itemId, itemId, nome: itemInfo(itemId).nome, min: 0, max: 0, usaGold: true, usaOrb: false, minOrb: 0, maxOrb: 0, qtd: 1, simult: 0, v: 2, ativo: true });
     save(); renderRules(); renderPicker();
   }
 
@@ -361,12 +372,12 @@ function createUI(root) {
   // ---------- histórico ----------
   function renderHistory() {
     const compras = ((estado && estado.compras) || []).slice().reverse();
-    const totalGasto = compras.reduce((a, c) => a + (c.total || 0), 0);
+    const totalGasto = compras.reduce((a, c) => a + (c.moeda === 'orb' ? 0 : (c.total || 0)), 0), totalGemas = compras.reduce((a, c) => a + (c.moeda === 'orb' ? (c.total || 0) : 0), 0);
     const unid = compras.reduce((a, c) => a + (c.qtd || 0), 0);
     const sum = $('summary');
     sum.textContent = '';
     sum.append(compras.length
-      ? el('span', {}, el('b', { textContent: unid + ' unidades' }), ' em ' + compras.length + ' compras · gasto total ', el('b', { textContent: fmt(totalGasto) + ' coins' }))
+      ? el('span', {}, el('b', { textContent: unid + ' unidades' }), ' em ' + compras.length + ' compras · gasto total ', el('b', { textContent: [totalGasto || !totalGemas ? fmt(totalGasto) + ' coins' : '', totalGemas ? fmt(totalGemas) + ' gemas' : ''].filter(Boolean).join(' + ') }))
       : el('span', { textContent: 'Nenhuma compra feita pela extensão ainda.' }));
 
     const cl = $('comprasList');
@@ -375,8 +386,8 @@ function createUI(root) {
     for (const c of compras) {
       cl.append(el('div', { className: 'r' },
         el('time', { textContent: when(c.t) }),
-        el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's', textContent: 'de ' + (c.vendedor || '?') + ' · ' + fmt(c.preco) + ' cada' })),
-        el('div', { className: 'v', textContent: fmt(c.total) })));
+        el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's', textContent: 'de ' + (c.vendedor || '?') + ' · ' + fmt(c.preco) + (c.moeda === 'orb' ? ' gemas' : '') + ' cada' })),
+        el('div', { className: 'v', textContent: fmt(c.total) + (c.moeda === 'orb' ? ' gemas' : '') })));
     }
 
     const h = (estado && estado.history) || { pages: {}, total: 0, porPagina: 30 };
@@ -411,7 +422,7 @@ function createUI(root) {
     for (const r of cfg.rules) {
       const x = (a.rules || []).find((y) => y.id === r.id);
       if (!x) return 'item ' + itemName(r.itemId) + ' não chegou ao motor';
-      if (x.min !== r.min || x.max !== r.max || x.qtd !== r.qtd || (x.ativo !== false) !== (r.ativo !== false)) {
+      if (x.min !== r.min || x.max !== r.max || (x.usaGold !== false) !== (r.usaGold !== false) || !!x.usaOrb !== !!r.usaOrb || (x.minOrb || 0) !== (r.minOrb || 0) || (x.maxOrb || 0) !== (r.maxOrb || 0) || x.qtd !== r.qtd || (x.ativo !== false) !== (r.ativo !== false)) {
         return itemName(r.itemId) + ': motor usa ' + fmt(x.min) + '–' + fmt(x.max) + ' qtd ' + x.qtd;
       }
     }

@@ -1,3 +1,6 @@
+## 2.3.78
+- Compra automática de ITENS no Mercado RMT agora também por gemas. Em cada item você escolhe comprar com Coins e/ou Gemas (não precisa usar as duas); as gemas têm preço mínimo e máximo próprios. O motor consulta o mercado em cada moeda marcada, em rodízio, e compra pela moeda do anúncio, respeitando a faixa daquela moeda. A faixa, as compras e o total gasto no histórico mostram a moeda. Itens antigos continuam só em coins. (A versão 2.3.77 tinha feito isso só para as regras de Pokémon, que também continua valendo.)
+
 ## 2.3.77
 - Compra automática de Pokémon (RMT) agora aceita gemas. Em cada regra você marca Coins e/ou Gemas (não precisa usar as duas) e define o preço máximo de cada moeda; a extensão consulta o mercado em cada moeda marcada, em rodízio, e compra pela moeda do anúncio que bateu. Regras antigas continuam só em coins. A confirmação ao ligar, o resumo da regra, a lista de alvos e o histórico mostram a moeda.
 

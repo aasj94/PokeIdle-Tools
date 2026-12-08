@@ -58,6 +58,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .rule .name { font-weight: 600; flex: 1; min-width: 0; }
 .rule .name small { font-weight: normal; }
 .rule .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rule .moedas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0; font-size: 12px; } .rule .grid + .grid { margin-top: 6px; grid-template-columns: repeat(2, 1fr); }
 .rule .grid label { display: grid; gap: 2px; color: var(--mut); font-size: 11px; }
 .rule .grid input { width: 100%; color: var(--txt); font-size: 13px; }
 .rule .info { color: var(--mut); font-size: 11px; margin-top: 6px; }

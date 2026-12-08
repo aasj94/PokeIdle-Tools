@@ -49,6 +49,7 @@
     cooldown: new Map(),
     timers: new Map(),
     rows: {},
+    rowsOrb: {},
     catalog: {},
     market: {},
     nameTries: {},
@@ -97,6 +98,8 @@
           nome: r.nome || '',
           min: num(r.min, 0),
           max: num(r.max, 0),
+          usaGold: r.usaGold !== false, usaOrb: r.usaOrb === true, // moedas de compra: coins e/ou gemas (nenhuma é obrigatória)
+          minOrb: num(r.minOrb, 0), maxOrb: num(r.maxOrb, 0),
           qtd: Math.max(0, Math.floor(num(r.qtd, 0))),
           // 0 = entra no sorteio de TODOS os anúncios da faixa até a meta (padrão). Regras antigas (sem v:2) migram para 0.
           simult: r.v === 2 ? Math.max(0, Math.floor(num(r.simult, 0))) : 0,
@@ -114,16 +117,21 @@
   const ruleFor = (itemId) => S.cfg.rules.find((r) => r.itemId === itemId && r.ativo);
   const srvNow = () => Date.now() + S.offset;
 
+  // moedas em que a regra compra, cada uma com a sua faixa de preço: 'gold' (coins) e/ou 'orb' (gemas)
+  const moedasDaRegra = (r) => { const m = []; if (r.usaGold !== false && r.max > 0) m.push('gold'); if (r.usaOrb && r.maxOrb > 0) m.push('orb'); return m; };
+  const faixaDe = (r, moeda) => (moeda === 'orb' ? { min: r.usaOrb ? r.minOrb : 0, max: r.usaOrb ? r.maxOrb : 0 } : { min: r.usaGold !== false ? r.min : 0, max: r.usaGold !== false ? r.max : 0 });
+  const rotMoeda = (m) => (m === 'orb' ? 'gemas' : 'coins');
+
   function activeRules() {
     if (!S.cfg.enabled || !S.leader) return [];
-    return S.cfg.rules.filter((r) => r.ativo && r.max > 0 && remainingOf(r) > 0);
+    return S.cfg.rules.filter((r) => r.ativo && moedasDaRegra(r).length > 0 && remainingOf(r) > 0);
   }
 
   // ---------- pedidos em andamento (sorteios) ----------
   // ---------- tentativas (registro de cada pedido de compra) ----------
-  function newAttempt(r, row, qtd) {
+  function newAttempt(r, row, qtd, moeda) {
     const a = {
-      n: ++S.attN, t: Date.now(), ruleId: r.id, itemId: r.itemId, nome: ruleName(r), anuncio: row.id,
+      moeda: moeda === 'orb' ? 'orb' : 'gold', n: ++S.attN, t: Date.now(), ruleId: r.id, itemId: r.itemId, nome: ruleName(r), anuncio: row.id,
       qtd, preco: row.preco, vendedor: row.vendedor || '', status: 'pendente', motivo: 'aguardando o sorteio (~3 s)',
       vencedor: '', frames: []
     };
@@ -218,10 +226,12 @@
     }
   }
 
-  function trySend(ruleId, row) {
+  function trySend(ruleId, row, moeda) {
+    moeda = moeda === 'orb' ? 'orb' : 'gold';
     const r = S.cfg.rules.find((x) => x.id === ruleId);
     if (!r || !S.cfg.enabled || !S.leader || !r.ativo) return;
-    if (row.preco < r.min || row.preco > r.max) return;
+    const fx = faixaDe(r, moeda);
+    if (!(fx.max > 0) || row.preco < fx.min || row.preco > fx.max) return;
     if ((S.cooldown.get(row.id) || 0) > Date.now()) return;
     const allow = allowedQty(r);
     if (allow <= 0) return;
@@ -229,14 +239,14 @@
     if (qtd <= 0) return;
 
     S.cooldown.set(row.id, Date.now() + S.cfg.cooldownMs);
-    const desc = qtd + '× ' + ruleName(r) + ' a ' + fmt(row.preco) + ' (' + (row.vendedor || '?') + ')';
+    const desc = qtd + '× ' + ruleName(r) + ' a ' + fmt(row.preco) + ' ' + rotMoeda(moeda) + ' (' + (row.vendedor || '?') + ')';
 
-    const ok = send({ t: 'market.comprar', id: row.id, qtd, preco: row.preco, moeda: 'gold', sorteioUi: 1 });
+    const ok = send({ t: 'market.comprar', id: row.id, qtd, preco: row.preco, moeda, sorteioUi: 1 });
     if (!ok) return;
     S.lastReq = Date.now(); // separa a próxima consulta da compra, para não estourar o limite do jogo
-    const att = newAttempt(r, row, qtd);
+    const att = newAttempt(r, row, qtd, moeda);
     (S.inflight[r.id] = S.inflight[r.id] || []).push({
-      id: row.id, qtd, preco: row.preco, vendedor: row.vendedor || '', expira: Date.now() + S.cfg.inflightMs, att
+      id: row.id, qtd, preco: row.preco, moeda, vendedor: row.vendedor || '', expira: Date.now() + S.cfg.inflightMs, att
     });
     S.stats.pedidos++;
     log('Pedido enviado: ' + desc);
@@ -244,10 +254,11 @@
 
   // ---------- lista de anúncios ----------
   function handleList(itemId, moeda, linhas) {
-    if (moeda !== 'gold' || !Array.isArray(linhas)) return;
+    if ((moeda !== 'gold' && moeda !== 'orb') || !Array.isArray(linhas)) return;
     S.stats.listas++;
     if (S.penalty > 0) S.penalty = Math.max(0, S.penalty - 500); // resposta normal: vai voltando ao ritmo configurado
-    S.rows[itemId] = linhas;
+    const orb = moeda === 'orb';
+    (orb ? S.rowsOrb : S.rows)[itemId] = linhas;
     S.lastList[itemId] = { t: Date.now(), n: linhas.length };
     const first = linhas.find((l) => l && l.ficha && l.ficha.nome);
     if (first) S.catalog[itemId] = { nome: first.ficha.nome };
@@ -255,9 +266,11 @@
 
     const r = ruleFor(itemId);
     if (!r || !S.cfg.enabled || !S.leader || remainingOf(r) <= 0) return;
+    const fx = faixaDe(r, moeda);
+    if (!(fx.max > 0)) return;
 
     const cand = linhas
-      .filter((l) => l && l.estado === 'aberto' && l.qtd > 0 && l.preco >= r.min && l.preco <= r.max)
+      .filter((l) => l && l.estado === 'aberto' && l.qtd > 0 && l.preco >= fx.min && l.preco <= fx.max)
       .sort((a, b) => a.preco - b.preco || (a.compravelEm || 0) - (b.compravelEm || 0));
 
     const sNow = srvNow();
@@ -271,13 +284,13 @@
             key,
             setTimeout(() => {
               S.timers.delete(key);
-              const cur = (S.rows[itemId] || []).find((x) => x.id === key);
-              if (cur && cur.estado === 'aberto') trySend(r.id, cur);
+              const cur = ((orb ? S.rowsOrb : S.rows)[itemId] || []).find((x) => x.id === key);
+              if (cur && cur.estado === 'aberto') trySend(r.id, cur, moeda);
             }, wait + 30)
           );
         }
       } else {
-        trySend(r.id, row);
+        trySend(r.id, row, moeda);
       }
     }
   }
@@ -298,6 +311,7 @@
     }
     // itens à venda em coins que ainda não têm nome: pede a lista deles para aprender o nome
     const unnamed = Object.keys(S.market)
+      
       .filter((id) => S.market[id].minGold != null && !(S.catalog[id] && S.catalog[id].nome) && (S.nameTries[id] || 0) < 3)
       .map(Number);
     for (let i = 0; i < unnamed.length; i += MAX_PEDIDOS) {
@@ -362,11 +376,11 @@
         const got = Math.min(head.qtd, credit);
         S.compras.push({
           t: Date.now(), itemId: r.itemId, nome: ruleName(r), qtd: got,
-          preco: head.preco, total: head.preco * got, vendedor: head.vendedor
+          preco: head.preco, total: head.preco * got, vendedor: head.vendedor, moeda: head.moeda === 'orb' ? 'orb' : 'gold'
         });
         if (S.compras.length > 300) S.compras.shift();
         credit -= got;
-        closeAttempt(head.att, 'ganhou', 'você levou o sorteio e pagou ' + fmt(head.preco * got) + ' coins');
+        closeAttempt(head.att, 'ganhou', 'você levou o sorteio e pagou ' + fmt(head.preco * got) + ' ' + rotMoeda(head.moeda));
         if (head.qtd <= got) list.shift(); else head.qtd -= got;
       }
       if (remainingOf(r) <= 0) log('Meta concluída: ' + ruleName(r), 'ok');
@@ -479,8 +493,8 @@
   // ---------- laço principal ----------
   // Escolhe até 3 itens (limite do servidor), em rodízio entre as regras ativas.
   function nextChunk(rules) {
-    const ids = [];
-    rules.forEach((r) => { if (ids.indexOf(r.itemId) < 0) ids.push(r.itemId); });
+    const ids = []; const vistos = new Set(); // pares item+moeda: cada moeda marcada gera a sua consulta
+    rules.forEach((r) => { for (const m of moedasDaRegra(r)) { const k = r.itemId + ':' + m; if (!vistos.has(k)) { vistos.add(k); ids.push({ itemId: r.itemId, moeda: m }); } } });
     if (!ids.length) return null;
     const take = Math.min(MAX_PEDIDOS, ids.length);
     const start = S.rotor % ids.length;
@@ -513,7 +527,7 @@
         if (send(S.queue.shift())) { S.lastReq = now; S.reqN++; }
       } else if (rules.length) {
         const ids = nextChunk(rules);
-        if (ids && send({ t: 'market.atualizar', pedidos: ids.map((id) => ({ t: 'market.item', itemId: id, moeda: 'gold' })) })) {
+        if (ids && send({ t: 'market.atualizar', pedidos: ids.map((p) => ({ t: 'market.item', itemId: p.itemId, moeda: p.moeda })) })) {
           S.lastReq = now; S.reqN++;
         }
       }
@@ -538,7 +552,7 @@
         leader: S.leader,
         offset: S.offset,
         progress: S.progress,
-        aplicado: { enabled: S.cfg.enabled, intervalMs: S.cfg.intervalMs, rules: S.cfg.rules.map((r) => ({ id: r.id, min: r.min, max: r.max, qtd: r.qtd, ativo: r.ativo })) },
+        aplicado: { enabled: S.cfg.enabled, intervalMs: S.cfg.intervalMs, rules: S.cfg.rules.map((r) => ({ id: r.id, min: r.min, max: r.max, usaGold: r.usaGold, usaOrb: r.usaOrb, minOrb: r.minOrb, maxOrb: r.maxOrb, qtd: r.qtd, ativo: r.ativo })) },
         compras: S.compras.slice(-200),
         tentativas: S.tentativas.slice(-150),
         catalog: S.catalog,
