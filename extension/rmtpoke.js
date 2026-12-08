@@ -35,7 +35,7 @@
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { manter: { regras: false, regrasAtivo: false, imed: false, imedAtivo: false, imedLimite: 5 }, intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -102,6 +102,7 @@
     o.apoiar = normApoiar(c.apoiar);
     o.limpaFav = normLimpaFav(c.limpaFav);
     o.agenda = normAgenda(c.agenda);
+    { const mt = c.manter || {}; o.manter = { regras: !!mt.regras, regrasAtivo: !!mt.regrasAtivo, imed: !!mt.imed, imedAtivo: !!mt.imedAtivo, imedLimite: Math.max(1, Math.min(100, Math.floor(num(mt.imedLimite) || 5))) }; }
     return o;
   }
   try { const c = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (c) cfg = normCfg(c); } catch (e) { /* ignora */ }
@@ -112,7 +113,8 @@
   window.addEventListener('pagehide', () => { if (salvarT) salvarAgora(); });
 
   // ---------- estado ----------
-  let ativo = false;                  // sempre desligado depois de recarregar a página
+  // por padrão fica desligado depois de recarregar a página; com "manter ligada" (Regras / Compra Imediata) volta como estava
+  let ativo = !!(cfg.manter && cfg.manter.regras && cfg.manter.regrasAtivo);
   let lider = true;
   const S = { msg: 'Desligado.', consultas: 0, vistos: 0, pedidos: 0, comprados: 0, falhas: 0, ultConsulta: 0, limites: 0 };
   let hist = [];                      // compras tentadas (guardadas no navegador)
@@ -136,7 +138,7 @@
   let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null };
   let fila = [];                      // consultas pendentes da busca da tela
   let rotor = 0;
-  let ultReq = 0, penalidade = 0, limitesRec = [];
+  let ultReq = 0, penalidade = 0, limitesRec = [], pausaRl = 0, pausasRl = [];
   let offsetAmostras = [], offset = 0;
   let sujo = true, ultEmit = 0;
   let pendConsulta = null;            // { tipo:'regra'|'busca'|'refresco', em }
@@ -159,7 +161,7 @@
   }
 
   const ordemOk = (v) => (v === 'baratos' || v === 'caros' ? v : 'recentes');
-  const IMED = { ativo: false, limite: 5, comprados: 0 };
+  const IMED = { ativo: !!(cfg.manter && cfg.manter.imed && cfg.manter.imedAtivo), limite: (cfg.manter && cfg.manter.imed && cfg.manter.imedLimite) || 5, comprados: 0 };
 
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
@@ -196,6 +198,7 @@
     try { Object.getPrototypeOf(ws).send.call(ws, JSON.stringify(obj)); return true; } catch (e) { return false; }
   }
   function podeConsultar(usuario) {
+    if (Date.now() < pausaRl) return false; // pausa de segurança após vários "Devagar aí"
     const e = eng();
     if (usuario) { // busca pedida na tela: respeita só o meu intervalo e uma folga curta após o motor de itens
       const agoraMs = Date.now();
@@ -381,6 +384,7 @@
       return;
     }
     if (ren.voo.size && (d.indexOf('"t":"erro"') === 1 || /"t":"erro"/.test(d.slice(0, 40))) && !/devagar|muitas mensagens/i.test(d)) renErro(d);
+    if (d.indexOf('"t":"erro"') === 1 && /devagar|muitas mensagens/i.test(d.slice(0, 200))) { aoLimite(); return; } // vale para qualquer pedido (consulta, renovação, itens), não só com compra em andamento
     if (emVoo.size) {
       // confirmação: o Pokémon comprado aparece no estado do jogador
       if (d.indexOf('"estado"') !== -1 || d.indexOf('"pkMud"') !== -1 || d.indexOf('"pokemons"') !== -1) {
@@ -412,7 +416,13 @@
     penalidade = Math.min(15000, penalidade + 2000); ultReq = Date.now();
     if (cons.carregando && pendConsulta && pendConsulta.tipo === 'cons') { pendConsulta = null; cons.pag = Math.max(0, cons.pag - 1); }
     S.msg = 'O jogo avisou "Devagar aí". Aumentei o intervalo em ' + (penalidade / 1000) + ' s.'; log(S.msg, 'erro');
-    if (limitesRec.length >= 6 && ativo) { ativo = false; S.msg = 'O jogo avisou 6 vezes em 1 minuto. Compra de Pokémon DESLIGADA por segurança — aumente o intervalo e ligue de novo.'; }
+    if (limitesRec.length >= 6 && ativo) {
+      // antes isso desligava a compra de vez, o que parecia "desligar sozinho". Agora pausa por 2 min e volta sozinha;
+      // só desliga se a pausa se repetir 3 vezes em 15 min (aí o intervalo está mesmo curto demais)
+      limitesRec = []; const agora = Date.now(); pausasRl = pausasRl.filter((t) => agora - t < 900000); pausasRl.push(agora);
+      if (pausasRl.length >= 3) { ativo = false; S.msg = 'O jogo avisou "Devagar aí" demais (3 pausas em 15 min). Compra de Pokémon DESLIGADA por segurança — aumente o intervalo e ligue de novo.'; log(S.msg, 'erro'); }
+      else { pausaRl = agora + 120000; S.msg = 'O jogo avisou 6 vezes em 1 minuto. Pausei as consultas por 2 minutos e volto sozinho (a compra continua ligada).'; log(S.msg, 'erro'); }
+    }
     sujo = true;
   }
 
@@ -633,6 +643,7 @@
     return true;
   }
   function tick() {
+    { const mt = cfg.manter; if (mt && (mt.regrasAtivo !== ativo || mt.imedAtivo !== IMED.ativo || mt.imedLimite !== IMED.limite)) { mt.regrasAtivo = ativo; mt.imedAtivo = IMED.ativo; mt.imedLimite = IMED.limite; salvar(); } } // lembra se estava ligada, para o "manter ligada"
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
     pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
     if (ag.colSuja && Date.now() < ag.visAte && Date.now() - ag.ultCol > 3000) agEnviarColecao(false);
@@ -663,6 +674,7 @@
     }
     if (ativo && !cfg.regras.some(regraValida)) S.msg = cfg.regras.some((x) => x.ativo && x.comprados >= x.qtd) ? 'Ligado, mas as regras já atingiram a quantidade (' + cfg.regras.filter((x) => x.ativo && x.comprados >= x.qtd).map((x) => x.comprados + '/' + x.qtd).join(', ') + '). Zere a contagem ou aumente a quantidade.' : 'Ligado, mas nenhuma regra válida (precisa de preço máximo e de pelo menos um filtro).';
     else if (ativo && !aberto) S.msg = 'Sem conexão com o jogo.';
+    else if (ativo && S.msg.indexOf('Pausei') === 0 && Date.now() >= pausaRl) S.msg = 'Procurando… ' + cfg.regras.filter(regraValida).length + ' regra(s) ativa(s).';
     else if (ativo && S.msg.indexOf('Achei') !== 0 && S.msg.indexOf('Devagar') === -1 && S.msg.indexOf('avisou') === -1) S.msg = 'Procurando… ' + cfg.regras.filter(regraValida).length + ' regra(s) ativa(s).';
     if (Date.now() - ultEmit > 2000) sujo = true;
     if (sujo && Date.now() - ultEmit > 400) emitir();
@@ -755,7 +767,7 @@
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg: cfgParaTela(), msg: S.msg, stats: S,
-        hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
+        hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, manter: cfg.manter, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
         alvos: [...alvos.values()].map((a) => ({ id: a.id, moeda: a.moeda === 'orb' ? 'orb' : 'gold', nome: a.nome, level: a.level, shiny: a.shiny, vendedor: a.vendedor, preco: a.preco, precoMax: a.precoMax, compravelEm: a.compravelEm, p: a.p, iv: a.iv, q: a.q, n: a.n, origem: a.origem, regraNome: a.regraNome || '', status: a.status, msg: a.msg || '' }))
       }
     }, '*');
@@ -800,13 +812,14 @@
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const mtv = cfg.manter, rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.manter = mtv; cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
     else if (m.type === 'buscar') buscar(m);
     else if (m.type === 'consultar') consultar(m.filtros);
     else if (m.type === 'imed-ativo') { IMED.ativo = !!m.value; if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); log(IMED.ativo ? 'Compra Imediata LIGADA (até ' + IMED.limite + ' compra(s))' : 'Compra Imediata desligada', 'info'); sujo = true; }
+    else if (m.type === 'manter') { if (m.regras !== undefined) cfg.manter.regras = !!m.regras; if (m.imed !== undefined) cfg.manter.imed = !!m.imed; salvar(); sujo = true; }
     else if (m.type === 'imed-limite') { if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); sujo = true; }
     else if (m.type === 'simular') { /* modo simulação removido */ }
     else if (m.type === 'simular-antigo') { cfg.simular = !!m.value; salvar(); log(cfg.simular ? 'Modo SIMULAÇÃO ligado: as regras só avisam, não compram' : 'Modo SIMULAÇÃO desligado: as regras COMPRAM de verdade', 'info'); sujo = true; }

@@ -294,6 +294,7 @@
               <span class="slider"></span>
               <span class="lbl"><b>Compra automática de Pokémon</b><small id="pkHint">desligada</small></span>
             </label>
+            <label class="chk"><input type="checkbox" id="pkManter"> Manter ligada ao abrir ou recarregar o jogo <small class="mut">(volta a comprar sozinha, sem pedir confirmação)</small></label>
             <div class="mut" id="pkInfo">Desligada.</div>
             <div class="row inline">
               <label>Consultar a cada <input id="pkInt" type="number" min="4" step="0.5" value="5"> s <small>(uma regra por vez, em rodízio)</small></label>
@@ -310,6 +311,7 @@
               <span class="slider"></span>
               <span class="lbl"><b>Compra Imediata</b><small id="imHint">desligada — nada será comprado</small></span>
             </label>
+            <label class="chk"><input type="checkbox" id="imManter"> Manter ligada ao abrir ou recarregar o jogo <small class="mut">(volta a comprar sozinha, sem pedir confirmação)</small></label>
             <div class="mut">Escolha um Pokémon que está no Mercado aguardando o tempo de retenção (2 min). A extensão acompanha o relógio do servidor e envia a compra no instante em que ele é liberado. Só em coins. Com a chave desligada, ela apenas mostra e arma, mas não compra.</div>
           </div>
           <div class="card">

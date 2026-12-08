@@ -633,6 +633,7 @@ function createUI(root) {
     if (!rp && !rpRegras) return;
     if (rp) {
       $('pkOn').checked = !!rp.ativo;
+      if (rp.manter) { $('pkManter').checked = !!rp.manter.regras; $('imManter').checked = !!rp.manter.imed; }
       $('pkHint').textContent = rp.ativo ? 'ligada — comprando de verdade' : 'desligada — nada é avaliado';
       $('pkInfo').textContent = !rp.conectado ? 'Sem conexão com o jogo.' : !rp.lider ? 'Outra aba do jogo está cuidando das compras.' : (rp.msg || '') + (rp.stats && rp.stats.consultas ? ' · consultas: ' + fmt(rp.stats.consultas) + (rp.stats.ultConsulta ? ' (última há ' + Math.max(0, Math.round((Date.now() - rp.stats.ultConsulta) / 1000)) + ' s)' : '') : '') + (rp.stats && rp.stats.comprados ? ' · comprados: ' + rp.stats.comprados : '') + (rp.stats && rp.stats.falhas ? ' · falhas: ' + rp.stats.falhas : '');
       if (!emFocoRp() && root.activeElement !== $('pkInt')) $('pkInt').value = String(rp.cfg.intervaloS || 5);
@@ -1036,6 +1037,8 @@ function createUI(root) {
     const t = setInterval(() => { if (!rnCarga) { clearInterval(t); return; } renderRen(true); }, 500);
     setTimeout(() => { renderRen(true); }, 5200);
   });
+  $('pkManter').addEventListener('change', (e) => rpCmd({ type: 'manter', regras: e.target.checked }));
+  $('imManter').addEventListener('change', (e) => rpCmd({ type: 'manter', imed: e.target.checked }));
   $('pkOn').addEventListener('change', async (e) => {
     const on = e.target.checked;
     if (on) {

@@ -1,3 +1,6 @@
+## 2.3.81
+- Regras de Pokémon e Compra Imediata não desligam mais sozinhas sem aviso. (1) Nova opção Manter ligada ao abrir ou recarregar o jogo, em Regras e em Compra Imediata: sem ela, recarregar a página sempre começava desligado; com ela, volta como estava (ligada se estava ligada, desligada se você tinha desligado), sem pedir confirmação. (2) Os avisos Devagar aí do jogo agora valem para qualquer pedido, e 6 avisos em 1 minuto só pausam as consultas por 2 minutos (a compra continua ligada); só desliga de vez se a pausa se repetir 3 vezes em 15 minutos, dizendo o motivo.
+
 ## 2.3.80
 - Compra de Pokémon (RMT): regra que já bateu a quantidade (ex.: 7/5) parava de comprar sem avisar, e a tela dizia 'nenhuma regra válida'. Agora o card mostra 'quantidade atingida, não compra mais' e tem o botão ↺ Zerar contagem (sempre visível, para recomeçar quando quiser, mantendo a regra). Religar uma regra que já bateu a meta também zera sozinho. O aviso do topo diz que as regras atingiram a quantidade, e o contador Comprados passa a acompanhar o módulo em tempo real.
 

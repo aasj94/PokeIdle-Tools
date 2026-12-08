@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.80
+// @version      2.3.81
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2123,7 +2123,7 @@ function definirCaptura(v) {
   const REFRESCO_MS = 9000;           // antes da liberação, confere de novo o preço do anúncio escolhido
 
   // ---------- configuração ----------
-  const PADRAO = { intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
+  const PADRAO = { manter: { regras: false, regrasAtivo: false, imed: false, imedAtivo: false, imedLimite: 5 }, intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
@@ -2190,6 +2190,7 @@ function definirCaptura(v) {
     o.apoiar = normApoiar(c.apoiar);
     o.limpaFav = normLimpaFav(c.limpaFav);
     o.agenda = normAgenda(c.agenda);
+    { const mt = c.manter || {}; o.manter = { regras: !!mt.regras, regrasAtivo: !!mt.regrasAtivo, imed: !!mt.imed, imedAtivo: !!mt.imedAtivo, imedLimite: Math.max(1, Math.min(100, Math.floor(num(mt.imedLimite) || 5))) }; }
     return o;
   }
   try { const c = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (c) cfg = normCfg(c); } catch (e) { /* ignora */ }
@@ -2200,7 +2201,8 @@ function definirCaptura(v) {
   window.addEventListener('pagehide', () => { if (salvarT) salvarAgora(); });
 
   // ---------- estado ----------
-  let ativo = false;                  // sempre desligado depois de recarregar a página
+  // por padrão fica desligado depois de recarregar a página; com "manter ligada" (Regras / Compra Imediata) volta como estava
+  let ativo = !!(cfg.manter && cfg.manter.regras && cfg.manter.regrasAtivo);
   let lider = true;
   const S = { msg: 'Desligado.', consultas: 0, vistos: 0, pedidos: 0, comprados: 0, falhas: 0, ultConsulta: 0, limites: 0 };
   let hist = [];                      // compras tentadas (guardadas no navegador)
@@ -2224,7 +2226,7 @@ function definirCaptura(v) {
   let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null };
   let fila = [];                      // consultas pendentes da busca da tela
   let rotor = 0;
-  let ultReq = 0, penalidade = 0, limitesRec = [];
+  let ultReq = 0, penalidade = 0, limitesRec = [], pausaRl = 0, pausasRl = [];
   let offsetAmostras = [], offset = 0;
   let sujo = true, ultEmit = 0;
   let pendConsulta = null;            // { tipo:'regra'|'busca'|'refresco', em }
@@ -2247,7 +2249,7 @@ function definirCaptura(v) {
   }
 
   const ordemOk = (v) => (v === 'baratos' || v === 'caros' ? v : 'recentes');
-  const IMED = { ativo: false, limite: 5, comprados: 0 };
+  const IMED = { ativo: !!(cfg.manter && cfg.manter.imed && cfg.manter.imedAtivo), limite: (cfg.manter && cfg.manter.imed && cfg.manter.imedLimite) || 5, comprados: 0 };
 
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
@@ -2284,6 +2286,7 @@ function definirCaptura(v) {
     try { Object.getPrototypeOf(ws).send.call(ws, JSON.stringify(obj)); return true; } catch (e) { return false; }
   }
   function podeConsultar(usuario) {
+    if (Date.now() < pausaRl) return false; // pausa de segurança após vários "Devagar aí"
     const e = eng();
     if (usuario) { // busca pedida na tela: respeita só o meu intervalo e uma folga curta após o motor de itens
       const agoraMs = Date.now();
@@ -2469,6 +2472,7 @@ function definirCaptura(v) {
       return;
     }
     if (ren.voo.size && (d.indexOf('"t":"erro"') === 1 || /"t":"erro"/.test(d.slice(0, 40))) && !/devagar|muitas mensagens/i.test(d)) renErro(d);
+    if (d.indexOf('"t":"erro"') === 1 && /devagar|muitas mensagens/i.test(d.slice(0, 200))) { aoLimite(); return; } // vale para qualquer pedido (consulta, renovação, itens), não só com compra em andamento
     if (emVoo.size) {
       // confirmação: o Pokémon comprado aparece no estado do jogador
       if (d.indexOf('"estado"') !== -1 || d.indexOf('"pkMud"') !== -1 || d.indexOf('"pokemons"') !== -1) {
@@ -2500,7 +2504,13 @@ function definirCaptura(v) {
     penalidade = Math.min(15000, penalidade + 2000); ultReq = Date.now();
     if (cons.carregando && pendConsulta && pendConsulta.tipo === 'cons') { pendConsulta = null; cons.pag = Math.max(0, cons.pag - 1); }
     S.msg = 'O jogo avisou "Devagar aí". Aumentei o intervalo em ' + (penalidade / 1000) + ' s.'; log(S.msg, 'erro');
-    if (limitesRec.length >= 6 && ativo) { ativo = false; S.msg = 'O jogo avisou 6 vezes em 1 minuto. Compra de Pokémon DESLIGADA por segurança — aumente o intervalo e ligue de novo.'; }
+    if (limitesRec.length >= 6 && ativo) {
+      // antes isso desligava a compra de vez, o que parecia "desligar sozinho". Agora pausa por 2 min e volta sozinha;
+      // só desliga se a pausa se repetir 3 vezes em 15 min (aí o intervalo está mesmo curto demais)
+      limitesRec = []; const agora = Date.now(); pausasRl = pausasRl.filter((t) => agora - t < 900000); pausasRl.push(agora);
+      if (pausasRl.length >= 3) { ativo = false; S.msg = 'O jogo avisou "Devagar aí" demais (3 pausas em 15 min). Compra de Pokémon DESLIGADA por segurança — aumente o intervalo e ligue de novo.'; log(S.msg, 'erro'); }
+      else { pausaRl = agora + 120000; S.msg = 'O jogo avisou 6 vezes em 1 minuto. Pausei as consultas por 2 minutos e volto sozinho (a compra continua ligada).'; log(S.msg, 'erro'); }
+    }
     sujo = true;
   }
 
@@ -2721,6 +2731,7 @@ function definirCaptura(v) {
     return true;
   }
   function tick() {
+    { const mt = cfg.manter; if (mt && (mt.regrasAtivo !== ativo || mt.imedAtivo !== IMED.ativo || mt.imedLimite !== IMED.limite)) { mt.regrasAtivo = ativo; mt.imedAtivo = IMED.ativo; mt.imedLimite = IMED.limite; salvar(); } } // lembra se estava ligada, para o "manter ligada"
     const ws = getWs(); const aberto = !!(ws && ws.readyState === 1);
     pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
     if (ag.colSuja && Date.now() < ag.visAte && Date.now() - ag.ultCol > 3000) agEnviarColecao(false);
@@ -2751,6 +2762,7 @@ function definirCaptura(v) {
     }
     if (ativo && !cfg.regras.some(regraValida)) S.msg = cfg.regras.some((x) => x.ativo && x.comprados >= x.qtd) ? 'Ligado, mas as regras já atingiram a quantidade (' + cfg.regras.filter((x) => x.ativo && x.comprados >= x.qtd).map((x) => x.comprados + '/' + x.qtd).join(', ') + '). Zere a contagem ou aumente a quantidade.' : 'Ligado, mas nenhuma regra válida (precisa de preço máximo e de pelo menos um filtro).';
     else if (ativo && !aberto) S.msg = 'Sem conexão com o jogo.';
+    else if (ativo && S.msg.indexOf('Pausei') === 0 && Date.now() >= pausaRl) S.msg = 'Procurando… ' + cfg.regras.filter(regraValida).length + ' regra(s) ativa(s).';
     else if (ativo && S.msg.indexOf('Achei') !== 0 && S.msg.indexOf('Devagar') === -1 && S.msg.indexOf('avisou') === -1) S.msg = 'Procurando… ' + cfg.regras.filter(regraValida).length + ' regra(s) ativa(s).';
     if (Date.now() - ultEmit > 2000) sujo = true;
     if (sujo && Date.now() - ultEmit > 400) emitir();
@@ -2843,7 +2855,7 @@ function definirCaptura(v) {
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },
         ativo, lider, conectado: !!(getWs() && getWs().readyState === 1), offset, cfg: cfgParaTela(), msg: S.msg, stats: S,
-        hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
+        hist: hist.slice(0, 40), log: logs.slice(-80), busca, imed: { ativo: IMED.ativo, limite: IMED.limite, comprados: IMED.comprados }, manter: cfg.manter, ren: { ativo: ren.ativo, msg: ren.msg, em: ren.em, meus: ren.meus.slice(0, 60), renovadas: ren.renovadas }, cons: { rows: cons.rows.slice(0, 150), carregando: cons.carregando, msg: cons.msg, total: cons.total },
         alvos: [...alvos.values()].map((a) => ({ id: a.id, moeda: a.moeda === 'orb' ? 'orb' : 'gold', nome: a.nome, level: a.level, shiny: a.shiny, vendedor: a.vendedor, preco: a.preco, precoMax: a.precoMax, compravelEm: a.compravelEm, p: a.p, iv: a.iv, q: a.q, n: a.n, origem: a.origem, regraNome: a.regraNome || '', status: a.status, msg: a.msg || '' }))
       }
     }, '*');
@@ -2888,13 +2900,14 @@ function definirCaptura(v) {
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const mtv = cfg.manter, rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.manter = mtv; cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
     else if (m.type === 'buscar') buscar(m);
     else if (m.type === 'consultar') consultar(m.filtros);
     else if (m.type === 'imed-ativo') { IMED.ativo = !!m.value; if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); log(IMED.ativo ? 'Compra Imediata LIGADA (até ' + IMED.limite + ' compra(s))' : 'Compra Imediata desligada', 'info'); sujo = true; }
+    else if (m.type === 'manter') { if (m.regras !== undefined) cfg.manter.regras = !!m.regras; if (m.imed !== undefined) cfg.manter.imed = !!m.imed; salvar(); sujo = true; }
     else if (m.type === 'imed-limite') { if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); sujo = true; }
     else if (m.type === 'simular') { /* modo simulação removido */ }
     else if (m.type === 'simular-antigo') { cfg.simular = !!m.value; salvar(); log(cfg.simular ? 'Modo SIMULAÇÃO ligado: as regras só avisam, não compram' : 'Modo SIMULAÇÃO desligado: as regras COMPRAM de verdade', 'info'); sujo = true; }
@@ -3433,6 +3446,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.81", "itens": ["Regras de Pokémon e Compra Imediata não desligam mais sozinhas sem aviso. (1) Nova opção Manter ligada ao abrir ou recarregar o jogo, em Regras e em Compra Imediata: sem ela, recarregar a página sempre começava desligado; com ela, volta como estava (ligada se estava ligada, desligada se você tinha desligado), sem pedir confirmação. (2) Os avisos Devagar aí do jogo agora valem para qualquer pedido, e 6 avisos em 1 minuto só pausam as consultas por 2 minutos (a compra continua ligada); só desliga de vez se a pausa se repetir 3 vezes em 15 minutos, dizendo o motivo."]},
      {"v": "2.3.80", "itens": ["Compra de Pokémon (RMT): regra que já bateu a quantidade (ex.: 7/5) parava de comprar sem avisar, e a tela dizia 'nenhuma regra válida'. Agora o card mostra 'quantidade atingida, não compra mais' e tem o botão ↺ Zerar contagem (sempre visível, para recomeçar quando quiser, mantendo a regra). Religar uma regra que já bateu a meta também zera sozinho. O aviso do topo diz que as regras atingiram a quantidade, e o contador Comprados passa a acompanhar o módulo em tempo real."]},
      {"v": "2.3.79", "itens": ["Itens por gemas: cada moeda agora tem a sua própria meta e sorteios simultâneos. Ao marcar Gemas, aparecem Gemas: quantidade e Gemas: sorteios simult. (além do preço mín./máx.), separados dos de coins; dá para comprar, por exemplo, 50 em gemas e 40 em coins no mesmo item. A contagem é guardada por moeda (a barra mostra coins e gemas) e, quando uma moeda conclui a meta, o motor para de consultar só ela. Marcar Gemas já começa com quantidade 1."]},
      {"v": "2.3.78", "itens": ["Compra automática de ITENS no Mercado RMT agora também por gemas. Em cada item você escolhe comprar com Coins e/ou Gemas (não precisa usar as duas); as gemas têm preço mínimo e máximo próprios. O motor consulta o mercado em cada moeda marcada, em rodízio, e compra pela moeda do anúncio, respeitando a faixa daquela moeda. A faixa, as compras e o total gasto no histórico mostram a moeda. Itens antigos continuam só em coins. (A versão 2.3.77 tinha feito isso só para as regras de Pokémon, que também continua valendo.)"]},
@@ -4186,6 +4200,7 @@ function definirCaptura(v) {
         if (!rp && !rpRegras) return;
         if (rp) {
           $('pkOn').checked = !!rp.ativo;
+          if (rp.manter) { $('pkManter').checked = !!rp.manter.regras; $('imManter').checked = !!rp.manter.imed; }
           $('pkHint').textContent = rp.ativo ? 'ligada — comprando de verdade' : 'desligada — nada é avaliado';
           $('pkInfo').textContent = !rp.conectado ? 'Sem conexão com o jogo.' : !rp.lider ? 'Outra aba do jogo está cuidando das compras.' : (rp.msg || '') + (rp.stats && rp.stats.consultas ? ' · consultas: ' + fmt(rp.stats.consultas) + (rp.stats.ultConsulta ? ' (última há ' + Math.max(0, Math.round((Date.now() - rp.stats.ultConsulta) / 1000)) + ' s)' : '') : '') + (rp.stats && rp.stats.comprados ? ' · comprados: ' + rp.stats.comprados : '') + (rp.stats && rp.stats.falhas ? ' · falhas: ' + rp.stats.falhas : '');
           if (!emFocoRp() && root.activeElement !== $('pkInt')) $('pkInt').value = String(rp.cfg.intervaloS || 5);
@@ -4589,6 +4604,8 @@ function definirCaptura(v) {
         const t = setInterval(() => { if (!rnCarga) { clearInterval(t); return; } renderRen(true); }, 500);
         setTimeout(() => { renderRen(true); }, 5200);
       });
+      $('pkManter').addEventListener('change', (e) => rpCmd({ type: 'manter', regras: e.target.checked }));
+      $('imManter').addEventListener('change', (e) => rpCmd({ type: 'manter', imed: e.target.checked }));
       $('pkOn').addEventListener('change', async (e) => {
         const on = e.target.checked;
         if (on) {
@@ -5312,6 +5329,7 @@ function definirCaptura(v) {
                   <span class="slider"></span>
                   <span class="lbl"><b>Compra automática de Pokémon</b><small id="pkHint">desligada</small></span>
                 </label>
+                <label class="chk"><input type="checkbox" id="pkManter"> Manter ligada ao abrir ou recarregar o jogo <small class="mut">(volta a comprar sozinha, sem pedir confirmação)</small></label>
                 <div class="mut" id="pkInfo">Desligada.</div>
                 <div class="row inline">
                   <label>Consultar a cada <input id="pkInt" type="number" min="4" step="0.5" value="5"> s <small>(uma regra por vez, em rodízio)</small></label>
@@ -5328,6 +5346,7 @@ function definirCaptura(v) {
                   <span class="slider"></span>
                   <span class="lbl"><b>Compra Imediata</b><small id="imHint">desligada — nada será comprado</small></span>
                 </label>
+                <label class="chk"><input type="checkbox" id="imManter"> Manter ligada ao abrir ou recarregar o jogo <small class="mut">(volta a comprar sozinha, sem pedir confirmação)</small></label>
                 <div class="mut">Escolha um Pokémon que está no Mercado aguardando o tempo de retenção (2 min). A extensão acompanha o relógio do servidor e envia a compra no instante em que ele é liberado. Só em coins. Com a chave desligada, ela apenas mostra e arma, mas não compra.</div>
               </div>
               <div class="card">
