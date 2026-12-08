@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.84
+// @version      2.3.85
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -209,6 +209,7 @@
     if (status === 'ganhou') S.stats.ganhas++;
     else if (status === 'perdeu') S.stats.perdidas++;
     else if (status === 'erro') S.stats.erros++;
+    if (status === 'perdeu' || status === 'erro') log((status === 'perdeu' ? 'Não comprei: ' : 'Erro ao comprar: ') + a.qtd + '× ' + a.nome + ' a ' + fmt(a.preco) + ' ' + rotMoeda(a.moeda) + (a.vendedor ? ' (' + a.vendedor + ')' : '') + ' — ' + (a.motivo || 'sem motivo informado'), status === 'perdeu' ? 'info' : 'erro');
     S.dirty = true;
   }
 
@@ -2193,7 +2194,7 @@ function definirCaptura(v) {
     const fila = [];
     for (const x of Array.isArray(a.fila) ? a.fila : []) {
       const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
-      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), pronto: x.pronto ? 1 : 0, iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), pronto: x.pronto ? 1 : 0, iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, moeda: x.moeda === 'orb' ? 'orb' : 'gold', preco: i(x.preco) >= (x.moeda === 'orb' ? 1 : 2) ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
@@ -2451,7 +2452,7 @@ function definirCaptura(v) {
       pendConsulta = null;
       const ret = linhas.filter((a) => a.estado === 'aberto' && a.compravelEm > t && !(busca.outland === 'so' && a.speciesId < 2001) && !(busca.outland === 'omitir' && a.speciesId >= 2001));
       const ids = new Set(busca.rows.map((r) => r.id));
-      for (const a of ret) if (!ids.has(a.id) && busca.rows.length < busca.limite) busca.rows.push(a);
+      for (const a of ret) if (!ids.has(a.id) && busca.rows.length < busca.limite) { a.moeda = busca.moeda || 'gold'; busca.rows.push(a); }
       if (busca.rows.length >= busca.limite) fila = [];
       busca.total = (busca.total || 0) + linhas.length;
       if (fila.length) busca.msg = 'Buscando… ' + busca.rows.length + ' em retenção até agora.';
@@ -2622,7 +2623,7 @@ function definirCaptura(v) {
         if (ex) { ex.a = f.a; ex.b = f.b; ex.intervaloMin = f.intervaloMin; ex.ativo = true; ex.nome = f.nome; } else cfg.renova.push({ id: l.id, nome: f.nome, a: f.a, b: f.b, intervaloMin: f.intervaloMin, ativo: true, renovacoes: 0, ultima: 0 });
         extra = ' · entrou na renovação automática (A ' + fmtN(f.a) + ' / B ' + fmtN(f.b) + ', a cada ' + f.intervaloMin + ' min)';
       }
-      salvar(); log('Agendamento: ' + f.nome + ' anunciado por ' + fmtN(f.preco) + ' (anúncio ' + l.id + ')' + extra, 'ok'); sujo = true;
+      salvar(); log('Agendamento: ' + f.nome + ' anunciado por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' (anúncio ' + l.id + ')' + extra, 'ok'); sujo = true;
     }
   }
   function agErro(d) {
@@ -2651,15 +2652,15 @@ function definirCaptura(v) {
     if (Date.now() < ag.pausaAte) { if (mantem) ag.armado = mantem; ag.msg = 'Pausa curta depois de uma recusa.'; return; }
     if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) { if (mantem) ag.armado = mantem; return; }
     // só anuncia o que VOCÊ liberou (botão "Liberar para anunciar"); rascunho nunca é enviado
-    const prontos = pend.filter((x) => x.pronto && x.preco >= 2);
+    const prontos = pend.filter((x) => x.pronto && x.preco > 0);
     if (!prontos.length) { ag.msg = pend.length ? 'Nenhum Pokémon na fila: preencha o preço e clique em ✓ para enviar para a fila.' : 'Fila vazia.'; return; }
     const f = prontos[0];
-    if (!mantem || mantem.pid !== f.pid) { ag.armado = { pid: f.pid, ate: Date.now() + cfg.agenda.espera * 1000 }; ag.msg = 'Anunciando ' + f.nome + ' em ' + cfg.agenda.espera + 's (cancele em "Em fila" se não quiser).'; log('Agendamento: ' + f.nome + ' será anunciado por ' + fmtN(f.preco) + ' em ' + cfg.agenda.espera + 's', 'info'); sujo = true; return; }
+    if (!mantem || mantem.pid !== f.pid) { ag.armado = { pid: f.pid, ate: Date.now() + cfg.agenda.espera * 1000 }; ag.msg = 'Anunciando ' + f.nome + ' em ' + cfg.agenda.espera + 's (cancele em "Em fila" se não quiser).'; log('Agendamento: ' + f.nome + ' será anunciado por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' em ' + cfg.agenda.espera + 's', 'info'); sujo = true; return; }
     if (Date.now() < mantem.ate) { ag.armado = mantem; return; }
     if (!ag.colecao.some((p) => p.id === f.pid)) { f.estado = 'recusado'; f.msg = 'não está mais na sua coleção'; salvar(); log('Agendamento: ' + f.nome + ' não está mais na coleção; pulado', 'erro'); sujo = true; return; }
-    if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: 'gold', dias: cfg.agenda.dias })) {
+    if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: f.moeda === 'orb' ? 'orb' : 'gold', dias: cfg.agenda.dias })) {
       marcarReq(); ag.voo = { item: f, em: Date.now() }; ren.em = 0; ag.msg = 'Anunciando ' + f.nome + '…';
-      log('Agendamento: anunciando ' + f.nome + ' Nv ' + f.level + ' por ' + fmtN(f.preco) + ' (' + cfg.agenda.dias + ' dia(s))', 'info');
+      log('Agendamento: anunciando ' + f.nome + ' Nv ' + f.level + ' por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' (' + cfg.agenda.dias + ' dia(s))', 'info');
     }
   }
   // ---------- apoiar amigo: favorita os Pokémon à venda dos amigos cadastrados ----------
@@ -2913,10 +2914,11 @@ function definirCaptura(v) {
     if (busca.carregando) return;
     busca = { rows: [], em: Date.now(), carregando: true, total: 0, msg: 'Buscando…' };
     busca.limite = Math.max(1, Math.min(100, Math.floor(num(o.limite) || 5))); IMED.comprados = 0; IMED.limite = busca.limite;
+    busca.moeda = o.moeda === 'orb' ? 'orb' : 'gold';
     fila = []; busca.outland = o.outland === 'incluir' || o.outland === 'so' ? o.outland : 'omitir';
     const pags = Math.max(1, Math.min(4, Math.floor(num(o.paginas) || 2)));
     for (let p = 0; p < pags; p++) {
-      const extra = { pagina: p };
+      const extra = { pagina: p, moeda: busca.moeda };
       if (o.nome) extra.busca = String(o.nome).slice(0, 40);
       if (num(o.precoMax) > 0) extra.precoMax = String(Math.floor(num(o.precoMax)));
       extra.semOutland = o.outland !== 'incluir' && o.outland !== 'so'; extra.ordem = ordemOk(o.ordem);
@@ -2954,7 +2956,7 @@ function definirCaptura(v) {
     }
     else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent, pronto: 0 }); salvar(); sujo = true; } }
     else if (m.type === 'agenda-retry') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; x.pronto = 0; salvar(); sujo = true; } }
-    else if (m.type === 'agenda-pronto') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'fila') { x.pronto = m.value && x.preco >= 2 ? 1 : 0; if (x.pronto) log('Agendamento: ' + x.nome + ' foi para a fila por ' + fmtN(x.preco) + ' (aguarda vaga)', 'info'); else log('Agendamento: ' + x.nome + ' voltou para pendentes', 'info'); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-pronto') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'fila') { x.pronto = m.value && x.preco > 0 ? 1 : 0; if (x.pronto) log('Agendamento: ' + x.nome + ' foi para a fila por ' + fmtN(x.preco) + ' (aguarda vaga)', 'info'); else log('Agendamento: ' + x.nome + ' voltou para pendentes', 'info'); salvar(); sujo = true; } }
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && (cfg.agenda.fila[k2].estado === 'postado' || !!cfg.agenda.fila[k2].pronto !== !!cfg.agenda.fila[k].pronto)) k2 += d; /* pula anunciados e itens de outro grupo (pendentes x em fila) */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
@@ -3297,7 +3299,8 @@ function definirCaptura(v) {
     .rule .name small { font-weight: normal; }
     .rule .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .rule .moedas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0; font-size: 12px; } .rule .grid + .grid { margin-top: 6px; }
-    .rule .grid label { display: grid; gap: 2px; color: var(--mut); font-size: 11px; }
+    .rule .prog .got, .rule .prog .range { white-space: pre-line; } .rule .prog .range { text-align: right; }
+    .rule .grid label { display: grid; grid-template-rows: 1fr auto; gap: 2px; color: var(--mut); font-size: 11px; }
     .rule .grid input { width: 100%; color: var(--txt); font-size: 13px; }
     .rule .info { color: var(--mut); font-size: 11px; margin-top: 6px; }
     .bar { height: 6px; background: #0f1d30; border-radius: 99px; overflow: hidden; margin-top: 8px; }
@@ -3373,7 +3376,7 @@ function definirCaptura(v) {
     .agst i.t4 { --s: #be66ff; --l: #ebcaff; --e: #5c13a8; --h: 0 0 7px #be66ff99; }
     .agst i.t5 { --s: #ffc02e; --l: #fff0b4; --e: #9a6210; --h: 0 0 7px #ffc02e66; }
     .agst i.sh { --s: #ff9fe0; --l: #ffd6f3; --e: #a8338a; }
-    .agf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; } .agit.fila { border-color: #4a7bd0; gap: 3px; padding: 6px 10px; } .agpreco { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; } .agpreco label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); } .agit details summary { cursor: pointer; font-size: 11px; color: var(--mut); }
+    .agf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; } .agit.fila { border-color: #4a7bd0; gap: 3px; padding: 6px 10px; } .agpreco { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: end; } .agpreco label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); } .agmsel { display: flex; align-items: center; gap: 4px; } .agmsel select { font-size: 12px; } .agit details summary { cursor: pointer; font-size: 11px; color: var(--mut); }
     .agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
     .agf input { width: 100%; box-sizing: border-box; }
     .agf input.pend { border-color: var(--bad); }
@@ -3479,6 +3482,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.85", "itens": ["Moeda selecionável (coins ou gemas, com ícone) em Buscar em retenção/Compra Imediata e no Agendamento de anúncios (cada Pokémon da fila tem a sua moeda); rótulos dos campos de item padronizados (Coins: … / Gemas: …) e alinhados; progresso e faixa em uma linha por moeda; e o log agora explica quando uma compra não foi feita (perdeu o sorteio, erro) com o motivo."]},
      {"v": "2.3.84", "itens": ["Ícones das moedas, ajustes: o ícone não quebra mais a linha dentro de rótulos e frases (ex.: Gemas: preço mín.); preços das tentativas de compra, do histórico da extensão e do histórico do jogo agora mostram o ícone da moeda ao lado do valor; e a linha de preço do item indica coins."]},
      {"v": "2.3.83", "itens": ["Ícones das moedas no painel: onde o texto cita coins ou gemas (tentativas de compra, logs, resumos das regras, alvos, histórico, listas, rótulos de moeda e confirmações) agora aparece o ícone da moeda (moeda dourada e gema rosa) antes da palavra. É feito de forma central, então vale também para mensagens criadas depois."]},
      {"v": "2.3.82", "itens": ["Itens com coins e gemas ao mesmo tempo: o contador podia atribuir a compra à moeda errada (ex.: mostrava 5/40 em gemas sem nenhuma compra em gemas no histórico do jogo), porque o estoque do jogo não diz com qual moeda o item foi comprado. Agora, depois de cada compra, o motor confere o histórico de compras do jogo (que traz a moeda real) e corrige a contagem e o registro, e avisa no log quando corrige. Se o histórico não trouxer a linha, mantém o palpite anterior. Para limpar uma contagem já errada, use o botão de recomeçar (↺) do item."]},
@@ -3808,10 +3812,10 @@ function definirCaptura(v) {
           const name = el('span', { className: 'name' }, itemName(r.itemId), el('small', { textContent: '  #' + r.itemId }));
           card.append(el('div', { className: 'top' }, act, name, reset, del));
           card.append(el('div', { className: 'grid' },
-            numField('Preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
-            numField('Preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
-            numField('Quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
-            numField('Sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
+            numField('Coins: preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
+            numField('Coins: preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
+            numField('Coins: quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
+            numField('Coins: sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
           ));
           // moeda de compra: coins e/ou gemas, nenhuma obrigatória; a faixa de preço é separada por moeda
           const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
@@ -3844,9 +3848,9 @@ function definirCaptura(v) {
           const pct = meta > 0 ? Math.min(100, Math.round((got / meta) * 100)) : 0;
           card.classList.toggle('done', meta > 0 && (!useG || gG >= r.qtd) && (!useO || gO >= (r.qtdOrb || 0)));
           card.querySelector('.fill').style.width = pct + '%';
-          card.querySelector('.got').textContent = useO ? 'comprado ' + [useG ? gG + '/' + r.qtd + ' em coins' : '', gO + '/' + (r.qtdOrb || 0) + ' em gemas'].filter(Boolean).join(' · ') : 'comprado ' + gG + ' / ' + r.qtd;
+          card.querySelector('.got').textContent = useO ? 'comprado ' + [useG ? gG + '/' + r.qtd + ' em coins' : '', gO + '/' + (r.qtdOrb || 0) + ' em gemas'].filter(Boolean).join('\n') : 'comprado ' + gG + ' / ' + r.qtd;
           const fg = r.usaGold !== false && r.max > 0, fo = !!r.usaOrb && r.maxOrb > 0;
-          card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join(' · ') : 'defina o preço máximo';
+          card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join('\n') : 'defina o preço máximo';
           card.querySelector('.info').textContent = infoText(r.itemId);
         }
       }
@@ -4402,7 +4406,7 @@ function definirCaptura(v) {
           const mover = (x) => [el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }), el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) })];
           for (const x of anunciados) {
             feitos.append(el('div', { className: 'agit ok' },
-              el('div', { className: 'agh' }, el('b', { textContent: x.nome }), el('span', { className: 'mut', textContent: 'anunciado ' + when(x.em) + ' por ' + fmt(x.preco) }),
+              el('div', { className: 'agh' }, el('b', { textContent: x.nome }), el('span', { className: 'mut' }, 'anunciado ' + when(x.em) + ' por ', pv(x.preco, x.moeda)),
                 el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
               el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh))));
           }
@@ -4413,7 +4417,7 @@ function definirCaptura(v) {
               el('div', { className: 'agh' }, ...mover(x), el('b', { textContent: x.nome }), agChips(x.p, x.iv, x.q, x.n, x.sh),
                 voo ? null : el('button', { className: 'link', textContent: armado ? 'cancelar' : 'editar', title: 'Volta para Pendentes e não anuncia', onclick: () => agCmd({ type: 'agenda-pronto', pid: x.pid, value: false }) }),
                 voo ? null : remover(x)),
-              el('div', { className: 'mut' }, 'Preço inicial ' + fmt(x.preco) + (x.a >= 2 && x.b >= 2 ? ' · renova A ' + fmt(x.a) + ' / B ' + fmt(x.b) + ' a cada ' + x.intervaloMin + ' min' : '') + ' · ') , armado ? (() => { const c = el('b', { className: 'agcont' }); c.dataset.ate = String(a.armado.ate); c.textContent = agContagem(a.armado.ate); return c; })() : status));
+              el('div', { className: 'mut' }, 'Preço inicial ', pv(x.preco, x.moeda), (x.a >= 2 && x.b >= 2 ? ' · renova A ' + fmt(x.a) + ' / B ' + fmt(x.b) + ' a cada ' + x.intervaloMin + ' min' : '') + ' · ') , armado ? (() => { const c = el('b', { className: 'agcont' }); c.dataset.ate = String(a.armado.ate); c.textContent = agContagem(a.armado.ate); return c; })() : status));
           }
           for (const x of pendentes) {
             const recusado = x.estado === 'recusado';
@@ -4421,7 +4425,7 @@ function definirCaptura(v) {
               const i = el('input', { type: 'text', placeholder: ph, value: x[k] ? (k === 'intervaloMin' ? String(x[k]) : fmt(x[k])) : '' });
               i.dataset.pid = String(x.pid); i.dataset.k = k;
               if (k !== 'intervaloMin') dinheiroAoDigitar(i);
-              if (k === 'preco' && !(x.preco >= 2)) i.className = 'pend';
+              if (k === 'preco' && !(x.preco > 0)) i.className = 'pend';
               i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } }));
               return i;
             };
@@ -4429,12 +4433,12 @@ function definirCaptura(v) {
               el('div', { className: 'agf' }, el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo (min)', campo('intervaloMin', '30'))));
             if (agAbertos.has(x.pid) || x.a || x.b) det.open = true;
             det.addEventListener('toggle', () => { if (det.open) agAbertos.add(x.pid); else agAbertos.delete(x.pid); });
-            const ok = el('button', { className: 'icon ok', textContent: '✓ Enviar para a fila', disabled: !(x.preco >= 2), title: x.preco >= 2 ? 'Confirma o preço e coloca na fila de anúncio' : 'Defina o preço inicial primeiro', onclick: () => agEnviarFila(x) });
+            const ok = el('button', { className: 'icon ok', textContent: '✓ Enviar para a fila', disabled: !(x.preco > 0), title: x.preco > 0 ? 'Confirma o preço e coloca na fila de anúncio' : 'Defina o preço inicial primeiro', onclick: () => agEnviarFila(x) });
             box.append(el('div', { className: 'agit ' + (recusado ? 'bad' : 'pen') },
               el('div', { className: 'agh' }, ...mover(x), el('b', { textContent: x.nome }), remover(x)),
               el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh)),
               recusado ? el('div', { className: 'mut', textContent: 'recusado: ' + x.msg }) : null,
-              el('div', { className: 'agpreco' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), recusado ? el('button', { className: 'icon', textContent: 'Tentar de novo', onclick: () => agCmd({ type: 'agenda-retry', pid: x.pid }) }) : ok),
+              el('div', { className: 'agpreco' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', { className: 'agmoeda' }, 'Moeda', (() => { const sel = el('select', {}, el('option', { value: 'gold', textContent: 'Coins' }), el('option', { value: 'orb', textContent: 'Gemas' })); sel.value = x.moeda === 'orb' ? 'orb' : 'gold'; sel.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { moeda: sel.value } })); return el('span', { className: 'agmsel' }, iconeMoeda(sel.value === 'orb' ? 'gem' : 'coin'), sel); })()), recusado ? el('button', { className: 'icon', textContent: 'Tentar de novo', onclick: () => agCmd({ type: 'agenda-retry', pid: x.pid }) }) : ok),
               det));
           }
           if (foco) { const n = box.querySelector('input[data-pid="' + foco.pid + '"][data-k="' + foco.k + '"]'); if (n) { n.value = foco.valor; n.focus(); try { n.setSelectionRange(foco.ini, foco.fim); } catch (e) { /* ignora */ } } }
@@ -4706,7 +4710,7 @@ function definirCaptura(v) {
       $('pkLimpar').addEventListener('click', () => rpCmd({ type: 'limpar-hist' }));
       for (const id of ['pkLogLimpar']) $(id).addEventListener('click', () => rpCmd({ type: 'limpar-log' }));
       for (const id of ['pkLogCopiar']) $(id).addEventListener('click', copiarLogPk);
-      $('imBuscar').addEventListener('click', () => rpCmd({ type: 'buscar', outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }));
+      $('imBuscar').addEventListener('click', () => rpCmd({ type: 'buscar', outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), moeda: $('imMoeda').value, precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }));
       $('imLim').addEventListener('input', () => rpCmd({ type: 'imed-limite', limite: Number($('imLim').value) || 5 }));
       $('imOn').addEventListener('change', async (e) => {
         const on = e.target.checked;
@@ -5433,7 +5437,8 @@ function definirCaptura(v) {
               <div class="card">
                 <h2>BUSCAR EM RETENÇÃO</h2>
                 <div class="fld"><label for="imNome">Pokémon</label><input id="imNome" type="text" placeholder="nome (vazio = qualquer)"></div>
-                <div class="fld"><label for="imPreco">Preço máximo (coins)</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
+                <div class="fld"><label for="imMoeda">Moeda</label><select id="imMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
+                <div class="fld"><label for="imPreco">Preço máximo</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
                 <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
                 <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>
                 <div class="fld"><label for="imLim">Quantidade (buscar e comprar até)</label><input id="imLim" type="number" min="1" max="100" step="1" value="5"></div>

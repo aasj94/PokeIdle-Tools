@@ -73,7 +73,7 @@
     const fila = [];
     for (const x of Array.isArray(a.fila) ? a.fila : []) {
       const pid = i(x && x.pid); if (!pid || fila.some((y) => y.pid === pid)) continue;
-      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), pronto: x.pronto ? 1 : 0, iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, preco: i(x.preco) >= 2 ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
+      fila.push({ pid, nome: String((x && x.nome) || '').slice(0, 60), level: i(x.level), pronto: x.pronto ? 1 : 0, iv: i(x.iv), q: Number(x.q) || 0, n: Number(x.n) || 0, p: i(x.p), sh: x.sh ? 1 : 0, moeda: x.moeda === 'orb' ? 'orb' : 'gold', preco: i(x.preco) >= (x.moeda === 'orb' ? 1 : 2) ? i(x.preco) : 0, a: i(x.a), b: i(x.b), intervaloMin: Math.max(30, Math.min(1440, i(x.intervaloMin) || 30)), estado: ['fila', 'postado', 'recusado'].includes(x.estado) ? x.estado : 'fila', msg: String(x.msg || '').slice(0, 160), em: i(x.em), tent: Math.min(3, i(x.tent)) });
       if (fila.length >= 300) break;
     }
     const dias = i(a.dias);
@@ -331,7 +331,7 @@
       pendConsulta = null;
       const ret = linhas.filter((a) => a.estado === 'aberto' && a.compravelEm > t && !(busca.outland === 'so' && a.speciesId < 2001) && !(busca.outland === 'omitir' && a.speciesId >= 2001));
       const ids = new Set(busca.rows.map((r) => r.id));
-      for (const a of ret) if (!ids.has(a.id) && busca.rows.length < busca.limite) busca.rows.push(a);
+      for (const a of ret) if (!ids.has(a.id) && busca.rows.length < busca.limite) { a.moeda = busca.moeda || 'gold'; busca.rows.push(a); }
       if (busca.rows.length >= busca.limite) fila = [];
       busca.total = (busca.total || 0) + linhas.length;
       if (fila.length) busca.msg = 'Buscando… ' + busca.rows.length + ' em retenção até agora.';
@@ -502,7 +502,7 @@
         if (ex) { ex.a = f.a; ex.b = f.b; ex.intervaloMin = f.intervaloMin; ex.ativo = true; ex.nome = f.nome; } else cfg.renova.push({ id: l.id, nome: f.nome, a: f.a, b: f.b, intervaloMin: f.intervaloMin, ativo: true, renovacoes: 0, ultima: 0 });
         extra = ' · entrou na renovação automática (A ' + fmtN(f.a) + ' / B ' + fmtN(f.b) + ', a cada ' + f.intervaloMin + ' min)';
       }
-      salvar(); log('Agendamento: ' + f.nome + ' anunciado por ' + fmtN(f.preco) + ' (anúncio ' + l.id + ')' + extra, 'ok'); sujo = true;
+      salvar(); log('Agendamento: ' + f.nome + ' anunciado por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' (anúncio ' + l.id + ')' + extra, 'ok'); sujo = true;
     }
   }
   function agErro(d) {
@@ -531,15 +531,15 @@
     if (Date.now() < ag.pausaAte) { if (mantem) ag.armado = mantem; ag.msg = 'Pausa curta depois de uma recusa.'; return; }
     if (Date.now() - ag.ultPost < 4000 || !podeConsultar(true)) { if (mantem) ag.armado = mantem; return; }
     // só anuncia o que VOCÊ liberou (botão "Liberar para anunciar"); rascunho nunca é enviado
-    const prontos = pend.filter((x) => x.pronto && x.preco >= 2);
+    const prontos = pend.filter((x) => x.pronto && x.preco > 0);
     if (!prontos.length) { ag.msg = pend.length ? 'Nenhum Pokémon na fila: preencha o preço e clique em ✓ para enviar para a fila.' : 'Fila vazia.'; return; }
     const f = prontos[0];
-    if (!mantem || mantem.pid !== f.pid) { ag.armado = { pid: f.pid, ate: Date.now() + cfg.agenda.espera * 1000 }; ag.msg = 'Anunciando ' + f.nome + ' em ' + cfg.agenda.espera + 's (cancele em "Em fila" se não quiser).'; log('Agendamento: ' + f.nome + ' será anunciado por ' + fmtN(f.preco) + ' em ' + cfg.agenda.espera + 's', 'info'); sujo = true; return; }
+    if (!mantem || mantem.pid !== f.pid) { ag.armado = { pid: f.pid, ate: Date.now() + cfg.agenda.espera * 1000 }; ag.msg = 'Anunciando ' + f.nome + ' em ' + cfg.agenda.espera + 's (cancele em "Em fila" se não quiser).'; log('Agendamento: ' + f.nome + ' será anunciado por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' em ' + cfg.agenda.espera + 's', 'info'); sujo = true; return; }
     if (Date.now() < mantem.ate) { ag.armado = mantem; return; }
     if (!ag.colecao.some((p) => p.id === f.pid)) { f.estado = 'recusado'; f.msg = 'não está mais na sua coleção'; salvar(); log('Agendamento: ' + f.nome + ' não está mais na coleção; pulado', 'erro'); sujo = true; return; }
-    if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: 'gold', dias: cfg.agenda.dias })) {
+    if (enviar({ t: 'market.criar', tipo: 'pokemon', itemId: null, pokemonId: f.pid, casaId: null, bicicletaId: null, qtd: 1, preco: f.preco, moeda: f.moeda === 'orb' ? 'orb' : 'gold', dias: cfg.agenda.dias })) {
       marcarReq(); ag.voo = { item: f, em: Date.now() }; ren.em = 0; ag.msg = 'Anunciando ' + f.nome + '…';
-      log('Agendamento: anunciando ' + f.nome + ' Nv ' + f.level + ' por ' + fmtN(f.preco) + ' (' + cfg.agenda.dias + ' dia(s))', 'info');
+      log('Agendamento: anunciando ' + f.nome + ' Nv ' + f.level + ' por ' + fmtN(f.preco) + ' ' + rotMoeda(f.moeda) + ' (' + cfg.agenda.dias + ' dia(s))', 'info');
     }
   }
   // ---------- apoiar amigo: favorita os Pokémon à venda dos amigos cadastrados ----------
@@ -793,10 +793,11 @@
     if (busca.carregando) return;
     busca = { rows: [], em: Date.now(), carregando: true, total: 0, msg: 'Buscando…' };
     busca.limite = Math.max(1, Math.min(100, Math.floor(num(o.limite) || 5))); IMED.comprados = 0; IMED.limite = busca.limite;
+    busca.moeda = o.moeda === 'orb' ? 'orb' : 'gold';
     fila = []; busca.outland = o.outland === 'incluir' || o.outland === 'so' ? o.outland : 'omitir';
     const pags = Math.max(1, Math.min(4, Math.floor(num(o.paginas) || 2)));
     for (let p = 0; p < pags; p++) {
-      const extra = { pagina: p };
+      const extra = { pagina: p, moeda: busca.moeda };
       if (o.nome) extra.busca = String(o.nome).slice(0, 40);
       if (num(o.precoMax) > 0) extra.precoMax = String(Math.floor(num(o.precoMax)));
       extra.semOutland = o.outland !== 'incluir' && o.outland !== 'so'; extra.ordem = ordemOk(o.ordem);
@@ -834,7 +835,7 @@
     }
     else if (m.type === 'agenda-edit') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x) { const n = normAgenda({ fila: [Object.assign({}, x, m.campos || {}, { pid: x.pid })] }).fila[0]; if (n) Object.assign(x, n, { estado: x.estado, msg: x.msg, em: x.em, tent: x.tent, pronto: 0 }); salvar(); sujo = true; } }
     else if (m.type === 'agenda-retry') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'recusado') { x.estado = 'fila'; x.msg = ''; x.tent = 0; x.pronto = 0; salvar(); sujo = true; } }
-    else if (m.type === 'agenda-pronto') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'fila') { x.pronto = m.value && x.preco >= 2 ? 1 : 0; if (x.pronto) log('Agendamento: ' + x.nome + ' foi para a fila por ' + fmtN(x.preco) + ' (aguarda vaga)', 'info'); else log('Agendamento: ' + x.nome + ' voltou para pendentes', 'info'); salvar(); sujo = true; } }
+    else if (m.type === 'agenda-pronto') { const x = cfg.agenda.fila.find((y) => y.pid === Number(m.pid)); if (x && x.estado === 'fila') { x.pronto = m.value && x.preco > 0 ? 1 : 0; if (x.pronto) log('Agendamento: ' + x.nome + ' foi para a fila por ' + fmtN(x.preco) + ' (aguarda vaga)', 'info'); else log('Agendamento: ' + x.nome + ' voltou para pendentes', 'info'); salvar(); sujo = true; } }
     else if (m.type === 'agenda-remover') { const ids = new Set((Array.isArray(m.pids) ? m.pids : [m.pid]).map(Number)); cfg.agenda.fila = cfg.agenda.fila.filter((x) => !ids.has(x.pid)); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }
     else if (m.type === 'agenda-mover') { const k = cfg.agenda.fila.findIndex((y) => y.pid === Number(m.pid)); const d = m.dir === 'cima' ? -1 : 1; let k2 = k + d; while (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length && (cfg.agenda.fila[k2].estado === 'postado' || !!cfg.agenda.fila[k2].pronto !== !!cfg.agenda.fila[k].pronto)) k2 += d; /* pula anunciados e itens de outro grupo (pendentes x em fila) */ if (k >= 0 && k2 >= 0 && k2 < cfg.agenda.fila.length) { const [x] = cfg.agenda.fila.splice(k, 1); cfg.agenda.fila.splice(k2, 0, x); salvar(); sujo = true; } }
     else if (m.type === 'agenda-limpar') { cfg.agenda.fila = cfg.agenda.fila.filter((x) => x.estado !== 'postado'); ag.colSuja = true; if (Date.now() < ag.visAte) agEnviarColecao(false); salvar(); sujo = true; }

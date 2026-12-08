@@ -317,7 +317,8 @@
           <div class="card">
             <h2>BUSCAR EM RETENÇÃO</h2>
             <div class="fld"><label for="imNome">Pokémon</label><input id="imNome" type="text" placeholder="nome (vazio = qualquer)"></div>
-            <div class="fld"><label for="imPreco">Preço máximo (coins)</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
+            <div class="fld"><label for="imMoeda">Moeda</label><select id="imMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
+            <div class="fld"><label for="imPreco">Preço máximo</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
             <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>
             <div class="fld"><label for="imLim">Quantidade (buscar e comprar até)</label><input id="imLim" type="number" min="1" max="100" step="1" value="5"></div>

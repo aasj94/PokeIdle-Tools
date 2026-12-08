@@ -155,6 +155,7 @@
     if (status === 'ganhou') S.stats.ganhas++;
     else if (status === 'perdeu') S.stats.perdidas++;
     else if (status === 'erro') S.stats.erros++;
+    if (status === 'perdeu' || status === 'erro') log((status === 'perdeu' ? 'Não comprei: ' : 'Erro ao comprar: ') + a.qtd + '× ' + a.nome + ' a ' + fmt(a.preco) + ' ' + rotMoeda(a.moeda) + (a.vendedor ? ' (' + a.vendedor + ')' : '') + ' — ' + (a.motivo || 'sem motivo informado'), status === 'perdeu' ? 'info' : 'erro');
     S.dirty = true;
   }
 

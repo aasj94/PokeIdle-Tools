@@ -205,10 +205,10 @@ function createUI(root) {
       const name = el('span', { className: 'name' }, itemName(r.itemId), el('small', { textContent: '  #' + r.itemId }));
       card.append(el('div', { className: 'top' }, act, name, reset, del));
       card.append(el('div', { className: 'grid' },
-        numField('Preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
-        numField('Preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
-        numField('Quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
-        numField('Sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
+        numField('Coins: preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
+        numField('Coins: preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
+        numField('Coins: quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
+        numField('Coins: sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
       ));
       // moeda de compra: coins e/ou gemas, nenhuma obrigatória; a faixa de preço é separada por moeda
       const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
@@ -241,9 +241,9 @@ function createUI(root) {
       const pct = meta > 0 ? Math.min(100, Math.round((got / meta) * 100)) : 0;
       card.classList.toggle('done', meta > 0 && (!useG || gG >= r.qtd) && (!useO || gO >= (r.qtdOrb || 0)));
       card.querySelector('.fill').style.width = pct + '%';
-      card.querySelector('.got').textContent = useO ? 'comprado ' + [useG ? gG + '/' + r.qtd + ' em coins' : '', gO + '/' + (r.qtdOrb || 0) + ' em gemas'].filter(Boolean).join(' · ') : 'comprado ' + gG + ' / ' + r.qtd;
+      card.querySelector('.got').textContent = useO ? 'comprado ' + [useG ? gG + '/' + r.qtd + ' em coins' : '', gO + '/' + (r.qtdOrb || 0) + ' em gemas'].filter(Boolean).join('\n') : 'comprado ' + gG + ' / ' + r.qtd;
       const fg = r.usaGold !== false && r.max > 0, fo = !!r.usaOrb && r.maxOrb > 0;
-      card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join(' · ') : 'defina o preço máximo';
+      card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join('\n') : 'defina o preço máximo';
       card.querySelector('.info').textContent = infoText(r.itemId);
     }
   }
@@ -799,7 +799,7 @@ function createUI(root) {
       const mover = (x) => [el('button', { className: 'link', textContent: '▲', title: 'Subir na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'cima' }) }), el('button', { className: 'link', textContent: '▼', title: 'Descer na fila', onclick: () => agCmd({ type: 'agenda-mover', pid: x.pid, dir: 'baixo' }) })];
       for (const x of anunciados) {
         feitos.append(el('div', { className: 'agit ok' },
-          el('div', { className: 'agh' }, el('b', { textContent: x.nome }), el('span', { className: 'mut', textContent: 'anunciado ' + when(x.em) + ' por ' + fmt(x.preco) }),
+          el('div', { className: 'agh' }, el('b', { textContent: x.nome }), el('span', { className: 'mut' }, 'anunciado ' + when(x.em) + ' por ', pv(x.preco, x.moeda)),
             el('button', { className: 'link rm', textContent: 'remover', onclick: () => agCmd({ type: 'agenda-remover', pid: x.pid }) })),
           el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh))));
       }
@@ -810,7 +810,7 @@ function createUI(root) {
           el('div', { className: 'agh' }, ...mover(x), el('b', { textContent: x.nome }), agChips(x.p, x.iv, x.q, x.n, x.sh),
             voo ? null : el('button', { className: 'link', textContent: armado ? 'cancelar' : 'editar', title: 'Volta para Pendentes e não anuncia', onclick: () => agCmd({ type: 'agenda-pronto', pid: x.pid, value: false }) }),
             voo ? null : remover(x)),
-          el('div', { className: 'mut' }, 'Preço inicial ' + fmt(x.preco) + (x.a >= 2 && x.b >= 2 ? ' · renova A ' + fmt(x.a) + ' / B ' + fmt(x.b) + ' a cada ' + x.intervaloMin + ' min' : '') + ' · ') , armado ? (() => { const c = el('b', { className: 'agcont' }); c.dataset.ate = String(a.armado.ate); c.textContent = agContagem(a.armado.ate); return c; })() : status));
+          el('div', { className: 'mut' }, 'Preço inicial ', pv(x.preco, x.moeda), (x.a >= 2 && x.b >= 2 ? ' · renova A ' + fmt(x.a) + ' / B ' + fmt(x.b) + ' a cada ' + x.intervaloMin + ' min' : '') + ' · ') , armado ? (() => { const c = el('b', { className: 'agcont' }); c.dataset.ate = String(a.armado.ate); c.textContent = agContagem(a.armado.ate); return c; })() : status));
       }
       for (const x of pendentes) {
         const recusado = x.estado === 'recusado';
@@ -818,7 +818,7 @@ function createUI(root) {
           const i = el('input', { type: 'text', placeholder: ph, value: x[k] ? (k === 'intervaloMin' ? String(x[k]) : fmt(x[k])) : '' });
           i.dataset.pid = String(x.pid); i.dataset.k = k;
           if (k !== 'intervaloMin') dinheiroAoDigitar(i);
-          if (k === 'preco' && !(x.preco >= 2)) i.className = 'pend';
+          if (k === 'preco' && !(x.preco > 0)) i.className = 'pend';
           i.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { [k]: k === 'intervaloMin' ? Number(i.value) || 30 : agNum(i.value) } }));
           return i;
         };
@@ -826,12 +826,12 @@ function createUI(root) {
           el('div', { className: 'agf' }, el('label', {}, 'Preço A', campo('a', 'opcional')), el('label', {}, 'Preço B', campo('b', 'opcional')), el('label', {}, 'Intervalo (min)', campo('intervaloMin', '30'))));
         if (agAbertos.has(x.pid) || x.a || x.b) det.open = true;
         det.addEventListener('toggle', () => { if (det.open) agAbertos.add(x.pid); else agAbertos.delete(x.pid); });
-        const ok = el('button', { className: 'icon ok', textContent: '✓ Enviar para a fila', disabled: !(x.preco >= 2), title: x.preco >= 2 ? 'Confirma o preço e coloca na fila de anúncio' : 'Defina o preço inicial primeiro', onclick: () => agEnviarFila(x) });
+        const ok = el('button', { className: 'icon ok', textContent: '✓ Enviar para a fila', disabled: !(x.preco > 0), title: x.preco > 0 ? 'Confirma o preço e coloca na fila de anúncio' : 'Defina o preço inicial primeiro', onclick: () => agEnviarFila(x) });
         box.append(el('div', { className: 'agit ' + (recusado ? 'bad' : 'pen') },
           el('div', { className: 'agh' }, ...mover(x), el('b', { textContent: x.nome }), remover(x)),
           el('div', {}, agChips(x.p, x.iv, x.q, x.n, x.sh)),
           recusado ? el('div', { className: 'mut', textContent: 'recusado: ' + x.msg }) : null,
-          el('div', { className: 'agpreco' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), recusado ? el('button', { className: 'icon', textContent: 'Tentar de novo', onclick: () => agCmd({ type: 'agenda-retry', pid: x.pid }) }) : ok),
+          el('div', { className: 'agpreco' }, el('label', {}, 'Preço inicial', campo('preco', 'obrigatório')), el('label', { className: 'agmoeda' }, 'Moeda', (() => { const sel = el('select', {}, el('option', { value: 'gold', textContent: 'Coins' }), el('option', { value: 'orb', textContent: 'Gemas' })); sel.value = x.moeda === 'orb' ? 'orb' : 'gold'; sel.addEventListener('change', () => agCmd({ type: 'agenda-edit', pid: x.pid, campos: { moeda: sel.value } })); return el('span', { className: 'agmsel' }, iconeMoeda(sel.value === 'orb' ? 'gem' : 'coin'), sel); })()), recusado ? el('button', { className: 'icon', textContent: 'Tentar de novo', onclick: () => agCmd({ type: 'agenda-retry', pid: x.pid }) }) : ok),
           det));
       }
       if (foco) { const n = box.querySelector('input[data-pid="' + foco.pid + '"][data-k="' + foco.k + '"]'); if (n) { n.value = foco.valor; n.focus(); try { n.setSelectionRange(foco.ini, foco.fim); } catch (e) { /* ignora */ } } }
@@ -1103,7 +1103,7 @@ function createUI(root) {
   $('pkLimpar').addEventListener('click', () => rpCmd({ type: 'limpar-hist' }));
   for (const id of ['pkLogLimpar']) $(id).addEventListener('click', () => rpCmd({ type: 'limpar-log' }));
   for (const id of ['pkLogCopiar']) $(id).addEventListener('click', copiarLogPk);
-  $('imBuscar').addEventListener('click', () => rpCmd({ type: 'buscar', outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }));
+  $('imBuscar').addEventListener('click', () => rpCmd({ type: 'buscar', outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), moeda: $('imMoeda').value, precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }));
   $('imLim').addEventListener('input', () => rpCmd({ type: 'imed-limite', limite: Number($('imLim').value) || 5 }));
   $('imOn').addEventListener('change', async (e) => {
     const on = e.target.checked;

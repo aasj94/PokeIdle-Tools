@@ -59,7 +59,8 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .rule .name small { font-weight: normal; }
 .rule .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rule .moedas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0; font-size: 12px; } .rule .grid + .grid { margin-top: 6px; }
-.rule .grid label { display: grid; gap: 2px; color: var(--mut); font-size: 11px; }
+.rule .prog .got, .rule .prog .range { white-space: pre-line; } .rule .prog .range { text-align: right; }
+.rule .grid label { display: grid; grid-template-rows: 1fr auto; gap: 2px; color: var(--mut); font-size: 11px; }
 .rule .grid input { width: 100%; color: var(--txt); font-size: 13px; }
 .rule .info { color: var(--mut); font-size: 11px; margin-top: 6px; }
 .bar { height: 6px; background: #0f1d30; border-radius: 99px; overflow: hidden; margin-top: 8px; }
@@ -135,7 +136,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .agst i.t4 { --s: #be66ff; --l: #ebcaff; --e: #5c13a8; --h: 0 0 7px #be66ff99; }
 .agst i.t5 { --s: #ffc02e; --l: #fff0b4; --e: #9a6210; --h: 0 0 7px #ffc02e66; }
 .agst i.sh { --s: #ff9fe0; --l: #ffd6f3; --e: #a8338a; }
-.agf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; } .agit.fila { border-color: #4a7bd0; gap: 3px; padding: 6px 10px; } .agpreco { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; } .agpreco label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); } .agit details summary { cursor: pointer; font-size: 11px; color: var(--mut); }
+.agf { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; } .agit.fila { border-color: #4a7bd0; gap: 3px; padding: 6px 10px; } .agpreco { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: end; } .agpreco label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); } .agmsel { display: flex; align-items: center; gap: 4px; } .agmsel select { font-size: 12px; } .agit details summary { cursor: pointer; font-size: 11px; color: var(--mut); }
 .agf label { display: grid; gap: 2px; font-size: 10px; color: var(--mut); line-height: 1.2; }
 .agf input { width: 100%; box-sizing: border-box; }
 .agf input.pend { border-color: var(--bad); }

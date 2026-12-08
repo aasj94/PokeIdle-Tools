@@ -1,3 +1,6 @@
+## 2.3.85
+- Moeda selecionável (coins ou gemas, com ícone) em Buscar em retenção/Compra Imediata e no Agendamento de anúncios (cada Pokémon da fila tem a sua moeda); rótulos dos campos de item padronizados (Coins: … / Gemas: …) e alinhados; progresso e faixa em uma linha por moeda; e o log agora explica quando uma compra não foi feita (perdeu o sorteio, erro) com o motivo.
+
 ## 2.3.84
 - Ícones das moedas, ajustes: o ícone não quebra mais a linha dentro de rótulos e frases (ex.: Gemas: preço mín.); preços das tentativas de compra, do histórico da extensão e do histórico do jogo agora mostram o ícone da moeda ao lado do valor; e a linha de preço do item indica coins.
 
