@@ -1,3 +1,6 @@
+## 2.3.79
+- Itens por gemas: cada moeda agora tem a sua própria meta e sorteios simultâneos. Ao marcar Gemas, aparecem Gemas: quantidade e Gemas: sorteios simult. (além do preço mín./máx.), separados dos de coins; dá para comprar, por exemplo, 50 em gemas e 40 em coins no mesmo item. A contagem é guardada por moeda (a barra mostra coins e gemas) e, quando uma moeda conclui a meta, o motor para de consultar só ela. Marcar Gemas já começa com quantidade 1.
+
 ## 2.3.78
 - Compra automática de ITENS no Mercado RMT agora também por gemas. Em cada item você escolhe comprar com Coins e/ou Gemas (não precisa usar as duas); as gemas têm preço mínimo e máximo próprios. O motor consulta o mercado em cada moeda marcada, em rodízio, e compra pela moeda do anúncio, respeitando a faixa daquela moeda. A faixa, as compras e o total gasto no histórico mostram a moeda. Itens antigos continuam só em coins. (A versão 2.3.77 tinha feito isso só para as regras de Pokémon, que também continua valendo.)
 

@@ -101,6 +101,8 @@
           usaGold: r.usaGold !== false, usaOrb: r.usaOrb === true, // moedas de compra: coins e/ou gemas (nenhuma é obrigatória)
           minOrb: num(r.minOrb, 0), maxOrb: num(r.maxOrb, 0),
           qtd: Math.max(0, Math.floor(num(r.qtd, 0))),
+          qtdOrb: Math.max(0, Math.floor(num(r.qtdOrb, 0))),
+          simultOrb: Math.max(0, Math.floor(num(r.simultOrb, 0))),
           // 0 = entra no sorteio de TODOS os anúncios da faixa até a meta (padrão). Regras antigas (sem v:2) migram para 0.
           simult: r.v === 2 ? Math.max(0, Math.floor(num(r.simult, 0))) : 0,
           v: 2,
@@ -112,19 +114,23 @@
 
   const nameOfItem = (itemId) => (S.catalog[itemId] && S.catalog[itemId].nome) || ('item ' + itemId);
   const ruleName = (r) => r.nome || nameOfItem(r.itemId);
-  const progOf = (r) => S.progress[r.id] || 0;
-  const remainingOf = (r) => Math.max(0, r.qtd - progOf(r));
+  // cada moeda tem a sua própria meta (quantidade), contagem e sorteios simultâneos: ex.: 50 em gemas e 40 em coins
+  const chave = (r, moeda) => (moeda === 'orb' ? r.id + ':orb' : r.id);
+  const qtdDe = (r, moeda) => (moeda === 'orb' ? r.qtdOrb : r.qtd);
+  const simultDe = (r, moeda) => (moeda === 'orb' ? r.simultOrb : r.simult);
+  const progOf = (r, moeda) => S.progress[chave(r, moeda)] || 0;
+  const remainingOf = (r, moeda) => Math.max(0, qtdDe(r, moeda) - progOf(r, moeda));
   const ruleFor = (itemId) => S.cfg.rules.find((r) => r.itemId === itemId && r.ativo);
   const srvNow = () => Date.now() + S.offset;
 
   // moedas em que a regra compra, cada uma com a sua faixa de preço: 'gold' (coins) e/ou 'orb' (gemas)
-  const moedasDaRegra = (r) => { const m = []; if (r.usaGold !== false && r.max > 0) m.push('gold'); if (r.usaOrb && r.maxOrb > 0) m.push('orb'); return m; };
+  const moedasDaRegra = (r) => { const m = []; if (r.usaGold !== false && r.max > 0 && remainingOf(r, 'gold') > 0) m.push('gold'); if (r.usaOrb && r.maxOrb > 0 && remainingOf(r, 'orb') > 0) m.push('orb'); return m; };
   const faixaDe = (r, moeda) => (moeda === 'orb' ? { min: r.usaOrb ? r.minOrb : 0, max: r.usaOrb ? r.maxOrb : 0 } : { min: r.usaGold !== false ? r.min : 0, max: r.usaGold !== false ? r.max : 0 });
   const rotMoeda = (m) => (m === 'orb' ? 'gemas' : 'coins');
 
   function activeRules() {
     if (!S.cfg.enabled || !S.leader) return [];
-    return S.cfg.rules.filter((r) => r.ativo && moedasDaRegra(r).length > 0 && remainingOf(r) > 0);
+    return S.cfg.rules.filter((r) => r.ativo && moedasDaRegra(r).length > 0);
   }
 
   // ---------- pedidos em andamento (sorteios) ----------
@@ -187,30 +193,31 @@
     }
   }
 
-  function pruneInflight(r) {
+  function pruneInflight(r, moeda) {
     const now = Date.now();
-    const list = S.inflight[r.id] || [];
+    const list = S.inflight[chave(r, moeda)] || [];
     const keep = list.filter((x) => x.expira > now);
     if (keep.length !== list.length) {
       log('Sorteio sem resposta (provavelmente perdido) — ' + ruleName(r), 'info');
     }
-    S.inflight[r.id] = keep;
+    S.inflight[chave(r, moeda)] = keep;
     return keep;
   }
 
   // Quantas unidades ainda posso pedir agora para essa regra.
-  function allowedQty(r) {
-    const list = pruneInflight(r);
-    const rem = remainingOf(r);
+  function allowedQty(r, moeda) {
+    const list = pruneInflight(r, moeda);
+    const rem = remainingOf(r, moeda);
+    const simult = simultDe(r, moeda);
     if (rem <= 0) return 0;
-    if (r.simult === 0) return rem; // participa de todos os anúncios na faixa; para quando a meta é atingida
-    if (r.simult === 1) {
+    if (simult === 0) return rem; // participa de todos os anúncios na faixa; para quando a meta é atingida
+    if (simult === 1) {
       // modo estrito: pedidos em aberto + comprado nunca passam da quantidade
       const units = list.reduce((a, x) => a + x.qtd, 0);
       return Math.max(0, rem - units);
     }
     // vários sorteios ao mesmo tempo: mais chances, mas pode passar da quantidade
-    return list.length < r.simult ? rem : 0;
+    return list.length < simult ? rem : 0;
   }
 
   // ---------- envio ----------
@@ -233,7 +240,7 @@
     const fx = faixaDe(r, moeda);
     if (!(fx.max > 0) || row.preco < fx.min || row.preco > fx.max) return;
     if ((S.cooldown.get(row.id) || 0) > Date.now()) return;
-    const allow = allowedQty(r);
+    const allow = allowedQty(r, moeda);
     if (allow <= 0) return;
     const qtd = Math.min(row.qtd, allow);
     if (qtd <= 0) return;
@@ -245,7 +252,7 @@
     if (!ok) return;
     S.lastReq = Date.now(); // separa a próxima consulta da compra, para não estourar o limite do jogo
     const att = newAttempt(r, row, qtd, moeda);
-    (S.inflight[r.id] = S.inflight[r.id] || []).push({
+    (S.inflight[chave(r, moeda)] = S.inflight[chave(r, moeda)] || []).push({
       id: row.id, qtd, preco: row.preco, moeda, vendedor: row.vendedor || '', expira: Date.now() + S.cfg.inflightMs, att
     });
     S.stats.pedidos++;
@@ -265,7 +272,7 @@
     S.dirty = true;
 
     const r = ruleFor(itemId);
-    if (!r || !S.cfg.enabled || !S.leader || remainingOf(r) <= 0) return;
+    if (!r || !S.cfg.enabled || !S.leader || remainingOf(r, moeda) <= 0) return;
     const fx = faixaDe(r, moeda);
     if (!(fx.max > 0)) return;
 
@@ -363,27 +370,33 @@
       const cur = Number(items[r.itemId] || 0);
       const prev = had ? Number(before[r.itemId] || 0) : undefined;
       if (prev === undefined || cur <= prev || !S.leader) continue;
-      const list = S.inflight[r.id] || [];
-      if (!list.length) continue;
-      const pend = list.reduce((a, x) => a + x.qtd, 0);
+      const lG = S.inflight[chave(r, 'gold')] || [], lO = S.inflight[chave(r, 'orb')] || [];
+      const todos = lG.map((x) => ({ x, l: lG, m: 'gold' })).concat(lO.map((x) => ({ x, l: lO, m: 'orb' }))).sort((a, b) => a.x.expira - b.x.expira);
+      if (!todos.length) continue;
+      const pend = todos.reduce((a, t) => a + t.x.qtd, 0);
       let credit = Math.min(cur - prev, pend);
       if (credit <= 0) continue;
-      S.progress[r.id] = progOf(r) + credit;
       S.stats.compradas += credit;
-      log('✔ Comprou ' + credit + '× ' + ruleName(r) + ' (' + S.progress[r.id] + '/' + r.qtd + ')', 'ok');
-      while (credit > 0 && list.length) {
-        const head = list[0];
+      const cr = { gold: 0, orb: 0 };
+      for (const t of todos) {
+        if (credit <= 0) break;
+        const head = t.x;
         const got = Math.min(head.qtd, credit);
         S.compras.push({
           t: Date.now(), itemId: r.itemId, nome: ruleName(r), qtd: got,
-          preco: head.preco, total: head.preco * got, vendedor: head.vendedor, moeda: head.moeda === 'orb' ? 'orb' : 'gold'
+          preco: head.preco, total: head.preco * got, vendedor: head.vendedor, moeda: t.m
         });
         if (S.compras.length > 300) S.compras.shift();
-        credit -= got;
-        closeAttempt(head.att, 'ganhou', 'você levou o sorteio e pagou ' + fmt(head.preco * got) + ' ' + rotMoeda(head.moeda));
-        if (head.qtd <= got) list.shift(); else head.qtd -= got;
+        credit -= got; cr[t.m] += got;
+        closeAttempt(head.att, 'ganhou', 'você levou o sorteio e pagou ' + fmt(head.preco * got) + ' ' + rotMoeda(t.m));
+        if (head.qtd <= got) t.l.splice(t.l.indexOf(head), 1); else head.qtd -= got;
       }
-      if (remainingOf(r) <= 0) log('Meta concluída: ' + ruleName(r), 'ok');
+      for (const m of ['gold', 'orb']) {
+        if (!cr[m]) continue;
+        S.progress[chave(r, m)] = progOf(r, m) + cr[m];
+        log('✔ Comprou ' + cr[m] + '× ' + ruleName(r) + ' em ' + rotMoeda(m) + ' (' + S.progress[chave(r, m)] + '/' + qtdDe(r, m) + ')', 'ok');
+        if (remainingOf(r, m) <= 0) log('Meta concluída (' + rotMoeda(m) + '): ' + ruleName(r), 'ok');
+      }
       // atualiza o histórico do jogo logo depois da compra
       setTimeout(() => requestHistory(0, true), 3000);
     }
@@ -552,7 +565,7 @@
         leader: S.leader,
         offset: S.offset,
         progress: S.progress,
-        aplicado: { enabled: S.cfg.enabled, intervalMs: S.cfg.intervalMs, rules: S.cfg.rules.map((r) => ({ id: r.id, min: r.min, max: r.max, usaGold: r.usaGold, usaOrb: r.usaOrb, minOrb: r.minOrb, maxOrb: r.maxOrb, qtd: r.qtd, ativo: r.ativo })) },
+        aplicado: { enabled: S.cfg.enabled, intervalMs: S.cfg.intervalMs, rules: S.cfg.rules.map((r) => ({ id: r.id, min: r.min, max: r.max, usaGold: r.usaGold, usaOrb: r.usaOrb, minOrb: r.minOrb, maxOrb: r.maxOrb, qtdOrb: r.qtdOrb, simultOrb: r.simultOrb, qtd: r.qtd, ativo: r.ativo })) },
         compras: S.compras.slice(-200),
         tentativas: S.tentativas.slice(-150),
         catalog: S.catalog,
@@ -594,7 +607,7 @@
       S.dirty = true;
     } else if (m.type === 'cmd' && m.cmd) {
       const c = m.cmd;
-      if (c.type === 'reset' && c.ruleId) { S.progress[c.ruleId] = 0; S.inflight[c.ruleId] = []; log('Contagem zerada'); }
+      if (c.type === 'reset' && c.ruleId) { S.progress[c.ruleId] = 0; S.progress[c.ruleId + ':orb'] = 0; S.inflight[c.ruleId] = []; S.inflight[c.ruleId + ':orb'] = []; log('Contagem zerada'); }
       if (c.type === 'resetAll') { S.progress = {}; S.inflight = {}; log('Todas as contagens zeradas'); }
       if (c.type === 'history') {
         // "todas": recarrega todas as páginas já carregadas (Atualizar); senão, só a página pedida (Carregar mais)

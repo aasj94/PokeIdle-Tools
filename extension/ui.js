@@ -168,12 +168,14 @@ function createUI(root) {
       // moeda de compra: coins e/ou gemas, nenhuma obrigatória; a faixa de preço é separada por moeda
       const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
       usaG.addEventListener('change', () => { const c = cur(r.id); if (c) c.usaGold = usaG.checked; save(); renderRules(); });
-      usaO.addEventListener('change', () => { const c = cur(r.id); if (c) c.usaOrb = usaO.checked; save(); renderRules(); });
+      usaO.addEventListener('change', () => { const c = cur(r.id); if (c) { c.usaOrb = usaO.checked; if (c.usaOrb && !(c.qtdOrb > 0)) c.qtdOrb = 1; } save(); renderRules(); });
       card.append(el('div', { className: 'moedas' }, el('span', { className: 'mut', textContent: 'Comprar com: ' }), el('label', { className: 'chk' }, usaG, ' Coins'), el('label', { className: 'chk' }, usaO, ' Gemas')));
-      if (r.usaGold === false) card.querySelector('.grid').querySelectorAll('label:nth-child(-n+2) input').forEach((i) => { i.disabled = true; });
+      if (r.usaGold === false) card.querySelector('.grid').querySelectorAll('input').forEach((i) => { i.disabled = true; });
       if (r.usaOrb) card.append(el('div', { className: 'grid' },
         numField('Gemas: preço mín.', r.minOrb || 0, (v) => { const c = cur(r.id); if (c) c.minOrb = v; refreshRules(); }),
-        numField('Gemas: preço máx.', r.maxOrb || 0, (v) => { const c = cur(r.id); if (c) c.maxOrb = v; refreshRules(); })));
+        numField('Gemas: preço máx.', r.maxOrb || 0, (v) => { const c = cur(r.id); if (c) c.maxOrb = v; refreshRules(); }),
+        numField('Gemas: quantidade', r.qtdOrb || 0, (v) => { const c = cur(r.id); if (c) c.qtdOrb = v; refreshRules(); }),
+        numField('Gemas: sorteios simult. (0 = todos)', r.simultOrb || 0, (v) => { const c = cur(r.id); if (c) { c.simultOrb = Math.max(0, v); c.v = 2; } }, { raw: true })));
       card.append(el('div', { className: 'info', textContent: infoText(r.itemId) }));
       card.append(el('div', { className: 'bar' }, el('i', { className: 'fill' })));
       card.append(el('div', { className: 'prog' }, el('span', { className: 'got' }), el('span', { className: 'range' })));
@@ -188,11 +190,13 @@ function createUI(root) {
     for (const r of cfg.rules) {
       const card = $('rule-' + r.id);
       if (!card) continue;
-      const got = progress[r.id] || 0;
-      const pct = r.qtd > 0 ? Math.min(100, Math.round((got / r.qtd) * 100)) : 0;
-      card.classList.toggle('done', r.qtd > 0 && got >= r.qtd);
+      const gG = progress[r.id] || 0, gO = progress[r.id + ':orb'] || 0;
+      const useG = r.usaGold !== false, useO = !!r.usaOrb;
+      const got = (useG ? gG : 0) + (useO ? gO : 0), meta = (useG ? r.qtd : 0) + (useO ? (r.qtdOrb || 0) : 0);
+      const pct = meta > 0 ? Math.min(100, Math.round((got / meta) * 100)) : 0;
+      card.classList.toggle('done', meta > 0 && (!useG || gG >= r.qtd) && (!useO || gO >= (r.qtdOrb || 0)));
       card.querySelector('.fill').style.width = pct + '%';
-      card.querySelector('.got').textContent = 'comprado ' + got + ' / ' + r.qtd;
+      card.querySelector('.got').textContent = useO ? 'comprado ' + [useG ? gG + '/' + r.qtd + ' em coins' : '', gO + '/' + (r.qtdOrb || 0) + ' em gemas'].filter(Boolean).join(' · ') : 'comprado ' + gG + ' / ' + r.qtd;
       const fg = r.usaGold !== false && r.max > 0, fo = !!r.usaOrb && r.maxOrb > 0;
       card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join(' · ') : 'defina o preço máximo';
       card.querySelector('.info').textContent = infoText(r.itemId);
@@ -202,7 +206,7 @@ function createUI(root) {
   // ---------- seletor de itens ----------
   function addRule(itemId) {
     if (!itemId || cfg.rules.some((r) => r.itemId === itemId)) return;
-    cfg.rules.push({ id: 'r' + Date.now().toString(36) + itemId, itemId, nome: itemInfo(itemId).nome, min: 0, max: 0, usaGold: true, usaOrb: false, minOrb: 0, maxOrb: 0, qtd: 1, simult: 0, v: 2, ativo: true });
+    cfg.rules.push({ id: 'r' + Date.now().toString(36) + itemId, itemId, nome: itemInfo(itemId).nome, min: 0, max: 0, usaGold: true, usaOrb: false, minOrb: 0, maxOrb: 0, qtdOrb: 0, simultOrb: 0, qtd: 1, simult: 0, v: 2, ativo: true });
     save(); renderRules(); renderPicker();
   }
 
@@ -422,7 +426,7 @@ function createUI(root) {
     for (const r of cfg.rules) {
       const x = (a.rules || []).find((y) => y.id === r.id);
       if (!x) return 'item ' + itemName(r.itemId) + ' não chegou ao motor';
-      if (x.min !== r.min || x.max !== r.max || (x.usaGold !== false) !== (r.usaGold !== false) || !!x.usaOrb !== !!r.usaOrb || (x.minOrb || 0) !== (r.minOrb || 0) || (x.maxOrb || 0) !== (r.maxOrb || 0) || x.qtd !== r.qtd || (x.ativo !== false) !== (r.ativo !== false)) {
+      if (x.min !== r.min || x.max !== r.max || (x.usaGold !== false) !== (r.usaGold !== false) || !!x.usaOrb !== !!r.usaOrb || (x.minOrb || 0) !== (r.minOrb || 0) || (x.maxOrb || 0) !== (r.maxOrb || 0) || x.qtd !== r.qtd || (x.qtdOrb || 0) !== (r.qtdOrb || 0) || (x.ativo !== false) !== (r.ativo !== false)) {
         return itemName(r.itemId) + ': motor usa ' + fmt(x.min) + '–' + fmt(x.max) + ' qtd ' + x.qtd;
       }
     }
