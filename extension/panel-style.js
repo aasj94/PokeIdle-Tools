@@ -53,7 +53,8 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .tabs button.on { color: var(--txt); border-bottom-color: var(--ouro); }
 
 .rule { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
-.rule.done { opacity: .65; }
+.rule.done { opacity: .65; } .rule .rtog { padding: 2px 7px; } .rule .res1 { display: none; white-space: pre-line; font-size: 11.5px; margin: 0 0 4px 30px; }
+.rule.min .res1 { display: block; } .rule.min .grid, .rule.min .moedas, .rule.min .info { display: none; } .rule.min .top { margin-bottom: 2px; } .rtodos { display: flex; gap: 14px; justify-content: flex-end; font-size: 11px; }
 .rule .top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .rule .name { font-weight: 600; flex: 1; min-width: 0; }
 .rule .name small { font-weight: normal; }

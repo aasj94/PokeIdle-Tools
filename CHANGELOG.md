@@ -1,3 +1,6 @@
+## 2.3.86
+- Itens do Mercado: botão ▾/▸ em cada item para recolher e ver só o resumo do que está sendo comprado (coins e gemas: comprado/meta e faixa de preço, mais a barra de progresso), e "Recolher todos / Expandir todos". O estado fica salvo.
+
 ## 2.3.85
 - Moeda selecionável (coins ou gemas, com ícone) em Buscar em retenção/Compra Imediata e no Agendamento de anúncios (cada Pokémon da fila tem a sua moeda); rótulos dos campos de item padronizados (Coins: … / Gemas: …) e alinhados; progresso e faixa em uma linha por moeda; e o log agora explica quando uma compra não foi feita (perdeu o sorteio, erro) com o motivo.
 

@@ -185,10 +185,17 @@ function createUI(root) {
   }
 
   const cur = (id) => cfg.rules.find((x) => x.id === id);
+  // itens recolhidos: só o resumo do que está sendo comprado (lembra entre aberturas do painel)
+  const recolhidos = new Set(); try { JSON.parse(localStorage.getItem('ateforp_rcol') || '[]').forEach((x) => recolhidos.add(x)); } catch (e) { /* ignora */ }
+  const salvaRecolhidos = () => { try { localStorage.setItem('ateforp_rcol', JSON.stringify([...recolhidos])); } catch (e) { /* ignora */ } };
 
   function renderRules() {
     const box = $('rules');
     box.textContent = '';
+    if (cfg.rules.length > 1) {
+      const todos = (rec) => { cfg.rules.forEach((x) => { if (rec) recolhidos.add(x.id); else recolhidos.delete(x.id); }); salvaRecolhidos(); cfg.rules.forEach((x) => { const c = $('rule-' + x.id); if (c) { c.classList.toggle('min', rec); const b = c.querySelector('.rtog'); if (b) b.textContent = rec ? '▸' : '▾'; } }); };
+      box.append(el('div', { className: 'rtodos' }, el('button', { className: 'link', textContent: '▸ Recolher todos', onclick: () => todos(true) }), el('button', { className: 'link', textContent: '▾ Expandir todos', onclick: () => todos(false) })));
+    }
     if (!cfg.rules.length) {
       box.append(el('div', { className: 'empty', textContent: 'Nenhum item configurado. Use "+ Adicionar item" abaixo.' }));
       return;
@@ -203,7 +210,12 @@ function createUI(root) {
       del.addEventListener('click', () => { cfg.rules = cfg.rules.filter((x) => x.id !== r.id); save(); renderRules(); renderPicker(); });
 
       const name = el('span', { className: 'name' }, itemName(r.itemId), el('small', { textContent: '  #' + r.itemId }));
-      card.append(el('div', { className: 'top' }, act, name, reset, del));
+      const tog = el('button', { className: 'icon rtog', title: 'Recolher/expandir este item' });
+      const aplicaRec = () => { const c = recolhidos.has(r.id); card.classList.toggle('min', c); tog.textContent = c ? '▸' : '▾'; };
+      tog.addEventListener('click', () => { if (recolhidos.has(r.id)) recolhidos.delete(r.id); else recolhidos.add(r.id); salvaRecolhidos(); aplicaRec(); });
+      aplicaRec();
+      card.append(el('div', { className: 'top' }, tog, act, name, reset, del));
+      card.append(el('div', { className: 'res1 mut' }));
       card.append(el('div', { className: 'grid' },
         numField('Coins: preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
         numField('Coins: preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
@@ -245,6 +257,10 @@ function createUI(root) {
       const fg = r.usaGold !== false && r.max > 0, fo = !!r.usaOrb && r.maxOrb > 0;
       card.querySelector('.range').textContent = fg || fo ? 'faixa ' + [fg ? fmt(r.min) + ' – ' + fmt(r.max) + ' coins' : '', fo ? fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) + ' gemas' : ''].filter(Boolean).join('\n') : 'defina o preço máximo';
       card.querySelector('.info').textContent = infoText(r.itemId);
+      const lin = [];
+      if (useG) lin.push('coins: ' + gG + '/' + r.qtd + (fg ? ' · ' + fmt(r.min) + ' – ' + fmt(r.max) : ' · defina o preço máx.'));
+      if (useO) lin.push('gemas: ' + gO + '/' + (r.qtdOrb || 0) + (fo ? ' · ' + fmt(r.minOrb || 0) + ' – ' + fmt(r.maxOrb) : ' · defina o preço máx.'));
+      const rs = card.querySelector('.res1'); if (rs) { const t = (r.ativo === false ? 'desligado' : lin.length ? lin.join('\n') : 'nenhuma moeda marcada'); if (rs.textContent !== t) rs.textContent = t; }
     }
   }
 
