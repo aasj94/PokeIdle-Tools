@@ -1,3 +1,6 @@
+## 2.3.88
+- Quadro flutuante (Compras): agora mostra coins e gemas separados com ícone (Gold e Diamantes também), e um resumo bem mais completo do Mercado: itens (ligado, regras ativas, compras, unidades, gasto por moeda, última compra com preço e há quanto tempo, pedidos ganhos/perdidos) e Pokémon (regras, compras, gasto por moeda, último Pokémon, compras armadas, Compra Imediata e Agendamento).
+
 ## 2.3.87
 - Compra em coins e em gemas ao mesmo tempo: a conferência com o histórico do jogo agora reconhece o item mesmo quando o nome da regra é diferente do nome do jogo (ex.: "Bronze Boss Token" x "Boss Token"), corrige a moeda, o preço e o vendedor em Compradas pela extensão e troca o resultado das tentativas (a de gemas volta a perdeu, a de coins passa a ganhou).
 

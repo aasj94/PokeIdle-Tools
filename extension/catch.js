@@ -260,16 +260,27 @@ const capSemTela = { lancadas: 0 };
 // se a captura está ligada e o que já foi lançado. Atualiza sozinho conforme o estoque muda.
 let hudEl = null, hudTxt = '';
 // o que os outros módulos (PvP e Mercado) mandam pela janela: guardado só para mostrar no quadro
-const hudPvp = { s: null }, hudMerc = { n: 0, gasto: 0, ult: '' };
+const hudPvp = { s: null }, hudMerc = { it: null, pk: null };
 window.addEventListener('message', (ev) => {
   const m = ev.data;
   if (ev.source !== window || !m || typeof m !== 'object') return;
   if (m.ch === 'ateforp-pvp' && m.from === 'pvp' && m.type === 'state') hudPvp.s = m.state;
   else if (m.ch === 'pokeidle-auto' && m.from === 'engine' && m.type === 'state' && m.state && Array.isArray(m.state.compras)) {
-    const cs = m.state.compras; hudMerc.n = cs.length; hudMerc.gasto = cs.reduce((a, x) => a + (Number(x.total) || 0), 0);
-    const u = cs[cs.length - 1]; hudMerc.ult = u ? (u.qtd + '× ' + u.nome) : '';
+    const st = m.state; hudMerc.it = { compras: st.compras, stats: st.stats || {}, ativo: !!(st.aplicado && st.aplicado.enabled), regras: ((st.aplicado && st.aplicado.rules) || []).filter((r) => r.ativo !== false).length };
+  } else if (m.ch === 'ateforp-rmtpoke' && m.from === 'rmtpoke' && m.type === 'state' && m.state) {
+    const st = m.state; hudMerc.pk = { ativo: !!st.ativo, regras: ((st.cfg && st.cfg.regras) || []).filter((r) => r.ativo !== false).length, hist: Array.isArray(st.hist) ? st.hist : [], alvos: Array.isArray(st.alvos) ? st.alvos.filter((a) => a.status === 'agendado' || a.status === 'pedido').length : 0, imed: st.imed || null, ag: st.agenda ? { ativo: !!st.agenda.ativo, fila: (st.agenda.fila || []).filter((x) => x.estado === 'fila' && x.pronto).length } : null };
   }
 });
+// ícone da moeda no quadro: {c} = coins, {g} = gemas (troca por um SVG pequeno)
+function hudIcone(tipo) {
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 20 20'); s.style.cssText = 'width:1.2em;height:1.2em;vertical-align:-.22em;margin:0 .15em';
+  const f = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); s.appendChild(n); };
+  if (tipo === 'g') { f('path', { d: 'M4 7.5 7.5 3h5L16 7.5 10 17z', fill: '#e86fc2', stroke: '#9a2f7a', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }); f('path', { d: 'M4 7.5h12M7.5 3 10 7.5 12.5 3M10 7.5V17', fill: 'none', stroke: '#ffd0f0', 'stroke-width': '.9', 'stroke-linejoin': 'round' }); }
+  else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); }
+  return s;
+}
+function hudTexto(el, t) { const partes = String(t).split(/(\{[cg]\})/); for (const p of partes) { if (p === '{c}') el.append(hudIcone('c')); else if (p === '{g}') el.append(hudIcone('g')); else if (p) el.append(document.createTextNode(p)); } }
+function hudHa(ms) { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'agora há pouco' : m < 60 ? 'há ' + m + ' min' : 'há ' + Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
 function numeroDe(obj, chaves) { for (const k of Object.keys(obj || {})) if (chaves.test(k) && typeof obj[k] === 'number') return obj[k]; return null; }
 function limparMobs() {
   const agora = Date.now();
@@ -293,7 +304,7 @@ function atualizarHud() {
     const l = [];
     l.push({ t: partes.length ? partes.map((p) => p.n + ' ' + fmt(p.q)).join('  ·  ') : 'aguardando dados do jogo…', alerta: partes.some((p) => p.q === 0) && partes.length > 0, forte: true });
     const extra = [];
-    if (gold !== null) extra.push('Gold ' + fmt(gold)); if (diam !== null) extra.push('Diamantes ' + fmt(diam));
+    if (gold !== null) extra.push('{c}Gold ' + fmt(gold)); if (diam !== null) extra.push('{g}Diamantes ' + fmt(diam));
     if (extra.length) l.push({ t: extra.join('  ·  ') });
     blocos.push({ titulo: 'Recursos', linhas: l });
   }
@@ -320,7 +331,22 @@ function atualizarHud() {
   }
   if (sec.compras !== false) {
     const l = [{ t: 'Reposição: ' + (cfg2.estoque.ativo ? (status.estoque || 'ligada') : 'desligada') }];
-    l.push({ t: 'Mercado: ' + fmt(hudMerc.n) + ' compras' + (hudMerc.gasto ? '  ·  gasto ' + fmt(hudMerc.gasto) : '') + (hudMerc.ult ? '  ·  última: ' + hudMerc.ult : '') });
+    const it = hudMerc.it, pk = hudMerc.pk;
+    const gasto = (lista) => { let c = 0, g = 0; for (const x of lista) { if (x.moeda === 'orb') g += Number(x.total != null ? x.total : x.preco) || 0; else c += Number(x.total != null ? x.total : x.preco) || 0; } return [c ? '{c}' + fmt(c) : '', g ? '{g}' + fmt(g) : ''].filter(Boolean).join('  '); };
+    if (it) {
+      const cs = it.compras, unid = cs.reduce((a, x) => a + (Number(x.qtd) || 0), 0), g = gasto(cs);
+      l.push({ t: 'Itens: ' + (it.ativo ? 'LIGADO' : 'desligado') + ' · ' + it.regras + ' regra(s) ativa(s) · ' + fmt(cs.length) + ' compra(s) · ' + fmt(unid) + ' unid.' + (g ? ' · gasto ' + g : ''), forte: true });
+      const u = cs[cs.length - 1];
+      if (u) l.push({ t: 'Última de item: ' + u.qtd + '× ' + u.nome + ' por ' + (u.moeda === 'orb' ? '{g}' : '{c}') + fmt(u.preco) + ' cada · ' + hudHa(u.t) });
+      const s2 = it.stats; if (s2.pedidos) l.push({ t: 'Pedidos de item: ' + fmt(s2.pedidos) + ' · ganhou ' + fmt(s2.ganhas || 0) + ' · perdeu ' + fmt(s2.perdidas || 0) + (s2.erros ? ' · erro ' + fmt(s2.erros) : '') });
+    } else l.push({ t: 'Itens: sem dados do Mercado ainda' });
+    if (pk) {
+      const ok = pk.hist.filter((x) => x.status === 'comprado'), g = gasto(ok);
+      l.push({ t: 'Pokémon: regras ' + (pk.ativo ? 'LIGADAS' : 'desligadas') + ' · ' + pk.regras + ' regra(s) · ' + fmt(ok.length) + ' compra(s)' + (g ? ' · gasto ' + g : ''), forte: true });
+      const u = ok[0]; if (u) l.push({ t: 'Último Pokémon: ' + u.nome + (u.level ? ' Nv ' + u.level : '') + ' por ' + (u.moeda === 'orb' ? '{g}' : '{c}') + fmt(u.preco) + ' · ' + hudHa(u.em) });
+      const arm = []; if (pk.alvos) arm.push(pk.alvos + ' compra(s) armada(s)'); if (pk.imed && pk.imed.ativo) arm.push('Compra Imediata ' + pk.imed.comprados + '/' + pk.imed.limite); if (pk.ag && pk.ag.ativo) arm.push('Agendamento: ' + pk.ag.fila + ' na fila');
+      if (arm.length) l.push({ t: arm.join(' · ') });
+    }
     blocos.push({ titulo: 'Compras', linhas: l });
   }
   const txt = JSON.stringify(blocos);
@@ -332,7 +358,7 @@ function atualizarHud() {
   for (const b of blocos) {
     const cx = document.createElement('div'); cx.style.cssText = 'margin-top:5px;padding-top:4px;border-top:1px solid rgba(255,255,255,.1)';
     const h = document.createElement('div'); h.style.cssText = 'font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.05em'; h.textContent = b.titulo; cx.append(h);
-    for (const ln of b.linhas) { const d = document.createElement('div'); d.style.cssText = 'font-size:' + (ln.forte ? '13px' : '11.5px') + (ln.alerta ? ';color:#ffd27a' : ''); d.textContent = ln.t; cx.append(d); }
+    for (const ln of b.linhas) { const d = document.createElement('div'); d.style.cssText = 'font-size:' + (ln.forte ? '13px' : '11.5px') + (ln.alerta ? ';color:#ffd27a' : ''); hudTexto(d, ln.t); cx.append(d); }
     corpo.append(cx);
   }
   if (hudEl.__semAltura && !hudEl.__min) { const alvo = Math.min(Math.round(innerHeight * 0.8), hudEl.__corpo.scrollHeight + 8 + 32); hudEl.style.height = alvo + 'px'; hudEl.__hAntes = alvo; hudEl.__semAltura = false; }
