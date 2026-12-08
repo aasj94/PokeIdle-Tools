@@ -661,7 +661,7 @@
         if (!ocupado) consultaRegra();
       }
     }
-    if (ativo && !cfg.regras.some(regraValida)) S.msg = 'Ligado, mas nenhuma regra válida (precisa de preço máximo e de pelo menos um filtro).';
+    if (ativo && !cfg.regras.some(regraValida)) S.msg = cfg.regras.some((x) => x.ativo && x.comprados >= x.qtd) ? 'Ligado, mas as regras já atingiram a quantidade (' + cfg.regras.filter((x) => x.ativo && x.comprados >= x.qtd).map((x) => x.comprados + '/' + x.qtd).join(', ') + '). Zere a contagem ou aumente a quantidade.' : 'Ligado, mas nenhuma regra válida (precisa de preço máximo e de pelo menos um filtro).';
     else if (ativo && !aberto) S.msg = 'Sem conexão com o jogo.';
     else if (ativo && S.msg.indexOf('Achei') !== 0 && S.msg.indexOf('Devagar') === -1 && S.msg.indexOf('avisou') === -1) S.msg = 'Procurando… ' + cfg.regras.filter(regraValida).length + ' regra(s) ativa(s).';
     if (Date.now() - ultEmit > 2000) sujo = true;

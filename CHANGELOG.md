@@ -1,3 +1,6 @@
+## 2.3.80
+- Compra de Pokémon (RMT): regra que já bateu a quantidade (ex.: 7/5) parava de comprar sem avisar, e a tela dizia 'nenhuma regra válida'. Agora o card mostra 'quantidade atingida, não compra mais' e tem o botão ↺ Zerar contagem (sempre visível, para recomeçar quando quiser, mantendo a regra). Religar uma regra que já bateu a meta também zera sozinho. O aviso do topo diz que as regras atingiram a quantidade, e o contador Comprados passa a acompanhar o módulo em tempo real.
+
 ## 2.3.79
 - Itens por gemas: cada moeda agora tem a sua própria meta e sorteios simultâneos. Ao marcar Gemas, aparecem Gemas: quantidade e Gemas: sorteios simult. (além do preço mín./máx.), separados dos de coins; dá para comprar, por exemplo, 50 em gemas e 40 em coins no mesmo item. A contagem é guardada por moeda (a barra mostra coins e gemas) e, quando uma moeda conclui a meta, o motor para de consultar só ela. Marcar Gemas já começa com quantidade 1.
 

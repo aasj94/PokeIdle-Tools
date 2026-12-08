@@ -153,7 +153,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .rcorpo[hidden] { display: none; }
 .smlin { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .resumo { background: #0c2a1a; border: 1px solid #1f6b3a; color: #bfeccf; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.4; }
-.resumo.bad { background: #2a1210; border-color: #7a2a22; color: #f3b9b2; }
+.mut.bad { color: var(--bad); } .resumo.bad { background: #2a1210; border-color: #7a2a22; color: #f3b9b2; }
 .est4 { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 6px; align-items: center; margin: 4px 0; }
 .est4 input { width: 100%; }
 .est4 span { color: var(--mut); font-size: 12px; }

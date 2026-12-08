@@ -547,7 +547,7 @@ function createUI(root) {
     const nome = el('input', { type: 'text', placeholder: 'ex.: Snorlax perfeito', value: r.nome || '' });
     nome.addEventListener('input', () => { r.nome = nome.value; rpEnviarCfg(); });
     const ativo = el('input', { type: 'checkbox', checked: r.ativo !== false });
-    ativo.addEventListener('change', () => { r.ativo = ativo.checked; rpEnviarCfg(); });
+    ativo.addEventListener('change', () => { r.ativo = ativo.checked; if (ativo.checked && (r.comprados || 0) >= (r.qtd || 1)) { r.comprados = 0; } rpEnviarCfg(); textoComp(); }); // religar uma regra que já bateu a meta recomeça a contagem
     const esp = el('input', { type: 'text', placeholder: 'ex.: Dragonite', value: r.especie || '' });
     esp.addEventListener('input', () => { r.especie = esp.value; rpEnviarCfg(); });
     const modo = el('select', {}, el('option', { value: 'e', textContent: 'todos os critérios (E)' }), el('option', { value: 'ou', textContent: 'qualquer um dos critérios (OU)' }));
@@ -584,8 +584,9 @@ function createUI(root) {
     const valida = ((r.usaGold !== false && r.precoMax > 0) || (r.usaOrb && r.precoMaxOrb > 0)) && (['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].some((k) => r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || r.nivMin != null || r.nivMax != null || r.especie || r.shiny);
     const rs0 = resumoDe(r); const resumoEl = el('div', { className: 'resumo' + (rs0.ok ? '' : ' bad'), textContent: rs0.txt });
     const compEl = el('div', { className: 'mut' });
-    const textoComp = () => { compEl.textContent = 'Comprados: ' + (r.comprados || 0) + '/' + (r.qtd || 1); };
-    textoComp();
+    const zerarBtn = el('button', { className: 'icon', textContent: '↺ Zerar contagem', onclick: () => { r.comprados = 0; rpSig = ''; rpEnviarCfg(); refaz(); } });
+    const textoComp = () => { const feito = (r.comprados || 0) >= (r.qtd || 1); compEl.textContent = 'Comprados: ' + (r.comprados || 0) + '/' + (r.qtd || 1) + (feito ? ' — quantidade atingida, não compra mais. ' : ' '); compEl.append(zerarBtn); compEl.classList.toggle('bad', feito); };
+    compEl.className = 'mut compn'; compEl.refresh = textoComp; textoComp();
     const fld = (rot, ...x) => el('div', { className: 'fld' }, el('label', {}, rot), ...x);
     const titulo = () => (r.nome || r.especie || 'Regra sem nome') + (r.especie && r.nome && r.nome !== r.especie ? ' · ' + r.especie : '');
     const tituloEl = el('b', { className: 'rtit', textContent: titulo() });
@@ -641,6 +642,7 @@ function createUI(root) {
       const sig = sigRegras(rp.cfg.regras);
       if (force !== true && !emFocoRp() && !rpEnvio && sig !== sigRegras(rpRegras)) rpRegras = JSON.parse(JSON.stringify(rp.cfg.regras || []));
       else if (rpRegras) rpRegras.forEach((r) => { const m = (rp.cfg.regras || []).find((x) => x.id === r.id); if (m) r.comprados = m.comprados; });
+      root.querySelectorAll('.compn').forEach((e) => e.refresh && e.refresh()); // o contador 'Comprados' acompanha o módulo mesmo sem redesenhar o card
     }
     if (force === true || (!emFocoRp() && rpSig !== sigRegras(rpRegras))) {
       const box = $('pkRegras'); box.textContent = '';
