@@ -1,3 +1,6 @@
+## 2.3.87
+- Compra em coins e em gemas ao mesmo tempo: a conferência com o histórico do jogo agora reconhece o item mesmo quando o nome da regra é diferente do nome do jogo (ex.: "Bronze Boss Token" x "Boss Token"), corrige a moeda, o preço e o vendedor em Compradas pela extensão e troca o resultado das tentativas (a de gemas volta a perdeu, a de coins passa a ganhou).
+
 ## 2.3.86
 - Itens do Mercado: botão ▾/▸ em cada item para recolher e ver só o resumo do que está sendo comprado (coins e gemas: comprado/meta e faixa de preço, mais a barra de progresso), e "Recolher todos / Expandir todos". O estado fica salvo.
 
