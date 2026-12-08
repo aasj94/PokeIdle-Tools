@@ -85,6 +85,8 @@ function createUI(root) {
     else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); f('path', { d: 'M7.2 5.2a6 6 0 0 1 4-1', fill: 'none', stroke: '#fff3b0', 'stroke-width': '1.2', 'stroke-linecap': 'round' }); }
     return s;
   };
+  // número + ícone da moeda (listas compactas: tentativas, histórico). moeda 'orb' = gemas; o resto = coins
+  const pv = (v, moeda) => { const w = document.createElement('span'); w.className = 'mi-w'; w.append(fmt(v) + ' ', iconeMoeda(moeda === 'orb' || moeda === 'gem' ? 'gem' : 'coin')); return w; };
   const RE_MOEDA = /\b(coins?|gemas?|gems?)\b/gi;
   const PULA = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'SVG', 'svg']);
   let iconizando = false;
@@ -92,7 +94,7 @@ function createUI(root) {
     const p = n.parentNode; if (!p || PULA.has(p.nodeName) || (p.classList && p.classList.contains('mi-w'))) return;
     const t = n.nodeValue; if (!t || t.length > 600) return; RE_MOEDA.lastIndex = 0; if (!RE_MOEDA.test(t)) return;
     RE_MOEDA.lastIndex = 0;
-    const fr = document.createDocumentFragment(); let ult = 0, m;
+    const fr = document.createElement('span'); fr.className = 'mi-t'; let ult = 0, m;
     while ((m = RE_MOEDA.exec(t))) {
       if (m.index > ult) fr.append(t.slice(ult, m.index));
       const w = document.createElement('span'); w.className = 'mi-w'; w.append(iconeMoeda(/^g[ae]|^gem/i.test(m[1]) ? 'gem' : 'coin'), m[1]); fr.append(w); ult = m.index + m[0].length;
@@ -167,7 +169,7 @@ function createUI(root) {
     if (!m) return 'sem dados do mercado ainda (abra o jogo)';
     const orbT = m.minOrb != null ? ' · gemas: menor agora ' + fmt(m.minOrb) : '';
     if (m.minGold == null) return 'sem anúncios em coins agora' + (m.minOrb != null ? ' · só em gemas: menor agora ' + fmt(m.minOrb) : '');
-    return 'menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios' + orbT;
+    return 'coins: menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios' + orbT;
   }
 
   function numField(label, value, onChange, opts) {
@@ -408,7 +410,7 @@ function createUI(root) {
       det.addEventListener('toggle', () => { if (det.open) openDet.add(a.n); else openDet.delete(a.n); });
       box.append(el('div', { className: 'r att ' + s[2] },
         el('time', { textContent: when(a.t) }),
-        el('div', {}, a.qtd + '× ' + a.nome + ' a ' + fmt(a.preco),
+        el('div', {}, a.qtd + '× ' + a.nome + ' a ', pv(a.preco, a.moeda),
           el('div', { className: 's', textContent: 'vendedor ' + (a.vendedor || '?') + ' — ' + a.motivo }), det),
         el('div', { className: 'v b ' + s[2], textContent: s[0] + ' ' + s[1] })));
     }
@@ -433,8 +435,8 @@ function createUI(root) {
     for (const c of compras) {
       cl.append(el('div', { className: 'r' },
         el('time', { textContent: when(c.t) }),
-        el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's', textContent: 'de ' + (c.vendedor || '?') + ' · ' + fmt(c.preco) + (c.moeda === 'orb' ? ' gemas' : '') + ' cada' })),
-        el('div', { className: 'v', textContent: fmt(c.total) + (c.moeda === 'orb' ? ' gemas' : '') })));
+        el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's' }, 'de ' + (c.vendedor || '?') + ' · ', pv(c.preco, c.moeda), ' cada')),
+        el('div', { className: 'v' }, pv(c.total, c.moeda))));
     }
 
     const h = (estado && estado.history) || { pages: {}, total: 0, porPagina: 30 };
@@ -448,7 +450,7 @@ function createUI(root) {
       gl.append(el('div', { className: 'r' },
         el('time', { textContent: when(r.em) }),
         el('div', {}, r.desc || '', el('div', { className: 's', textContent: 'de ' + (r.vendedor || '?') })),
-        el('div', { className: 'v', textContent: fmt(r.pago) + (r.moeda === 'gold' ? '' : ' gemas') })));
+        el('div', { className: 'v' }, pv(r.pago, r.moeda === 'gold' ? 'gold' : 'orb'))));
     }
     let info = rows.length ? 'mostrando ' + rows.length + ' de ' + (h.total || rows.length) : '';
     if (hWait && (h.updated || 0) > hWait) hWait = 0;

@@ -1,3 +1,6 @@
+## 2.3.84
+- Ícones das moedas, ajustes: o ícone não quebra mais a linha dentro de rótulos e frases (ex.: Gemas: preço mín.); preços das tentativas de compra, do histórico da extensão e do histórico do jogo agora mostram o ícone da moeda ao lado do valor; e a linha de preço do item indica coins.
+
 ## 2.3.83
 - Ícones das moedas no painel: onde o texto cita coins ou gemas (tentativas de compra, logs, resumos das regras, alvos, histórico, listas, rótulos de moeda e confirmações) agora aparece o ícone da moeda (moeda dourada e gema rosa) antes da palavra. É feito de forma central, então vale também para mensagens criadas depois.
 

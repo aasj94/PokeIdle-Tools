@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.3.83
+// @version      2.3.84
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -3357,7 +3357,7 @@ function definirCaptura(v) {
     
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; display: grid; gap: 8px; }
     .card h2 { margin: 0; }
-    .mi { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.24em; margin: 0 .22em 0 .08em; flex: none; } .mi-w { white-space: nowrap; }
+    .mi { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.24em; margin: 0 .22em 0 .08em; flex: none; } .mi-w { white-space: nowrap; } .mi-t { display: inline; }
     .gira { opacity: .7; } .giro { display: inline-block; } .gira .giro { animation: agspin .8s linear infinite; } @keyframes agspin { to { transform: rotate(360deg); } }
     .agdisp { display: grid; gap: 4px; max-height: 280px; overflow-y: auto; }
     .agpk { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: #0e1a30; }
@@ -3479,6 +3479,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.3.84", "itens": ["Ícones das moedas, ajustes: o ícone não quebra mais a linha dentro de rótulos e frases (ex.: Gemas: preço mín.); preços das tentativas de compra, do histórico da extensão e do histórico do jogo agora mostram o ícone da moeda ao lado do valor; e a linha de preço do item indica coins."]},
      {"v": "2.3.83", "itens": ["Ícones das moedas no painel: onde o texto cita coins ou gemas (tentativas de compra, logs, resumos das regras, alvos, histórico, listas, rótulos de moeda e confirmações) agora aparece o ícone da moeda (moeda dourada e gema rosa) antes da palavra. É feito de forma central, então vale também para mensagens criadas depois."]},
      {"v": "2.3.82", "itens": ["Itens com coins e gemas ao mesmo tempo: o contador podia atribuir a compra à moeda errada (ex.: mostrava 5/40 em gemas sem nenhuma compra em gemas no histórico do jogo), porque o estoque do jogo não diz com qual moeda o item foi comprado. Agora, depois de cada compra, o motor confere o histórico de compras do jogo (que traz a moeda real) e corrige a contagem e o registro, e avisa no log quando corrige. Se o histórico não trouxer a linha, mantém o palpite anterior. Para limpar uma contagem já errada, use o botão de recomeçar (↺) do item."]},
      {"v": "2.3.81", "itens": ["Regras de Pokémon e Compra Imediata não desligam mais sozinhas sem aviso. (1) Nova opção Manter ligada ao abrir ou recarregar o jogo, em Regras e em Compra Imediata: sem ela, recarregar a página sempre começava desligado; com ela, volta como estava (ligada se estava ligada, desligada se você tinha desligado), sem pedir confirmação. (2) Os avisos Devagar aí do jogo agora valem para qualquer pedido, e 6 avisos em 1 minuto só pausam as consultas por 2 minutos (a compra continua ligada); só desliga de vez se a pausa se repetir 3 vezes em 15 minutos, dizendo o motivo."]},
@@ -3687,6 +3688,8 @@ function definirCaptura(v) {
         else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); f('path', { d: 'M7.2 5.2a6 6 0 0 1 4-1', fill: 'none', stroke: '#fff3b0', 'stroke-width': '1.2', 'stroke-linecap': 'round' }); }
         return s;
       };
+      // número + ícone da moeda (listas compactas: tentativas, histórico). moeda 'orb' = gemas; o resto = coins
+      const pv = (v, moeda) => { const w = document.createElement('span'); w.className = 'mi-w'; w.append(fmt(v) + ' ', iconeMoeda(moeda === 'orb' || moeda === 'gem' ? 'gem' : 'coin')); return w; };
       const RE_MOEDA = /\b(coins?|gemas?|gems?)\b/gi;
       const PULA = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'SVG', 'svg']);
       let iconizando = false;
@@ -3694,7 +3697,7 @@ function definirCaptura(v) {
         const p = n.parentNode; if (!p || PULA.has(p.nodeName) || (p.classList && p.classList.contains('mi-w'))) return;
         const t = n.nodeValue; if (!t || t.length > 600) return; RE_MOEDA.lastIndex = 0; if (!RE_MOEDA.test(t)) return;
         RE_MOEDA.lastIndex = 0;
-        const fr = document.createDocumentFragment(); let ult = 0, m;
+        const fr = document.createElement('span'); fr.className = 'mi-t'; let ult = 0, m;
         while ((m = RE_MOEDA.exec(t))) {
           if (m.index > ult) fr.append(t.slice(ult, m.index));
           const w = document.createElement('span'); w.className = 'mi-w'; w.append(iconeMoeda(/^g[ae]|^gem/i.test(m[1]) ? 'gem' : 'coin'), m[1]); fr.append(w); ult = m.index + m[0].length;
@@ -3769,7 +3772,7 @@ function definirCaptura(v) {
         if (!m) return 'sem dados do mercado ainda (abra o jogo)';
         const orbT = m.minOrb != null ? ' · gemas: menor agora ' + fmt(m.minOrb) : '';
         if (m.minGold == null) return 'sem anúncios em coins agora' + (m.minOrb != null ? ' · só em gemas: menor agora ' + fmt(m.minOrb) : '');
-        return 'menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios' + orbT;
+        return 'coins: menor agora ' + fmt(m.minGold) + (m.mediaGold ? ' · média 7 dias ' + fmt(m.mediaGold) : '') + ' · ' + fmt(m.anuncios) + ' anúncios' + orbT;
       }
     
       function numField(label, value, onChange, opts) {
@@ -4010,7 +4013,7 @@ function definirCaptura(v) {
           det.addEventListener('toggle', () => { if (det.open) openDet.add(a.n); else openDet.delete(a.n); });
           box.append(el('div', { className: 'r att ' + s[2] },
             el('time', { textContent: when(a.t) }),
-            el('div', {}, a.qtd + '× ' + a.nome + ' a ' + fmt(a.preco),
+            el('div', {}, a.qtd + '× ' + a.nome + ' a ', pv(a.preco, a.moeda),
               el('div', { className: 's', textContent: 'vendedor ' + (a.vendedor || '?') + ' — ' + a.motivo }), det),
             el('div', { className: 'v b ' + s[2], textContent: s[0] + ' ' + s[1] })));
         }
@@ -4035,8 +4038,8 @@ function definirCaptura(v) {
         for (const c of compras) {
           cl.append(el('div', { className: 'r' },
             el('time', { textContent: when(c.t) }),
-            el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's', textContent: 'de ' + (c.vendedor || '?') + ' · ' + fmt(c.preco) + (c.moeda === 'orb' ? ' gemas' : '') + ' cada' })),
-            el('div', { className: 'v', textContent: fmt(c.total) + (c.moeda === 'orb' ? ' gemas' : '') })));
+            el('div', {}, c.qtd + '× ' + c.nome, el('div', { className: 's' }, 'de ' + (c.vendedor || '?') + ' · ', pv(c.preco, c.moeda), ' cada')),
+            el('div', { className: 'v' }, pv(c.total, c.moeda))));
         }
     
         const h = (estado && estado.history) || { pages: {}, total: 0, porPagina: 30 };
@@ -4050,7 +4053,7 @@ function definirCaptura(v) {
           gl.append(el('div', { className: 'r' },
             el('time', { textContent: when(r.em) }),
             el('div', {}, r.desc || '', el('div', { className: 's', textContent: 'de ' + (r.vendedor || '?') })),
-            el('div', { className: 'v', textContent: fmt(r.pago) + (r.moeda === 'gold' ? '' : ' gemas') })));
+            el('div', { className: 'v' }, pv(r.pago, r.moeda === 'gold' ? 'gold' : 'orb'))));
         }
         let info = rows.length ? 'mostrando ' + rows.length + ' de ' + (h.total || rows.length) : '';
         if (hWait && (h.updated || 0) > hWait) hWait = 0;
