@@ -73,6 +73,49 @@ function dinheiroAoDigitar(input) {
 
 function createUI(root) {
   const $ = (id) => root.getElementById(id);
+
+  // ---------- ícones das moedas (coins e gemas) ----------
+  // Em vez de mexer em cada texto que cita a moeda, um observador troca as palavras "coins"/"gemas" por ícone + palavra
+  // em qualquer lugar do painel (tentativas, logs, histórico, resumos, listas), inclusive no que for criado depois.
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const iconeMoeda = (tipo) => {
+    const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 20 20'); s.setAttribute('class', 'mi ' + tipo); s.setAttribute('aria-hidden', 'true');
+    const f = (tag, at) => { const n = document.createElementNS(SVGNS, tag); for (const k in at) n.setAttribute(k, at[k]); s.appendChild(n); };
+    if (tipo === 'gem') { f('path', { d: 'M4 7.5 7.5 3h5L16 7.5 10 17z', fill: '#e86fc2', stroke: '#9a2f7a', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }); f('path', { d: 'M4 7.5h12M7.5 3 10 7.5 12.5 3M10 7.5V17', fill: 'none', stroke: '#ffd0f0', 'stroke-width': '.9', 'stroke-linejoin': 'round' }); }
+    else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); f('path', { d: 'M7.2 5.2a6 6 0 0 1 4-1', fill: 'none', stroke: '#fff3b0', 'stroke-width': '1.2', 'stroke-linecap': 'round' }); }
+    return s;
+  };
+  const RE_MOEDA = /\b(coins?|gemas?|gems?)\b/gi;
+  const PULA = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'SVG', 'svg']);
+  let iconizando = false;
+  function iconizarTexto(n) {
+    const p = n.parentNode; if (!p || PULA.has(p.nodeName) || (p.classList && p.classList.contains('mi-w'))) return;
+    const t = n.nodeValue; if (!t || t.length > 600) return; RE_MOEDA.lastIndex = 0; if (!RE_MOEDA.test(t)) return;
+    RE_MOEDA.lastIndex = 0;
+    const fr = document.createDocumentFragment(); let ult = 0, m;
+    while ((m = RE_MOEDA.exec(t))) {
+      if (m.index > ult) fr.append(t.slice(ult, m.index));
+      const w = document.createElement('span'); w.className = 'mi-w'; w.append(iconeMoeda(/^g[ae]|^gem/i.test(m[1]) ? 'gem' : 'coin'), m[1]); fr.append(w); ult = m.index + m[0].length;
+    }
+    if (ult < t.length) fr.append(t.slice(ult));
+    p.replaceChild(fr, n);
+  }
+  function iconizar(no) {
+    if (no.nodeType === 3) { iconizarTexto(no); return; }
+    if ((no.nodeType !== 1 && no.nodeType !== 11) || PULA.has(no.nodeName) || (no.classList && no.classList.contains('mi-w'))) return;
+    const w = document.createTreeWalker(no, NodeFilter.SHOW_TEXT, { acceptNode: (x) => (x.parentNode && (PULA.has(x.parentNode.nodeName) || (x.parentNode.classList && x.parentNode.classList.contains('mi-w'))) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const lista = []; while (w.nextNode()) lista.push(w.currentNode); lista.forEach(iconizarTexto);
+  }
+  { let fila = new Set(), agendado = 0;
+    const roda = () => { agendado = 0; const l = fila; fila = new Set(); iconizando = true; try { l.forEach((n) => { if (n.isConnected) iconizar(n); }); } finally { iconizando = false; } };
+    const obs = new MutationObserver((muts) => {
+      if (iconizando) return;
+      for (const mu of muts) { if (mu.type === 'characterData') fila.add(mu.target); else mu.addedNodes.forEach((n) => fila.add(n)); }
+      if (fila.size && !agendado) agendado = requestAnimationFrame(roda);
+    });
+    obs.observe(root, { subtree: true, childList: true, characterData: true });
+    fila.add(root); agendado = requestAnimationFrame(roda);
+  }
   let cfg = { enabled: false, intervalMs: 5000, rules: [] };
   let estado = null;
   let saveTimer = null;

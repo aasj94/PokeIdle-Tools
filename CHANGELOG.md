@@ -1,3 +1,6 @@
+## 2.3.83
+- Ícones das moedas no painel: onde o texto cita coins ou gemas (tentativas de compra, logs, resumos das regras, alvos, histórico, listas, rótulos de moeda e confirmações) agora aparece o ícone da moeda (moeda dourada e gema rosa) antes da palavra. É feito de forma central, então vale também para mensagens criadas depois.
+
 ## 2.3.82
 - Itens com coins e gemas ao mesmo tempo: o contador podia atribuir a compra à moeda errada (ex.: mostrava 5/40 em gemas sem nenhuma compra em gemas no histórico do jogo), porque o estoque do jogo não diz com qual moeda o item foi comprado. Agora, depois de cada compra, o motor confere o histórico de compras do jogo (que traz a moeda real) e corrige a contagem e o registro, e avisa no log quando corrige. Se o histórico não trouxer a linha, mantém o palpite anterior. Para limpar uma contagem já errada, use o botão de recomeçar (↺) do item.
 
