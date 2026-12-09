@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.3.96", "itens": ["Novos filtros do mercado, como no jogo: IV mínimo e máximo para cada atributo (HP, ATK, DEF, SP.ATK, SP.DEF, SPD), potência, qualidade e nota máximas, BST mín/máx, preço mínimo, Possui Z-Move e Possui TM AoE. Valem nas regras de compra, na Consulta e na Compra Imediata (o que o servidor filtra é enviado a ele; o resto é conferido na extensão)."]},
  {"v": "2.3.95", "itens": ["Correção: a Consulta do mercado em gemas descartava todos os anúncios (a conferência usava o limite de coins), por isso nada era encontrado; agora acha, por exemplo, shiny P1 até 900 gemas. Verificado no mercado real: o servidor combina shiny, mega e lendário (todos juntos) e filtra preço em gemas normalmente."]},
  {"v": "2.3.94", "itens": ["Ícones de Mega Evolução (Mega Pedra) e Lendários (roda do Arceus) agora usam as imagens enviadas pelo usuário."]},
  {"v": "2.3.93", "itens": ["Ícones de Mega Evolução (DNA rosa) e Lendários (coroa dourada) no estilo do jogo nos filtros das regras, da Consulta e da Compra Imediata, no lugar dos emojis."]},

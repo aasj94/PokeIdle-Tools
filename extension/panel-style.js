@@ -159,6 +159,7 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .mut.bad { color: var(--bad); } .resumo.bad { background: #2a1210; border-color: #7a2a22; color: #f3b9b2; }
 .est4 { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 6px; align-items: center; margin: 4px 0; }
 .est4 input { width: 100%; }
+.bdgz, .bdga { font-size: 10px; padding: 1px 4px; border-radius: 4px; background: #2d4a7a; color: #cfe0ff; } .bdga { background: #5a2d7a; color: #f0d6ff; }
 .est4 span { color: var(--mut); font-size: 12px; }
 .row.inline select, .row.inline input[type=text] { max-width: 100%; }
 .est3 { display: grid; grid-template-columns: 1fr 74px 74px; gap: 4px 6px; align-items: center; margin: 2px 0; }

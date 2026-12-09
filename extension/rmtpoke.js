@@ -49,7 +49,10 @@
       outland: r.outland === 'incluir' || r.outland === 'so' ? r.outland : 'omitir',
       p: num(r.p), iv: num(r.iv), q: num(r.q), n: num(r.n), nivMin: num(r.nivMin), nivMax: num(r.nivMax),
       ivs: { hp: num(r.ivs && r.ivs.hp), atk: num(r.ivs && r.ivs.atk), def: num(r.ivs && r.ivs.def), spAtk: num(r.ivs && r.ivs.spAtk), spDef: num(r.ivs && r.ivs.spDef), speed: num(r.ivs && r.ivs.speed) },
-      shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario,
+      pMax: num(r.pMax), ivMax: num(r.ivMax), qMax: num(r.qMax), nMax: num(r.nMax), bstMin: num(r.bstMin), bstMax: num(r.bstMax),
+      ivsMax: { hp: num(r.ivsMax && r.ivsMax.hp), atk: num(r.ivsMax && r.ivsMax.atk), def: num(r.ivsMax && r.ivsMax.def), spAtk: num(r.ivsMax && r.ivsMax.spAtk), spDef: num(r.ivsMax && r.ivsMax.spDef), speed: num(r.ivsMax && r.ivsMax.speed) },
+      precoMin: Math.max(0, Math.floor(num(r.precoMin) || 0)), precoMinOrb: Math.max(0, Math.floor(num(r.precoMinOrb) || 0)),
+      shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe,
       usaGold: r.usaGold !== false, usaOrb: !!r.usaOrb,
       precoMax: Math.max(0, Math.floor(num(r.precoMax) || 0)),
       precoMaxOrb: Math.max(0, Math.floor(num(r.precoMaxOrb) || 0)),
@@ -165,7 +168,8 @@
 
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
-  const temFiltro = (r) => IVS.some((k) => r.ivs && r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || !!r.especie || r.shiny || r.mega || r.lendario;
+  const temFiltro = (r) => IVS.some((k) => (r.ivs && r.ivs[k] != null) || (r.ivsMax && r.ivsMax[k] != null)) || r.p != null || r.iv != null || r.q != null || r.n != null || r.pMax != null || r.ivMax != null || r.qMax != null || r.nMax != null || r.bstMin != null || r.bstMax != null || r.precoMin > 0 || r.precoMinOrb > 0 || r.nivMin != null || r.nivMax != null || !!r.especie || r.shiny || r.mega || r.lendario || r.zmove || r.tmAoe;
+  const precoMinDe = (r, moeda) => (moeda === 'orb' ? r.precoMinOrb : r.precoMin) || 0;
   // moedas da regra: coins ('gold') e/ou gemas ('orb'), cada uma com o seu preço máximo; nenhuma é obrigatória
   const moedasDe = (r) => { const m = []; if (r.usaGold && r.precoMax > 0) m.push('gold'); if (r.usaOrb && r.precoMaxOrb > 0) m.push('orb'); return m; };
   const limiteDe = (r, moeda) => (moeda === 'orb' ? (r.usaOrb ? r.precoMaxOrb : 0) : (r.usaGold ? r.precoMax : 0));
@@ -174,6 +178,7 @@
   function casa(r, a) {
     const lim = limiteDe(r, a.moeda);
     if ((a.moeda !== 'gold' && a.moeda !== 'orb') || !(lim > 0) || a.preco <= 0 || a.preco > lim) return false;
+    if (precoMinDe(r, a.moeda) > 0 && a.preco < precoMinDe(r, a.moeda)) return false;
     if (r.especie && nomeNorm(a.nome).indexOf(nomeNorm(r.especie)) === -1) return false;
     if (r.shiny && !a.shiny) return false;
     if (r.mega && a.mega === false) return false; // o servidor já filtra (soMega); se a ficha disser que não é, descarto
@@ -183,11 +188,12 @@
     if (r.outland === 'so' && a.speciesId < 2001) return false;
     if (r.outland === 'omitir' && a.speciesId >= 2001) return false;
     const testes = [];
-    if (r.p != null) testes.push(a.p >= r.p);
-    if (r.iv != null) testes.push(a.iv >= r.iv);
-    if (r.q != null) testes.push(a.q >= r.q);
-    if (r.n != null) testes.push(a.n >= r.n);
-    for (const k of IVS) if (r.ivs && r.ivs[k] != null) testes.push(a.ivs && a.ivs[k] >= r.ivs[k]);
+    const faixa = (v, mn, mx) => (mn == null || v >= mn) && (mx == null || v <= mx);
+    if (r.p != null || r.pMax != null) testes.push(faixa(a.p, r.p, r.pMax));
+    if (r.iv != null || r.ivMax != null) testes.push(faixa(a.iv, r.iv, r.ivMax));
+    if (r.q != null || r.qMax != null) testes.push(faixa(a.q, r.q, r.qMax));
+    if (r.n != null || r.nMax != null) testes.push(faixa(a.n, r.n, r.nMax));
+    for (const k of IVS) { const mn = r.ivs && r.ivs[k], mx = r.ivsMax && r.ivsMax[k]; if (mn != null || mx != null) testes.push(faixa(a.ivs ? a.ivs[k] : NaN, mn == null ? null : mn, mx == null ? null : mx)); }
     if (!testes.length) return true;
     return r.modo === 'ou' ? testes.some(Boolean) : testes.every(Boolean);
   }
@@ -430,15 +436,32 @@
 
   // filtros que o próprio servidor aplica (como no front-end do jogo): evita varrer páginas inteiras.
   // Só valem no modo "todos os critérios (E)"; a conferência final continua sendo feita aqui (casa).
-  function filtrosServidor(r) {
+  // BST e preço mínimo o servidor aplica sempre (a ficha do anúncio não traz BST); no modo "ou" só estes e os de nível/raridade valem.
+  // Unidades confirmadas no mercado real: potência/IV/BST/preço em número inteiro; qualidadeMin em milésimos (1700 = 1,7); nota em decimal (3.5).
+  // qualidadeMax o servidor ignora: o limite de qualidade máxima é conferido aqui (casa).
+  function filtrosServidor(r, moeda) {
     const x = {};
+    const mn = { hp: 'ivHpMin', atk: 'ivAtkMin', def: 'ivDefMin', spAtk: 'ivSpAtkMin', spDef: 'ivSpDefMin', speed: 'ivSpdMin' };
+    const mx = { hp: 'ivHpMax', atk: 'ivAtkMax', def: 'ivDefMax', spAtk: 'ivSpAtkMax', spDef: 'ivSpDefMax', speed: 'ivSpdMax' };
     if (r.modo !== 'ou') {
       if (r.p != null && r.p > 0) x.potenciaMin = String(Math.floor(r.p));
-      const mp = { hp: 'ivHpMin', atk: 'ivAtkMin', def: 'ivDefMin', spAtk: 'ivSpAtkMin', spDef: 'ivSpDefMin', speed: 'ivSpdMin' };
-      for (const k of IVS) if (r.ivs && r.ivs[k] != null && r.ivs[k] > 0) x[mp[k]] = String(Math.floor(r.ivs[k]));
+      if (r.pMax != null) x.potenciaMax = String(Math.floor(r.pMax));
+      if (r.q != null && r.q > 0) x.qualidadeMin = String(Math.floor(r.q));
+      if (r.n != null && r.n > 0) x.notaMin = String(Math.round(r.n) / 1000);
+      if (r.nMax != null) x.notaMax = String(Math.round(r.nMax) / 1000);
+      for (const k of IVS) {
+        if (r.ivs && r.ivs[k] != null && r.ivs[k] > 0) x[mn[k]] = String(Math.floor(r.ivs[k]));
+        if (r.ivsMax && r.ivsMax[k] != null) x[mx[k]] = String(Math.floor(r.ivsMax[k]));
+      }
     }
+    if (r.bstMin != null && r.bstMin > 0) x.bstMin = String(Math.floor(r.bstMin));
+    if (r.bstMax != null) x.bstMax = String(Math.floor(r.bstMax));
+    const pm = precoMinDe(r, moeda);
+    if (pm > 0) x.precoMin = String(pm);
     if (r.mega) x.soMega = true;
     if (r.lendario) x.soLendario = true;
+    if (r.zmove) x.soTmElemental = true; // "Possui Z-Move" do jogo
+    if (r.tmAoe) x.soTmAoe = true;
     if (r.nivMin != null) x.nivelMin = String(r.nivMin);
     if (r.nivMax != null) x.nivelMax = String(r.nivMax);
     return x;
@@ -639,7 +662,7 @@
     const [r, moeda] = pares[rotor % pares.length]; rotor++;
     const extra = { precoMax: String(limiteDe(r, moeda)), moeda };
     if (r.shiny) extra.soShiny = true;
-    Object.assign(extra, filtrosServidor(r));
+    Object.assign(extra, filtrosServidor(r, moeda));
     extra.semOutland = r.outland === 'omitir';
     if (r.especie) extra.busca = r.especie;
     if (!enviar(pedidoLista(extra))) return false;
@@ -781,12 +804,12 @@
     if (cons.carregando) return;
     const orb = o.moeda === 'orb', lim0 = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15;
     // a conferência (casa) lê o limite da moeda da consulta: sem isso toda linha em gemas era descartada
-    const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim0, precoMaxOrb: orb ? lim0 : 0 }));
+    const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim0, precoMaxOrb: orb ? lim0 : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
     const extra = { moeda: orb ? 'orb' : 'gold' };
     if (r.especie) extra.busca = r.especie;
     if (lim0 < 1e15) extra.precoMax = String(lim0);
     if (r.shiny) extra.soShiny = true;
-    Object.assign(extra, filtrosServidor(r));
+    Object.assign(extra, filtrosServidor(r, extra.moeda));
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
     cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 10))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
@@ -802,7 +825,7 @@
     fila = []; busca.outland = o.outland === 'incluir' || o.outland === 'so' ? o.outland : 'omitir';
     // mesmos filtros das regras e da consulta (P, IV, Q, N, nível, IVs, shiny, mega, lendário); a conferência final é o casa()
     const lim = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15, orb = busca.moeda === 'orb';
-    const rg = normRegra(Object.assign({}, o, { id: 'imed', especie: o.nome || '', ativo: true, modo: 'e', outland: busca.outland, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim, precoMaxOrb: orb ? lim : 0 }));
+    const rg = normRegra(Object.assign({}, o, { id: 'imed', especie: o.nome || '', ativo: true, modo: 'e', outland: busca.outland, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim, precoMaxOrb: orb ? lim : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
     busca.regra = rg;
     const pags = Math.max(1, Math.min(4, Math.floor(num(o.paginas) || 2)));
     for (let p = 0; p < pags; p++) {
@@ -810,7 +833,7 @@
       if (o.nome) extra.busca = String(o.nome).slice(0, 40);
       if (lim < 1e15) extra.precoMax = String(lim);
       if (rg.shiny) extra.soShiny = true;
-      Object.assign(extra, filtrosServidor(rg));
+      Object.assign(extra, filtrosServidor(rg, busca.moeda));
       extra.semOutland = o.outland !== 'incluir' && o.outland !== 'so'; extra.ordem = ordemOk(o.ordem);
       fila.push(pedidoLista(extra));
     }
