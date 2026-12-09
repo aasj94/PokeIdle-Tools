@@ -552,7 +552,7 @@
       if (head.indexOf('"t":"market"') === -1) return;
       const m = /"aba":"(\w+)"/.exec(head); const q = m && BUS.q[m[1]]; if (!q) return;
       const t = Date.now(); while (q.length && t - q[0].em > 12000) q.shift();
-      const e = q.shift(); if (e && e.mine && ocultarOn()) ev.__ateMine = true;
+      const e = q.shift(); if (e) ev.__ateOrigem = e.mine ? 'minha' : 'jogo'; if (e && e.mine && ocultarOn()) ev.__ateMine = true;
     } catch (err) { /* ignora */ }
   }
   function ocultarDoJogo(ws) {
@@ -569,7 +569,7 @@
     };
   }
   function attach(ws) {
-    ws.addEventListener('message', (ev) => { classificar(ev); for (const f of BUS.subs) { try { f(ev.data); } catch (err) { /* ignora */ } } });
+    ws.addEventListener('message', (ev) => { classificar(ev); for (const f of BUS.subs) { try { f(ev.data, ev.__ateOrigem); } catch (err) { /* ignora */ } } });
     S.ws = ws;
     S.scanned = false;
     S.connectedAt = Date.now();

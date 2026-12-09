@@ -312,7 +312,17 @@
   }
 
   // ---------- quadros do jogo ----------
-  function tratarLista(m) {
+  // Resposta de um pedido DO JOGO (a pessoa navegando no mercado) não é resposta a nenhuma consulta nossa e não passou pelos filtros da regra:
+  // não consome consulta pendente e só pode disparar compra de regras que a ficha do anúncio consegue conferir por inteiro.
+  // (Regras com Mega/Lendário/Z-Move/TM AoE/BST dependem do filtro do servidor; a ficha não traz esses dados.)
+  const soServidor = (r) => !!(r.mega || r.lendario || r.zmove || r.tmAoe || r.bstMin != null || r.bstMax != null);
+  // origem: 'minha' (resposta a pedido da extensão), 'jogo' (pedido da pessoa) ou undefined (não deu para saber: trata como não-minha para as regras de servidor)
+  function tratarLista(m, origem) {
+    if (origem !== 'jogo') return tratarListaIn(m, origem !== 'minha');
+    const salvo = pendConsulta; pendConsulta = null;
+    try { return tratarListaIn(m, true); } finally { if (pendConsulta === null) pendConsulta = salvo; }
+  }
+  function tratarListaIn(m, externa) {
     const linhas = (m.linhas || []).filter((l) => l && l.ficha && l.pokemonId != null && l.tipo !== 'item').map(ln);
     S.vistos += linhas.length; S.ultConsulta = Date.now();
     if (pendConsulta && pendConsulta.tipo === 'busca') log('Busca: ' + linhas.length + ' anúncio(s) na página ' + (m.pagina || '?') + ' (total ' + (m.total || 0) + ')', 'info');
@@ -360,7 +370,7 @@
     if (ativo && lider) {
       for (const a of linhas) {
         if (a.estado !== 'aberto' || alvos.has(a.id) || (tentado.get(a.id) || 0) > Date.now() - COOLDOWN_ANUNCIO || simVistos.has(a.id)) continue;
-        const r = cfg.regras.find((x) => regraValida(x) && casa(x, a));
+        const r = cfg.regras.find((x) => regraValida(x) && !(externa && soServidor(x)) && casa(x, a));
         if (!r) continue;
         const pendentes = [...alvos.values()].filter((x) => x.regraId === r.id && (x.status === 'agendado' || x.status === 'pedido')).length;
         if (r.comprados + pendentes >= r.qtd) continue;
@@ -377,7 +387,7 @@
     sujo = true;
   }
 
-  function aoMensagem(d) {
+  function aoMensagem(d, origem) {
     if (typeof d !== 'string') return;
     // relógio do servidor
     const mo = d.length < 400000 && d.indexOf('servidorAgora') !== -1 ? /"servidorAgora":(\d+)/.exec(d) : null;
@@ -392,7 +402,7 @@
       if (d.slice(0, 90).indexOf('"aba":"favoritos"') !== -1) { lfResposta(d); return; }
       if (/turnstile|captcha/i.test(d)) { ativo = false; S.msg = 'O jogo pediu verificação (anti-bot). Compra automática DESLIGADA — resolva no jogo e ligue de novo.'; log(S.msg, 'erro'); sujo = true; return; }
       if (d.indexOf('"aba":"meus"') !== -1) { try { aoMeus(JSON.parse(d)); } catch (e) { /* ignora */ } return; }
-      if (d.indexOf('"linhas"') !== -1 && (d.indexOf('"pokemonId"') !== -1 || d.indexOf('"linhas":[]') !== -1)) { try { tratarLista(JSON.parse(d)); } catch (e) { /* ignora */ } }
+      if (d.indexOf('"linhas"') !== -1 && (d.indexOf('"pokemonId"') !== -1 || d.indexOf('"linhas":[]') !== -1)) { try { tratarLista(JSON.parse(d), origem); } catch (e) { /* ignora */ } }
       else if (emVoo.size) for (const v of emVoo.values()) { if (d.indexOf(String(v.alvo.id)) !== -1) v.alvo.frame = d.slice(0, 200); }
       return;
     }

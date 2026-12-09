@@ -1,3 +1,6 @@
+## 2.3.98
+- Correção: regras com Mega, Lendário, Z-Move, TM AoE ou BST podiam comprar um Pokémon qualquer que você estava só olhando no mercado (o anúncio não traz esses dados, e a regra confiava no filtro do servidor, que sua busca manual não passou). Agora esses anúncios só contam quando vêm de uma consulta da própria extensão; as buscas que você faz não disparam essas compras nem atrapalham as consultas dela. Se uma regra marcou "comprados" sem ter comprado o que queria, use Zerar contagem.
+
 ## 2.3.97
 - As consultas da extensão (compra automática, Consulta, Compra Imediata, favoritos e meus anúncios) não mexem mais na tela do mercado do jogo: a resposta dos pedidos da extensão não é repassada à página, então você pode navegar no RMT à vontade. Os pedidos e cliques seus continuam normais.
 
