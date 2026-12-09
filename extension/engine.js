@@ -247,6 +247,7 @@
     const qtd = Math.min(row.qtd, allow);
     if (qtd <= 0) return;
 
+    if (S.cooldown.size > 300) { const agora = Date.now(); for (const [k, v] of S.cooldown) if (v < agora) S.cooldown.delete(k); }
     S.cooldown.set(row.id, Date.now() + S.cfg.cooldownMs);
     const desc = qtd + '× ' + ruleName(r) + ' a ' + fmt(row.preco) + ' ' + rotMoeda(moeda) + ' (' + (row.vendedor || '?') + ')';
 
@@ -541,7 +542,7 @@
   // na ordem de envio; o servidor responde na mesma ordem, então a resposta que sai da fila é a do pedido correspondente. Se a ordem se perder
   // (erro do servidor, resposta que não veio), as entradas velhas expiram e a fila é limpa: no pior caso uma resposta minha aparece na tela.
   BUS.q = { vitrine: [], favoritos: [], meus: [] };
-  BUS.mark = (aba) => { const q = BUS.q[aba]; if (q) q.push({ mine: true, em: Date.now() }); };
+  BUS.mark = (aba) => { const q = BUS.q[aba]; if (!q) return; const t = Date.now(); while (q.length && (t - q[0].em > 12000 || q.length > 40)) q.shift(); q.push({ mine: true, em: t }); }; // limitada: sem conexão/resposta a fila não cresce
   const ABA_PEDIDO = { 'market.listar': 'vitrine', 'market.favoritos': 'favoritos', 'market.meus': 'meus' };
   const ocultarOn = () => { try { return localStorage.getItem('ateforp_mostrar_consultas') !== '1'; } catch (e) { return true; } };
   function classificar(ev) {
@@ -564,7 +565,7 @@
     Object.defineProperty(ws, 'onmessage', { configurable: true, get() { return atual; }, set(f) { if (atual) origRem.call(ws, 'message', wrap(atual)); atual = f; if (typeof f === 'function') origAdd.call(ws, 'message', wrap(f)); } });
     const envioJogo = ws.send;
     ws.send = function (d) {
-      try { if (typeof d === 'string') { const m = /"t":"(market\.(?:listar|favoritos|meus))"/.exec(d.slice(0, 80)); if (m) BUS.q[ABA_PEDIDO[m[1]]].push({ mine: false, em: Date.now() }); } } catch (err) { /* ignora */ }
+      try { if (typeof d === 'string') { const m = /"t":"(market\.(?:listar|favoritos|meus))"/.exec(d.slice(0, 80)); if (m) { const q = BUS.q[ABA_PEDIDO[m[1]]]; q.push({ mine: false, em: Date.now() }); while (q.length > 40) q.shift(); } } } catch (err) { /* ignora */ }
       return envioJogo.apply(this, arguments);
     };
   }

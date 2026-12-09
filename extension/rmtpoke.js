@@ -252,6 +252,7 @@
     }
     marcarReq();
     S.pedidos++;
+    if (tentado.size > 300) { const lim = Date.now() - 3600000; for (const [k, v] of tentado) if (v < lim) tentado.delete(k); if (tentado.size > 2000) tentado.clear(); }
     tentado.set(alvo.id, Date.now());
     const reg = ja ? ja.reg : registrar(alvo, 'pendente', 'pedido enviado' + (motivo ? ' (' + motivo + ')' : ''));
     emVoo.set(alvo.id, { alvo, em: Date.now(), tentativas: tent, reg });
@@ -375,6 +376,7 @@
         const pendentes = [...alvos.values()].filter((x) => x.regraId === r.id && (x.status === 'agendado' || x.status === 'pedido')).length;
         if (r.comprados + pendentes >= r.qtd) continue;
         if (cfg.simular) {
+          if (simVistos.size > 2000) simVistos.clear();
           simVistos.add(a.id);
           log('SIMULAÇÃO (não comprei): a regra ' + (r.nome || r.especie || 'sem nome') + ' compraria ' + a.nome + ' Nv ' + a.level + ' P' + a.p + ' IV ' + a.iv + ' [' + IVS.map((k) => a.ivs[k]).join('/') + '] Q ' + a.q + ' N ' + a.n + ' por ' + fmtN(a.preco) + ' (máx. ' + fmtN(r.precoMax) + ')', 'ok');
           S.simulados = (S.simulados || 0) + 1; S.msg = 'SIMULAÇÃO: acharia ' + a.nome + ' por ' + fmtN(a.preco) + ' (nada foi comprado)'; sujo = true; continue;
@@ -934,5 +936,5 @@
     usouWorker = true;
   } catch (e) { /* o jogo pode bloquear Workers: fica só o setInterval abaixo */ }
   setInterval(() => { try { tick(); } catch (e) { /* ignora */ } }, usouWorker ? 250 : 50);
-  window.__ateforpRmtPokeDbg = { cfg: () => cfg, alvos, emVoo, tick, pump, casa, ln };
+  window.__ateforpRmtPokeDbg = { cfg: () => cfg, alvos, emVoo, tick, pump, casa, ln, mem: () => ({ heapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(1) : null, logs: logs.length, hist: hist.length, alvos: alvos.size, tentado: tentado.size, simVistos: simVistos.size, emVoo: emVoo.size, fila: fila.length, filaWs: window.__PM_BUS && window.__PM_BUS.q ? Object.fromEntries(Object.entries(window.__PM_BUS.q).map(([k, v]) => [k, v.length])) : null }) };
 })();
