@@ -1,3 +1,6 @@
+## 2.3.90
+- Compras pela extensão: quando o jogo junta várias compras numa linha só do histórico (ex.: 17× = 15× + 2×), o preço por unidade e o total ficam certos em cada uma (antes a segunda mostrava o total da linha inteira dividido pela sua quantidade).
+
 ## 2.3.89
 - Compra por gema vs coins: a moeda agora é definida na hora pelo saldo de gemas (se caiu na mesma atualização do estoque, foi em gemas; senão, em coins) em vez de chutar o pedido mais antigo; a conferência com o histórico do jogo foi reforçada (repete a consulta aos 3, 9, 25 e 70 s e aceita compras por até 10 min).
 

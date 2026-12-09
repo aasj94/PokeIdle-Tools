@@ -373,19 +373,23 @@
       const nome = String(rc.nome || '').toLowerCase(), nomeJogo = String(nameOfItem(r.itemId) || '').toLowerCase();
       // o jogo escreve "1× Boss Token" e o nome da regra pode ser outro ("Bronze Boss Token"): aceito se um contém o outro
       const casa = (d) => { const bruto = d.replace(/^\s*\d+\s*[×x]\s*/, '').trim(); return d.indexOf(nome) !== -1 || (nomeJogo && d.indexOf(nomeJogo) !== -1) || (bruto && (nome.indexOf(bruto) !== -1 || nomeJogo.indexOf(bruto) !== -1)); };
-      const achadas = linhas.filter((l) => !S.reconUsados[l.id] && casa(String(l.desc || '').toLowerCase())
-        && Math.abs((l.em > 1e12 ? l.em : l.em * 1000) - rc.t) < 60000);
+      // uma linha do histórico pode cobrir mais de uma compra minha (ex.: 17× no jogo = 15× + 2× aqui): ela vale por quantas unidades tiver
+      const qtdLinha = (l) => { const q = /^\s*(\d+)\s*[×x]/.exec(String(l.desc || '')); return q ? Number(q[1]) : rc.qtd; };
+      const achadas = linhas.filter((l) => (S.reconUsados[l.id] || 0) < qtdLinha(l) && casa(String(l.desc || '').toLowerCase())
+        && Math.abs((l.em > 1e12 ? l.em : l.em * 1000) - rc.t) < 60000).slice(0, 1);
       if (!achadas.length) continue;
-      achadas.forEach((l) => { S.reconUsados[l.id] = 1; });
+      const linha = achadas[0], unit = linha.pago && qtdLinha(linha) > 0 ? Math.round(linha.pago / qtdLinha(linha)) : 0;
+      S.reconUsados[linha.id] = (S.reconUsados[linha.id] || 0) + rc.qtd;
       rc.ok = true;
       const moedas = new Set(achadas.map((l) => (l.moeda === 'orb' ? 'orb' : 'gold')));
       if (moedas.size !== 1) continue; // misto/ambíguo: mantém o palpite
       const real = [...moedas][0], atrib = rc.ent.moeda === 'orb' ? 'orb' : 'gold';
+      if (unit && real === atrib && rc.ent.preco !== unit) { rc.ent.preco = unit; rc.ent.total = unit * rc.qtd; S.dirty = true; }
       if (real === atrib) continue;
       const k1 = chave(r, atrib), k2 = chave(r, real);
       S.progress[k1] = Math.max(0, (S.progress[k1] || 0) - rc.qtd); S.progress[k2] = (S.progress[k2] || 0) + rc.qtd;
-      rc.ent.moeda = real; rc.ent.preco = achadas.length === 1 && rc.qtd > 0 && achadas[0].pago ? Math.round(achadas[0].pago / rc.qtd) : rc.ent.preco;
-      if (achadas.length === 1) { rc.ent.total = achadas[0].pago || rc.ent.total; if (achadas[0].vendedor) rc.ent.vendedor = achadas[0].vendedor; }
+      rc.ent.moeda = real; if (unit) { rc.ent.preco = unit; rc.ent.total = unit * rc.qtd; }
+      if (achadas[0].vendedor) rc.ent.vendedor = achadas[0].vendedor;
       // as tentativas também: a que eu tinha dado como ganha na moeda errada volta a "perdeu" e a da moeda certa (mesmo vendedor) passa a "ganhou"
       if (rc.att && rc.att.status === 'ganhou') { rc.att.status = 'perdeu'; rc.att.motivo = 'o jogo mostrou que essa compra foi em ' + rotMoeda(real) + ', não nesta'; S.stats.ganhas = Math.max(0, S.stats.ganhas - 1); S.stats.perdidas++; }
       const certa = S.tentativas.find((a) => a.status === 'perdeu' && a.ruleId === r.id && (a.moeda === 'orb' ? 'orb' : 'gold') === real && Math.abs(a.t - rc.t) < 20000 && (!achadas[0].vendedor || a.vendedor === achadas[0].vendedor));
