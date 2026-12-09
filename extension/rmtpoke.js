@@ -49,7 +49,7 @@
       outland: r.outland === 'incluir' || r.outland === 'so' ? r.outland : 'omitir',
       p: num(r.p), iv: num(r.iv), q: num(r.q), n: num(r.n), nivMin: num(r.nivMin), nivMax: num(r.nivMax),
       ivs: { hp: num(r.ivs && r.ivs.hp), atk: num(r.ivs && r.ivs.atk), def: num(r.ivs && r.ivs.def), spAtk: num(r.ivs && r.ivs.spAtk), spDef: num(r.ivs && r.ivs.spDef), speed: num(r.ivs && r.ivs.speed) },
-      shiny: !!r.shiny,
+      shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario,
       usaGold: r.usaGold !== false, usaOrb: !!r.usaOrb,
       precoMax: Math.max(0, Math.floor(num(r.precoMax) || 0)),
       precoMaxOrb: Math.max(0, Math.floor(num(r.precoMaxOrb) || 0)),
@@ -153,7 +153,7 @@
     const f = l.ficha || {};
     return {
       id: l.id, pokemonId: l.pokemonId, nome: f.nome || '?', level: f.level || 0, shiny: !!f.shiny, speciesId: f.speciesId || 0,
-      vendedor: l.vendedor || '', preco: Number(l.preco) || 0, moeda: l.moeda || 'gold', estado: l.estado || '',
+      vendedor: l.vendedor || '', preco: Number(l.preco) || 0, moeda: l.moeda || 'gold', estado: l.estado || '', mega: f.mega == null && f.isMega == null ? null : !!(f.mega || f.isMega), lendario: f.lendario == null && f.legendary == null && f.isLendario == null ? null : !!(f.lendario || f.legendary || f.isLendario),
       compravelEm: Number(l.compravelEm) || 0, expiraEm: Number(l.expiraEm) || 0, criadoEm: Number(l.criadoEm) || 0,
       ivs: { hp: Number(f.ivs && f.ivs.hp), atk: Number(f.ivs && f.ivs.atk), def: Number(f.ivs && f.ivs.def), spAtk: Number(f.ivs && f.ivs.spAtk), spDef: Number(f.ivs && f.ivs.spDef), speed: Number(f.ivs && f.ivs.speed) },
       p: Number(f.potencia) || 0, iv: Number(f.ivTotal) || 0, q: milesimos(f.quality), n: milesimos(f.nota)
@@ -165,7 +165,7 @@
 
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
-  const temFiltro = (r) => IVS.some((k) => r.ivs && r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || !!r.especie || r.shiny;
+  const temFiltro = (r) => IVS.some((k) => r.ivs && r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || !!r.especie || r.shiny || r.mega || r.lendario;
   // moedas da regra: coins ('gold') e/ou gemas ('orb'), cada uma com o seu preço máximo; nenhuma é obrigatória
   const moedasDe = (r) => { const m = []; if (r.usaGold && r.precoMax > 0) m.push('gold'); if (r.usaOrb && r.precoMaxOrb > 0) m.push('orb'); return m; };
   const limiteDe = (r, moeda) => (moeda === 'orb' ? (r.usaOrb ? r.precoMaxOrb : 0) : (r.usaGold ? r.precoMax : 0));
@@ -176,6 +176,8 @@
     if ((a.moeda !== 'gold' && a.moeda !== 'orb') || !(lim > 0) || a.preco <= 0 || a.preco > lim) return false;
     if (r.especie && nomeNorm(a.nome).indexOf(nomeNorm(r.especie)) === -1) return false;
     if (r.shiny && !a.shiny) return false;
+    if (r.mega && a.mega === false) return false; // o servidor já filtra (soMega); se a ficha disser que não é, descarto
+    if (r.lendario && a.lendario === false) return false;
     if (r.nivMin != null && !(a.level >= r.nivMin)) return false;
     if (r.nivMax != null && !(a.level <= r.nivMax)) return false;
     if (r.outland === 'so' && a.speciesId < 2001) return false;
@@ -317,7 +319,7 @@
     if (pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em < 10000 && (m.ordem === undefined || m.ordem === cons.extra.ordem) && (m.pagina === undefined || Number(m.pagina) === cons.pag - 1)) {
       pendConsulta = null; cons.tent = 0;
       const ids = new Set(cons.rows.map((r) => r.id));
-      for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) cons.rows.push(a);
+      for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); }
       cons.total += linhas.length;
       if (cons.extra.ordem === 'caros') cons.rows.sort((x, y) => y.preco - x.preco); else if (cons.extra.ordem === 'baratos') cons.rows.sort((x, y) => x.preco - y.preco);
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
@@ -329,7 +331,7 @@
     // resultados da busca da tela
     if (pendConsulta && pendConsulta.tipo === 'busca' && Date.now() - pendConsulta.em < 8000) {
       pendConsulta = null;
-      const ret = linhas.filter((a) => a.estado === 'aberto' && a.compravelEm > t && !(busca.outland === 'so' && a.speciesId < 2001) && !(busca.outland === 'omitir' && a.speciesId >= 2001));
+      const ret = linhas.filter((a) => { a.moeda = busca.moeda || 'gold'; return a.estado === 'aberto' && a.compravelEm > t && (!busca.regra || casa(busca.regra, a)); });
       const ids = new Set(busca.rows.map((r) => r.id));
       for (const a of ret) if (!ids.has(a.id) && busca.rows.length < busca.limite) { a.moeda = busca.moeda || 'gold'; busca.rows.push(a); }
       if (busca.rows.length >= busca.limite) fila = [];
@@ -435,6 +437,8 @@
       const mp = { hp: 'ivHpMin', atk: 'ivAtkMin', def: 'ivDefMin', spAtk: 'ivSpAtkMin', spDef: 'ivSpDefMin', speed: 'ivSpdMin' };
       for (const k of IVS) if (r.ivs && r.ivs[k] != null && r.ivs[k] > 0) x[mp[k]] = String(Math.floor(r.ivs[k]));
     }
+    if (r.mega) x.soMega = true;
+    if (r.lendario) x.soLendario = true;
     if (r.nivMin != null) x.nivelMin = String(r.nivMin);
     if (r.nivMax != null) x.nivelMax = String(r.nivMax);
     return x;
@@ -777,7 +781,7 @@
     if (cons.carregando) return;
     const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1 }));
     r.precoMax = r.precoMax > 0 ? r.precoMax : 1e15;
-    const extra = {};
+    const extra = { moeda: o.moeda === 'orb' ? 'orb' : 'gold' };
     if (r.especie) extra.busca = r.especie;
     if (r.precoMax < 1e15) extra.precoMax = String(r.precoMax);
     if (r.shiny) extra.soShiny = true;
@@ -785,7 +789,7 @@
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
     cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 10))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
-    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (r.precoMax < 1e15 ? ' até ' + fmtN(r.precoMax) : '') + ', até ' + cons.pags + ' página(s)', 'info');
+    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (r.precoMax < 1e15 ? ' até ' + fmtN(r.precoMax) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
     sujo = true;
   }
   function buscar(o) {
@@ -795,11 +799,17 @@
     busca.limite = Math.max(1, Math.min(100, Math.floor(num(o.limite) || 5))); IMED.comprados = 0; IMED.limite = busca.limite;
     busca.moeda = o.moeda === 'orb' ? 'orb' : 'gold';
     fila = []; busca.outland = o.outland === 'incluir' || o.outland === 'so' ? o.outland : 'omitir';
+    // mesmos filtros das regras e da consulta (P, IV, Q, N, nível, IVs, shiny, mega, lendário); a conferência final é o casa()
+    const lim = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15, orb = busca.moeda === 'orb';
+    const rg = normRegra(Object.assign({}, o, { id: 'imed', especie: o.nome || '', ativo: true, modo: 'e', outland: busca.outland, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim, precoMaxOrb: orb ? lim : 0 }));
+    busca.regra = rg;
     const pags = Math.max(1, Math.min(4, Math.floor(num(o.paginas) || 2)));
     for (let p = 0; p < pags; p++) {
       const extra = { pagina: p, moeda: busca.moeda };
       if (o.nome) extra.busca = String(o.nome).slice(0, 40);
-      if (num(o.precoMax) > 0) extra.precoMax = String(Math.floor(num(o.precoMax)));
+      if (lim < 1e15) extra.precoMax = String(lim);
+      if (rg.shiny) extra.soShiny = true;
+      Object.assign(extra, filtrosServidor(rg));
       extra.semOutland = o.outland !== 'incluir' && o.outland !== 'so'; extra.ordem = ordemOk(o.ordem);
       fila.push(pedidoLista(extra));
     }

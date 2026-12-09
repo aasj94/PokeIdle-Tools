@@ -272,13 +272,14 @@
         <div id="sub-cons" hidden>
           <div class="card">
             <h2>CONSULTAR O MERCADO</h2>
-            <div class="mut">Veja o que há à venda (só coins) de acordo com os filtros. <b>Não compra nada.</b> Campos vazios são ignorados. Depois de achar o que quer, use "Criar regra com estes filtros" para pôr na compra automática.</div>
+            <div class="mut">Veja o que há à venda (em coins ou em gemas, à sua escolha) de acordo com os filtros. <b>Não compra nada.</b> Campos vazios são ignorados. Depois de achar o que quer, use "Criar regra com estes filtros" para pôr na compra automática.</div>
             <div class="fld"><label for="csEsp">Pokémon</label><input id="csEsp" type="text" placeholder="ex.: Snorlax (vazio = todos)"></div>
-            <div class="fld"><label for="csPreco">Preço máximo (coins)</label><input id="csPreco" type="text" placeholder="ex.: 30M"></div>
+            <div class="fld"><label for="csMoeda">Moeda</label><select id="csMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
+            <div class="fld"><label for="csPreco">Preço máximo</label><input id="csPreco" type="text" placeholder="ex.: 30M"></div>
             <div class="fld"><label for="csOutl">Outland</label><select id="csOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="csOrdem">Ordenar por</label><select id="csOrdem"><option value="baratos">Menor preço</option><option value="recentes">Adicionados recentemente</option><option value="caros">Maior preço</option></select></div>
             <div class="fld"><label for="csLim">Quantidade máxima de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
-            <div class="fld"><label><input id="csShiny" type="checkbox"> ✨ só shiny</label></div>
+            <div class="fld"><label><input id="csShiny" type="checkbox"> ✨ só shiny</label> <label><input id="csMega" type="checkbox"> 🔥 só mega</label> <label><input id="csLend" type="checkbox"> 🌟 só lendário</label></div>
             <div class="est4" id="csEst"></div>
             <div class="mut">IV individual (31 = perfeito):</div>
             <div class="est4" id="csIv"></div>
@@ -319,6 +320,10 @@
             <div class="fld"><label for="imNome">Pokémon</label><input id="imNome" type="text" placeholder="nome (vazio = qualquer)"></div>
             <div class="fld"><label for="imMoeda">Moeda</label><select id="imMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
             <div class="fld"><label for="imPreco">Preço máximo</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
+            <div class="fld"><label><input id="imShiny" type="checkbox"> ✨ só shiny</label> <label><input id="imMega" type="checkbox"> 🔥 só mega</label> <label><input id="imLend" type="checkbox"> 🌟 só lendário</label></div>
+            <div class="est4" id="imEst"></div>
+            <div class="mut">IV individual (31 = perfeito):</div>
+            <div class="est4" id="imIv"></div>
             <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>
             <div class="fld"><label for="imLim">Quantidade (buscar e comprar até)</label><input id="imLim" type="number" min="1" max="100" step="1" value="5"></div>

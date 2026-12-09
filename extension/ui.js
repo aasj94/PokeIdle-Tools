@@ -597,11 +597,11 @@ function createUI(root) {
     const outT = r.outland === 'so' ? 'somente Outland' : r.outland === 'incluir' ? 'com ou sem Outland' : 'sem Outland';
     const gOk = r.usaGold !== false && r.precoMax > 0, oOk = !!r.usaOrb && r.precoMaxOrb > 0;
     const moedaT = gOk && oOk ? 'em coins ou em gemas' : oOk ? 'só gemas' : 'só coins';
-    const txt = !(gOk || oOk) ? 'Marque coins e/ou gemas e defina o preço máximo.' : !(crit.length || r.especie || r.shiny || lvT) ? 'Falta pelo menos um filtro.' :
-      'Vai comprar até ' + (r.qtd || 1) + ' ' + (r.especie || 'Pokémon de qualquer espécie') + (r.shiny ? ' shiny' : '') + ' (' + outT + ', ' + moedaT + ') ' +
+    const txt = !(gOk || oOk) ? 'Marque coins e/ou gemas e defina o preço máximo.' : !(crit.length || r.especie || r.shiny || r.mega || r.lendario || lvT) ? 'Falta pelo menos um filtro.' :
+      'Vai comprar até ' + (r.qtd || 1) + ' ' + (r.especie || 'Pokémon de qualquer espécie') + (r.shiny ? ' shiny' : '') + (r.mega ? ' mega' : '') + (r.lendario ? ' lendário' : '') + ' (' + outT + ', ' + moedaT + ') ' +
       (crit.length ? (r.modo === 'ou' ? 'quando QUALQUER UM destes bater: ' : 'quando TODOS estes critérios baterem: ') + crit.join(' · ') + ' ' : '') +
       'por no máximo ' + [gOk ? fmt(r.precoMax) + ' coins' : '', oOk ? fmt(r.precoMaxOrb) + ' gemas' : ''].filter(Boolean).join(' ou ') + ' cada.' + lvT + ' Gasto máximo: ' + [gOk ? fmt(r.precoMax * (r.qtd || 1)) + ' coins' : '', oOk ? fmt(r.precoMaxOrb * (r.qtd || 1)) + ' gemas' : ''].filter(Boolean).join(' ou ') + '.';
-    return { txt, ok: (gOk || oOk) && (crit.length > 0 || !!r.especie || !!r.shiny || !!lvT) };
+    return { txt, ok: (gOk || oOk) && (crit.length > 0 || !!r.especie || !!r.shiny || !!r.mega || !!r.lendario || !!lvT) };
   }
   let rpCol = {}; try { rpCol = JSON.parse(localStorage.getItem('ateforp-rp-col') || '{}') || {}; } catch (e) { rpCol = {}; }
   function cartaoRegra(r, i) {
@@ -619,6 +619,8 @@ function createUI(root) {
     outl.addEventListener('change', () => { r.outland = outl.value; rpEnviarCfg(); });
     const shiny = el('input', { type: 'checkbox', checked: !!r.shiny });
     shiny.addEventListener('change', () => { r.shiny = shiny.checked; rpEnviarCfg(); });
+    const mega = el('input', { type: 'checkbox', checked: !!r.mega }); mega.addEventListener('change', () => { r.mega = mega.checked; rpEnviarCfg(); });
+    const lend = el('input', { type: 'checkbox', checked: !!r.lendario }); lend.addEventListener('change', () => { r.lendario = lend.checked; rpEnviarCfg(); });
     const preco = el('input', { type: 'text', placeholder: 'ex.: 30M', value: r.precoMax ? short(r.precoMax) : '' });
     preco.addEventListener('change', () => { r.precoMax = parseNum(preco.value); preco.value = r.precoMax ? short(r.precoMax) : ''; rpEnviarCfg(); });
     const precoO = el('input', { type: 'text', placeholder: 'ex.: 500', value: r.precoMaxOrb ? short(r.precoMaxOrb) : '' });
@@ -642,7 +644,7 @@ function createUI(root) {
       estIv.append(el('span', { textContent: rot }), inp);
     }
     const rem = el('button', { className: 'link', textContent: 'remover', onclick: () => { rpRegras.splice(i, 1); rpSig = ''; renderPoke(true); rpEnviarCfg(); } });
-    const valida = ((r.usaGold !== false && r.precoMax > 0) || (r.usaOrb && r.precoMaxOrb > 0)) && (['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].some((k) => r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || r.nivMin != null || r.nivMax != null || r.especie || r.shiny);
+    const valida = ((r.usaGold !== false && r.precoMax > 0) || (r.usaOrb && r.precoMaxOrb > 0)) && (['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].some((k) => r.ivs[k] != null) || r.p != null || r.iv != null || r.q != null || r.n != null || r.nivMin != null || r.nivMax != null || r.especie || r.shiny || r.mega || r.lendario);
     const rs0 = resumoDe(r); const resumoEl = el('div', { className: 'resumo' + (rs0.ok ? '' : ' bad'), textContent: rs0.txt });
     const compEl = el('div', { className: 'mut' });
     const zerarBtn = el('button', { className: 'icon', textContent: '↺ Zerar contagem', onclick: () => { r.comprados = 0; rpSig = ''; rpEnviarCfg(); refaz(); } });
@@ -658,7 +660,7 @@ function createUI(root) {
       fld('Outland', outl),
       est, estLv,
       el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
-      el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny')),
+      el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' 🔥 só mega'), el('label', {}, lend, ' 🌟 só lendário')),
       el('div', { className: 'mut', textContent: 'Moeda de compra (marque uma ou as duas; cada uma com o seu preço máximo):' }),
       el('div', { className: 'fld' }, el('label', {}, usaG, ' Coins · preço máximo por Pokémon'), preco),
       el('div', { className: 'fld' }, el('label', {}, usaO, ' Gemas · preço máximo por Pokémon'), precoO),
@@ -673,12 +675,13 @@ function createUI(root) {
       const iv = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) iv[k] = r.ivs[k] == null ? null : r.ivs[k];
       navTop = 'pokemon'; navPk = 'auto'; navAu = 'cons'; renderMercadoSub();
       const set = (id, v) => { const x = $(id); if (x) x.value = v == null ? '' : String(v); };
-      set('csEsp', r.especie || ''); set('csPreco', r.precoMax ? short(r.precoMax) : ''); set('csOutl', r.outland || 'omitir'); set('csLim', 50);
-      if ($('csShiny')) $('csShiny').checked = !!r.shiny;
+      const mo = r.usaGold !== false && r.precoMax > 0 ? 'gold' : (r.usaOrb && r.precoMaxOrb > 0 ? 'orb' : 'gold'), pmx = mo === 'orb' ? r.precoMaxOrb : r.precoMax;
+      set('csMoeda', mo); set('csEsp', r.especie || ''); set('csPreco', pmx ? short(pmx) : ''); set('csOutl', r.outland || 'omitir'); set('csLim', 50);
+      if ($('csShiny')) $('csShiny').checked = !!r.shiny; if ($('csMega')) $('csMega').checked = !!r.mega; if ($('csLend')) $('csLend').checked = !!r.lendario;
       for (const k of ['p', 'iv', 'q', 'n']) set('cs_' + k, r[k]); set('cs_nivMin', r.nivMin); set('cs_nivMax', r.nivMax);
       for (const k of Object.keys(iv)) set('csiv_' + k, iv[k]);
       csSig = '';
-      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', precoMax: r.precoMax || 0, shiny: !!r.shiny, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, paginas: 30 } });
+      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, paginas: 30 } });
     } });
     const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
       el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -981,23 +984,29 @@ function createUI(root) {
     }
   }
   let csInit = false, csSig = '';
+  function montaCampos() {
+    if ($('csEst').childElementCount) return;
+    for (const pre of ['cs', 'im']) {
+      for (const [k, rot, ph] of [['p', 'P ≥', '1–5'], ['iv', 'IV total ≥', '0–192'], ['q', 'Q ≥', '1700'], ['n', 'N ≥', '3500'], ['nivMin', 'Nível ≥', 'mín.'], ['nivMax', 'Nível ≤', 'máx.']]) {
+        $(pre + 'Est').append(el('span', { textContent: rot }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph, id: pre + '_' + k }));
+      }
+      for (const [k, rot] of [['hp', 'HP ≥'], ['atk', 'Atk ≥'], ['def', 'Def ≥'], ['spAtk', 'SpAtk ≥'], ['spDef', 'SpDef ≥'], ['speed', 'Spd ≥']]) {
+        $(pre + 'Iv').append(el('span', { textContent: rot }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: '0–31', id: pre + 'iv_' + k }));
+      }
+    }
+  }
   function renderCons() {
     if (!csInit) {
       csInit = true;
-      for (const [k, rot, ph] of [['p', 'P ≥', '1–5'], ['iv', 'IV total ≥', '0–192'], ['q', 'Q ≥', '1700'], ['n', 'N ≥', '3500'], ['nivMin', 'Nível ≥', 'mín.'], ['nivMax', 'Nível ≤', 'máx.']]) {
-        $('csEst').append(el('span', { textContent: rot }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph, id: 'cs_' + k }));
-      }
-      for (const [k, rot] of [['hp', 'HP ≥'], ['atk', 'Atk ≥'], ['def', 'Def ≥'], ['spAtk', 'SpAtk ≥'], ['spDef', 'SpDef ≥'], ['speed', 'Spd ≥']]) {
-        $('csIv').append(el('span', { textContent: rot }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: '0–31', id: 'csiv_' + k }));
-      }
+      montaCampos();
       $('csRegra').addEventListener('click', async () => {
         const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
         const pm = parseNum($('csPreco').value) || 0;
-        if (!(pm > 0)) { $('csMsg').textContent = 'Para criar a regra, defina o preço máximo (coins).'; return; }
+        if (!(pm > 0)) { $('csMsg').textContent = 'Para criar a regra, defina o preço máximo (na moeda escolhida).'; return; }
         const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('csiv_' + k);
         if (!rpRegras) rpRegras = JSON.parse(JSON.stringify((rp && rp.cfg && rp.cfg.regras) || []));
         const esp = $('csEsp').value.trim();
-        const filtros = { modo: 'e', outland: $('csOutl').value, nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, shiny: $('csShiny').checked, precoMax: pm, qtd: Math.max(1, Math.min(999, Number($('csLim').value) || 1)) };
+        const filtros = { modo: 'e', outland: $('csOutl').value, nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, usaGold: $('csMoeda').value !== 'orb', usaOrb: $('csMoeda').value === 'orb', precoMax: $('csMoeda').value === 'orb' ? 0 : pm, precoMaxOrb: $('csMoeda').value === 'orb' ? pm : 0, qtd: Math.max(1, Math.min(999, Number($('csLim').value) || 1)) };
         const norm = (t) => String(t || '').trim().toLowerCase();
         const velha = esp ? rpRegras.find((x) => norm(x.especie) === norm(esp)) : null;
         let nome = esp, substitui = null, atualiza = null;
@@ -1033,7 +1042,7 @@ function createUI(root) {
       $('csGo').addEventListener('click', () => {
         const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
         const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('csiv_' + k);
-        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
+        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
       });
     }
     const c = rp && rp.cons; if (!c) return;
@@ -1044,7 +1053,7 @@ function createUI(root) {
     const box = $('csLista'); box.textContent = '';
     for (const a of c.rows) {
       const iv = a.ivs ? ' · IV ' + ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].map((k) => a.ivs[k]).join('/') : '';
-      box.append(el('div', { className: 'row-poke' }, el('b', { textContent: a.nome + (a.shiny ? ' ✨' : '') }), el('span', { className: 'mut', textContent: ' ' + infoPoke(a) + iv }), el('div', { textContent: fmt(a.preco) + ' coins · ' + (a.vendedor || '?') + (a.compravelEm > Date.now() + (rp.offset || 0) ? ' · em retenção' : '') })));
+      box.append(el('div', { className: 'row-poke' }, el('b', { textContent: a.nome + (a.shiny ? ' ✨' : '') }), el('span', { className: 'mut', textContent: ' ' + infoPoke(a) + iv }), el('div', {}, pv(a.preco, a.moeda), ' · ' + (a.vendedor || '?') + (a.compravelEm > Date.now() + (rp.offset || 0) ? ' · em retenção' : ''))));
     }
     if (!c.rows.length) box.append(el('div', { className: 'mut', textContent: c.carregando ? 'Consultando…' : 'Nada encontrado.' }));
   }
@@ -1119,7 +1128,9 @@ function createUI(root) {
   $('pkLimpar').addEventListener('click', () => rpCmd({ type: 'limpar-hist' }));
   for (const id of ['pkLogLimpar']) $(id).addEventListener('click', () => rpCmd({ type: 'limpar-log' }));
   for (const id of ['pkLogCopiar']) $(id).addEventListener('click', copiarLogPk);
-  $('imBuscar').addEventListener('click', () => rpCmd({ type: 'buscar', outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), moeda: $('imMoeda').value, precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }));
+  montaCampos();
+$('imBuscar').addEventListener('click', () => { const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); }; const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('imiv_' + k);
+      rpCmd({ type: 'buscar', shiny: $('imShiny').checked, mega: $('imMega').checked, lendario: $('imLend').checked, nivMin: v('im_nivMin'), nivMax: v('im_nivMax'), p: v('im_p'), iv: v('im_iv'), q: v('im_q'), n: v('im_n'), ivs, outland: $('imOutl').value, ordem: $('imOrdem').value, limite: Number($('imLim').value) || 5, nome: $('imNome').value.trim(), moeda: $('imMoeda').value, precoMax: parseNum($('imPreco').value) || 0, paginas: 4 }); });
   $('imLim').addEventListener('input', () => rpCmd({ type: 'imed-limite', limite: Number($('imLim').value) || 5 }));
   $('imOn').addEventListener('change', async (e) => {
     const on = e.target.checked;
