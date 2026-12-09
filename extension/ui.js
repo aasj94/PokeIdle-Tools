@@ -85,6 +85,15 @@ function createUI(root) {
     else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); f('path', { d: 'M7.2 5.2a6 6 0 0 1 4-1', fill: 'none', stroke: '#fff3b0', 'stroke-width': '1.2', 'stroke-linecap': 'round' }); }
     return s;
   };
+  // ícones das categorias do Mercado, no estilo do jogo: Mega Evolução (DNA rosa) e Lendários (coroa dourada)
+  const iconeTipo = (tipo) => {
+    const s = document.createElementNS(SVGNS, 'svg'); s.setAttribute('viewBox', '0 0 20 20'); s.setAttribute('class', 'ti ' + tipo); s.setAttribute('aria-hidden', 'true');
+    const f = (tag, at) => { const n = document.createElementNS(SVGNS, tag); for (const k in at) n.setAttribute(k, at[k]); s.appendChild(n); };
+    if (tipo === 'mega') { for (const d of ['M6 2c0 4 8 4 8 8s-8 4-8 8', 'M14 2c0 4-8 4-8 8s8 4 8 8']) f('path', { d, fill: 'none', stroke: '#e86fc2', 'stroke-width': '1.7', 'stroke-linecap': 'round' }); for (const y of [5.2, 10, 14.8]) f('path', { d: 'M7 ' + y + 'h6', stroke: '#f7a8dc', 'stroke-width': '1.3', 'stroke-linecap': 'round' }); }
+    else { f('path', { d: 'M2.5 15.5 3.5 6l4.2 4.2L10 4l2.3 6.2L16.5 6l1 9.5z', fill: '#f2b52a', stroke: '#a56a00', 'stroke-width': '1.1', 'stroke-linejoin': 'round' }); f('path', { d: 'M3 17.4h14', stroke: '#a56a00', 'stroke-width': '1.3', 'stroke-linecap': 'round' }); }
+    return s;
+  };
+  document.querySelectorAll && root.querySelectorAll('[data-ti]').forEach((n) => n.replaceWith(iconeTipo(n.dataset.ti)));
   // número + ícone da moeda (listas compactas: tentativas, histórico). moeda 'orb' = gemas; o resto = coins
   const pv = (v, moeda) => { const w = document.createElement('span'); w.className = 'mi-w'; w.append(fmt(v) + ' ', iconeMoeda(moeda === 'orb' || moeda === 'gem' ? 'gem' : 'coin')); return w; };
   const RE_MOEDA = /\b(coins?|gemas?|gems?)\b/gi;
@@ -660,7 +669,7 @@ function createUI(root) {
       fld('Outland', outl),
       est, estLv,
       el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
-      el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' 🔥 só mega'), el('label', {}, lend, ' 🌟 só lendário')),
+      el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' ', iconeTipo('mega'), ' só mega evolução'), el('label', {}, lend, ' ', iconeTipo('lend'), ' só lendários')),
       el('div', { className: 'mut', textContent: 'Moeda de compra (marque uma ou as duas; cada uma com o seu preço máximo):' }),
       el('div', { className: 'fld' }, el('label', {}, usaG, ' Coins · preço máximo por Pokémon'), preco),
       el('div', { className: 'fld' }, el('label', {}, usaO, ' Gemas · preço máximo por Pokémon'), precoO),

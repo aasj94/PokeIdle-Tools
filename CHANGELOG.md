@@ -1,3 +1,6 @@
+## 2.3.93
+- Ícones de Mega Evolução (DNA rosa) e Lendários (coroa dourada) no estilo do jogo nos filtros das regras, da Consulta e da Compra Imediata, no lugar dos emojis.
+
 ## 2.3.92
 - Filtros novos: só mega e só lendário nas regras de Pokémon, na Consulta e na Compra Imediata. A Compra Imediata agora tem todos os filtros das regras (shiny, P, IV, Q, N, nível e IVs individuais). Consultar o mercado tem seletor Coins/Gemas (e a regra criada a partir dele leva a moeda escolhida); consultar pela regra também usa a moeda dela.
 
