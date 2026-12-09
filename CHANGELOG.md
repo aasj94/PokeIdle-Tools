@@ -1,3 +1,6 @@
+## 2.3.94
+- Ícones de Mega Evolução (Mega Pedra) e Lendários (roda do Arceus) agora usam as imagens enviadas pelo usuário.
+
 ## 2.3.93
 - Ícones de Mega Evolução (DNA rosa) e Lendários (coroa dourada) no estilo do jogo nos filtros das regras, da Consulta e da Compra Imediata, no lugar dos emojis.
 
