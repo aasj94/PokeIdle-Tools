@@ -1,3 +1,6 @@
+## 2.3.97
+- As consultas da extensão (compra automática, Consulta, Compra Imediata, favoritos e meus anúncios) não mexem mais na tela do mercado do jogo: a resposta dos pedidos da extensão não é repassada à página, então você pode navegar no RMT à vontade. Os pedidos e cliques seus continuam normais.
+
 ## 2.3.96
 - Novos filtros do mercado, como no jogo: IV mínimo e máximo para cada atributo (HP, ATK, DEF, SP.ATK, SP.DEF, SPD), potência, qualidade e nota máximas, BST mín/máx, preço mínimo, Possui Z-Move e Possui TM AoE. Valem nas regras de compra, na Consulta e na Compra Imediata (o que o servidor filtra é enviado a ele; o resto é conferido na extensão).
 

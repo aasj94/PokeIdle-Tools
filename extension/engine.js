@@ -536,8 +536,40 @@
   // ---------- captura do WebSocket do jogo ----------
   // Barramento para os outros módulos (captura.js): recebe toda mensagem crua do jogo e a conexão atual.
   const BUS = (window.__PM_BUS = window.__PM_BUS || { subs: [], on(f) { this.subs.push(f); }, ws: () => S.ws });
+  // Respostas dos MEUS pedidos de leitura (lista de Pokémon, favoritos, meus anúncios) não são repassadas à tela do jogo: antes, uma consulta
+  // da extensão trocava a lista/página que a pessoa estava vendo no mercado. Cada pedido (meu ou do jogo) entra numa fila por tipo de resposta,
+  // na ordem de envio; o servidor responde na mesma ordem, então a resposta que sai da fila é a do pedido correspondente. Se a ordem se perder
+  // (erro do servidor, resposta que não veio), as entradas velhas expiram e a fila é limpa: no pior caso uma resposta minha aparece na tela.
+  BUS.q = { vitrine: [], favoritos: [], meus: [] };
+  BUS.mark = (aba) => { const q = BUS.q[aba]; if (q) q.push({ mine: true, em: Date.now() }); };
+  const ABA_PEDIDO = { 'market.listar': 'vitrine', 'market.favoritos': 'favoritos', 'market.meus': 'meus' };
+  const ocultarOn = () => { try { return localStorage.getItem('ateforp_mostrar_consultas') !== '1'; } catch (e) { return true; } };
+  function classificar(ev) {
+    try {
+      const d = ev.data; if (typeof d !== 'string') return;
+      const head = d.slice(0, 160);
+      if (head.indexOf('"t":"erro"') !== -1) { for (const k in BUS.q) BUS.q[k].length = 0; return; }
+      if (head.indexOf('"t":"market"') === -1) return;
+      const m = /"aba":"(\w+)"/.exec(head); const q = m && BUS.q[m[1]]; if (!q) return;
+      const t = Date.now(); while (q.length && t - q[0].em > 12000) q.shift();
+      const e = q.shift(); if (e && e.mine && ocultarOn()) ev.__ateMine = true;
+    } catch (err) { /* ignora */ }
+  }
+  function ocultarDoJogo(ws) {
+    const origAdd = ws.addEventListener, origRem = ws.removeEventListener, mapa = new WeakMap();
+    const wrap = (fn) => { if (typeof fn !== 'function') return fn; let w = mapa.get(fn); if (!w) { w = function (ev) { if (ev && ev.__ateMine) return undefined; return fn.apply(this, arguments); }; mapa.set(fn, w); } return w; };
+    ws.addEventListener = function (t, fn, o) { return origAdd.call(this, t, t === 'message' ? wrap(fn) : fn, o); };
+    ws.removeEventListener = function (t, fn, o) { return origRem.call(this, t, t === 'message' ? wrap(fn) : fn, o); };
+    let atual = null;
+    Object.defineProperty(ws, 'onmessage', { configurable: true, get() { return atual; }, set(f) { if (atual) origRem.call(ws, 'message', wrap(atual)); atual = f; if (typeof f === 'function') origAdd.call(ws, 'message', wrap(f)); } });
+    const envioJogo = ws.send;
+    ws.send = function (d) {
+      try { if (typeof d === 'string') { const m = /"t":"(market\.(?:listar|favoritos|meus))"/.exec(d.slice(0, 80)); if (m) BUS.q[ABA_PEDIDO[m[1]]].push({ mine: false, em: Date.now() }); } } catch (err) { /* ignora */ }
+      return envioJogo.apply(this, arguments);
+    };
+  }
   function attach(ws) {
-    ws.addEventListener('message', (ev) => { for (const f of BUS.subs) { try { f(ev.data); } catch (err) { /* ignora */ } } });
+    ws.addEventListener('message', (ev) => { classificar(ev); for (const f of BUS.subs) { try { f(ev.data); } catch (err) { /* ignora */ } } });
     S.ws = ws;
     S.scanned = false;
     S.connectedAt = Date.now();
@@ -545,6 +577,7 @@
     ws.addEventListener('close', () => { if (S.ws === ws) S.ws = null; S.dirty = true; });
     ws.addEventListener('open', () => { S.dirty = true; });
     S.dirty = true;
+    try { ocultarDoJogo(ws); } catch (e) { /* ignora */ }
   }
 
   window.WebSocket = new Proxy(NativeWS, {

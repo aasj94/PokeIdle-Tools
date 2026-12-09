@@ -203,7 +203,12 @@
   function enviar(obj) {
     const ws = getWs();
     if (!ws || ws.readyState !== 1) return false;
-    try { Object.getPrototypeOf(ws).send.call(ws, JSON.stringify(obj)); return true; } catch (e) { return false; }
+    try {
+      Object.getPrototypeOf(ws).send.call(ws, JSON.stringify(obj));
+      const aba = { 'market.listar': 'vitrine', 'market.favoritos': 'favoritos', 'market.meus': 'meus' }[obj && obj.t];
+      if (aba && BUS && BUS.mark) BUS.mark(aba); // a resposta não vai para a tela do jogo (ver engine.js)
+      return true;
+    } catch (e) { return false; }
   }
   function podeConsultar(usuario) {
     if (Date.now() < pausaRl) return false; // pausa de segurança após vários "Devagar aí"
