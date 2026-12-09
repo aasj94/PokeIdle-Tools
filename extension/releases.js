@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.3.95", "itens": ["Correção: a Consulta do mercado em gemas descartava todos os anúncios (a conferência usava o limite de coins), por isso nada era encontrado; agora acha, por exemplo, shiny P1 até 900 gemas. Verificado no mercado real: o servidor combina shiny, mega e lendário (todos juntos) e filtra preço em gemas normalmente."]},
  {"v": "2.3.94", "itens": ["Ícones de Mega Evolução (Mega Pedra) e Lendários (roda do Arceus) agora usam as imagens enviadas pelo usuário."]},
  {"v": "2.3.93", "itens": ["Ícones de Mega Evolução (DNA rosa) e Lendários (coroa dourada) no estilo do jogo nos filtros das regras, da Consulta e da Compra Imediata, no lugar dos emojis."]},
  {"v": "2.3.92", "itens": ["Filtros novos: só mega e só lendário nas regras de Pokémon, na Consulta e na Compra Imediata. A Compra Imediata agora tem todos os filtros das regras (shiny, P, IV, Q, N, nível e IVs individuais). Consultar o mercado tem seletor Coins/Gemas (e a regra criada a partir dele leva a moeda escolhida); consultar pela regra também usa a moeda dela."]},

@@ -1,3 +1,6 @@
+## 2.3.95
+- Correção: a Consulta do mercado em gemas descartava todos os anúncios (a conferência usava o limite de coins), por isso nada era encontrado; agora acha, por exemplo, shiny P1 até 900 gemas. Verificado no mercado real: o servidor combina shiny, mega e lendário (todos juntos) e filtra preço em gemas normalmente.
+
 ## 2.3.94
 - Ícones de Mega Evolução (Mega Pedra) e Lendários (roda do Arceus) agora usam as imagens enviadas pelo usuário.
 

@@ -779,17 +779,18 @@
   function consultar(o) {
     o = o || {};
     if (cons.carregando) return;
-    const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1 }));
-    r.precoMax = r.precoMax > 0 ? r.precoMax : 1e15;
-    const extra = { moeda: o.moeda === 'orb' ? 'orb' : 'gold' };
+    const orb = o.moeda === 'orb', lim0 = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15;
+    // a conferência (casa) lê o limite da moeda da consulta: sem isso toda linha em gemas era descartada
+    const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim0, precoMaxOrb: orb ? lim0 : 0 }));
+    const extra = { moeda: orb ? 'orb' : 'gold' };
     if (r.especie) extra.busca = r.especie;
-    if (r.precoMax < 1e15) extra.precoMax = String(r.precoMax);
+    if (lim0 < 1e15) extra.precoMax = String(lim0);
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r));
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
     cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 10))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
-    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (r.precoMax < 1e15 ? ' até ' + fmtN(r.precoMax) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
+    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (lim0 < 1e15 ? ' até ' + fmtN(lim0) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
     sujo = true;
   }
   function buscar(o) {
