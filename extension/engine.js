@@ -473,7 +473,9 @@
       }
       // saldo de gemas: se ele caiu no mesmo aviso em que o estoque subiu, a compra foi paga em gemas; se não caiu, foi em coins
       let pagouOrb = null;
-      if (typeof e.diamonds === 'number') { if (S.balOrb != null) pagouOrb = e.diamonds < S.balOrb; S.balOrb = e.diamonds; }
+      // o campo das gemas (as rosas) não é o "diamonds" (diamante azul): procuro por orb/gems/gemas no próprio aviso do jogo
+      const kOrb = Object.keys(e).find((k) => /^(orbs?|gems?|gemas?)$/i.test(k) && typeof e[k] === 'number') || Object.keys(e).find((k) => /orb/i.test(k) && typeof e[k] === 'number');
+      if (kOrb) { if (S.balKey !== kOrb) { S.balKey = kOrb; log('Saldo de gemas lido do campo "' + kOrb + '"', 'debug'); } if (S.balOrb != null) pagouOrb = e[kOrb] < S.balOrb; S.balOrb = e[kOrb]; }
       else if (S.balOrb != null) pagouOrb = false;
       if (e.items && typeof e.items === 'object') handleStock(e.items, pagouOrb);
       const ks = Object.keys(e).filter((k) => /sorteio|market|compra/i.test(k));

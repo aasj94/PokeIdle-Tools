@@ -1,3 +1,6 @@
+## 2.3.91
+- As 3 moedas do jogo: o quadro flutuante agora mostra Gold, Gemas (rosa) e Diamantes (azul) cada um com seu ícone — antes o saldo de Diamantes aparecia com o ícone de gema; e a detecção de compra por gema passou a usar o saldo de gemas de verdade (campo orb/gems), não o de diamantes.
+
 ## 2.3.90
 - Compras pela extensão: quando o jogo junta várias compras numa linha só do histórico (ex.: 17× = 15× + 2×), o preço por unidade e o total ficam certos em cada uma (antes a segunda mostrava o total da linha inteira dividido pela sua quantidade).
 

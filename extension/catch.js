@@ -275,11 +275,12 @@ window.addEventListener('message', (ev) => {
 function hudIcone(tipo) {
   const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 20 20'); s.style.cssText = 'width:1.2em;height:1.2em;vertical-align:-.22em;margin:0 .15em';
   const f = (tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); s.appendChild(n); };
-  if (tipo === 'g') { f('path', { d: 'M4 7.5 7.5 3h5L16 7.5 10 17z', fill: '#e86fc2', stroke: '#9a2f7a', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }); f('path', { d: 'M4 7.5h12M7.5 3 10 7.5 12.5 3M10 7.5V17', fill: 'none', stroke: '#ffd0f0', 'stroke-width': '.9', 'stroke-linejoin': 'round' }); }
+  if (tipo === 'd') { f('path', { d: 'M3.5 7.5 6.5 3.5h7l3 4L10 17z', fill: '#4cc3f0', stroke: '#1d79a3', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }); f('path', { d: 'M3.5 7.5h13M8 3.5 6.5 7.5 10 17l3.5-9.5L12 3.5', fill: 'none', stroke: '#d4f3ff', 'stroke-width': '.9', 'stroke-linejoin': 'round' }); }
+  else if (tipo === 'g') { f('path', { d: 'M4 7.5 7.5 3h5L16 7.5 10 17z', fill: '#e86fc2', stroke: '#9a2f7a', 'stroke-width': '1.2', 'stroke-linejoin': 'round' }); f('path', { d: 'M4 7.5h12M7.5 3 10 7.5 12.5 3M10 7.5V17', fill: 'none', stroke: '#ffd0f0', 'stroke-width': '.9', 'stroke-linejoin': 'round' }); }
   else { f('circle', { cx: 10, cy: 10, r: 8.2, fill: '#f2c230', stroke: '#9b6b00', 'stroke-width': '1.3' }); f('circle', { cx: 10, cy: 10, r: 5.3, fill: 'none', stroke: '#c58a00', 'stroke-width': '1.2' }); }
   return s;
 }
-function hudTexto(el, t) { const partes = String(t).split(/(\{[cg]\})/); for (const p of partes) { if (p === '{c}') el.append(hudIcone('c')); else if (p === '{g}') el.append(hudIcone('g')); else if (p) el.append(document.createTextNode(p)); } }
+function hudTexto(el, t) { const partes = String(t).split(/(\{[cgd]\})/); for (const p of partes) { if (p === '{c}') el.append(hudIcone('c')); else if (p === '{g}') el.append(hudIcone('g')); else if (p === '{d}') el.append(hudIcone('d')); else if (p) el.append(document.createTextNode(p)); } }
 function hudHa(ms) { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 1 ? 'agora há pouco' : m < 60 ? 'há ' + m + ' min' : 'há ' + Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
 function numeroDe(obj, chaves) { for (const k of Object.keys(obj || {})) if (chaves.test(k) && typeof obj[k] === 'number') return obj[k]; return null; }
 function limparMobs() {
@@ -300,11 +301,11 @@ function atualizarHud() {
   if (sec.recursos !== false) {
     const cat = (dados.w && dados.w.catalogoBolas) || [];
     const partes = cat.map((b) => ({ n: String(b.nome || b.name || 'Bola ' + b.id).replace(/\s*Ball$/i, ''), q: Number(bolas[b.id]) || 0 }));
-    const gold = numeroDe(e, /^(gold|ouro)$/i), diam = numeroDe(e, /^(diamantes|diamonds|gems|gemas)$/i);
+    const gold = numeroDe(e, /^(gold|ouro)$/i), diam = numeroDe(e, /^(diamantes|diamonds)$/i), gemas = numeroDe(e, /^(orbs?|gems?|gemas?)$/i) ?? numeroDe(e, /orb/i);
     const l = [];
     l.push({ t: partes.length ? partes.map((p) => p.n + ' ' + fmt(p.q)).join('  ·  ') : 'aguardando dados do jogo…', alerta: partes.some((p) => p.q === 0) && partes.length > 0, forte: true });
     const extra = [];
-    if (gold !== null) extra.push('{c}Gold ' + fmt(gold)); if (diam !== null) extra.push('{g}Diamantes ' + fmt(diam));
+    if (gold !== null) extra.push('{c}Gold ' + fmt(gold)); if (gemas !== null) extra.push('{g}Gemas ' + fmt(gemas)); if (diam !== null) extra.push('{d}Diamantes ' + fmt(diam));
     if (extra.length) l.push({ t: extra.join('  ·  ') });
     blocos.push({ titulo: 'Recursos', linhas: l });
   }
