@@ -1,3 +1,6 @@
+## 2.3.89
+- Compra por gema vs coins: a moeda agora é definida na hora pelo saldo de gemas (se caiu na mesma atualização do estoque, foi em gemas; senão, em coins) em vez de chutar o pedido mais antigo; a conferência com o histórico do jogo foi reforçada (repete a consulta aos 3, 9, 25 e 70 s e aceita compras por até 10 min).
+
 ## 2.3.88
 - Quadro flutuante (Compras): agora mostra coins e gemas separados com ícone (Gold e Diamantes também), e um resumo bem mais completo do Mercado: itens (ligado, regras ativas, compras, unidades, gasto por moeda, última compra com preço e há quanto tempo, pedidos ganhos/perdidos) e Pokémon (regras, compras, gasto por moeda, último Pokémon, compras armadas, Compra Imediata e Agendamento).
 

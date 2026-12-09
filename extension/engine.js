@@ -365,7 +365,7 @@
   // atribuída ao pedido mais antigo (palpite). Aqui confiro com o histórico do jogo, que traz a moeda de verdade, e corrijo.
   function reconciliarMoeda() {
     const agora = Date.now();
-    S.recon = S.recon.filter((x) => agora - x.t < 180000);
+    S.recon = S.recon.filter((x) => agora - x.t < 600000);
     const linhas = (S.history.pages[0] || []).filter((l) => l && l.moeda && String(l.tipo || '') !== 'pokemon');
     for (const rc of S.recon) {
       if (rc.ok || agora - rc.t < 2500) continue;
@@ -397,7 +397,7 @@
   }
 
   // ---------- estoque = resultado das compras ----------
-  function handleStock(items) {
+  function handleStock(items, pagouOrb) {
     // O jogo manda o mapa completo de itens; item ausente = 0. Guardo sempre o mapa inteiro,
     // para já ter a linha de base quando uma regra for criada/ligada depois.
     const before = S.stock;
@@ -411,6 +411,8 @@
       const lG = S.inflight[chave(r, 'gold')] || [], lO = S.inflight[chave(r, 'orb')] || [];
       const todos = lG.map((x) => ({ x, l: lG, m: 'gold' })).concat(lO.map((x) => ({ x, l: lO, m: 'orb' }))).sort((a, b) => a.x.expira - b.x.expira);
       if (!todos.length) continue;
+      // com os dois sorteios abertos, a moeda que o saldo indicou vai na frente (senão vale o mais antigo)
+      if (pagouOrb !== null && pagouOrb !== undefined && lG.length && lO.length) { const pref = pagouOrb ? 'orb' : 'gold'; todos.sort((a, b) => (a.m === pref ? 0 : 1) - (b.m === pref ? 0 : 1) || a.x.expira - b.x.expira); }
       const pend = todos.reduce((a, t) => a + t.x.qtd, 0);
       let credit = Math.min(cur - prev, pend);
       if (credit <= 0) continue;
@@ -438,7 +440,7 @@
         if (remainingOf(r, m) <= 0) log('Meta concluída (' + rotMoeda(m) + '): ' + ruleName(r), 'ok');
       }
       // atualiza o histórico do jogo logo depois da compra
-      setTimeout(() => requestHistory(0, true), 3000);
+      [3000, 9000, 25000, 70000].forEach((ms) => setTimeout(() => { if (S.recon.some((x) => !x.ok)) requestHistory(0, true); }, ms));
     }
   }
 
@@ -465,7 +467,11 @@
         if (S.offsetSamples.length > 12) S.offsetSamples.shift();
         S.offset = Math.max.apply(null, S.offsetSamples);
       }
-      if (e.items && typeof e.items === 'object') handleStock(e.items);
+      // saldo de gemas: se ele caiu no mesmo aviso em que o estoque subiu, a compra foi paga em gemas; se não caiu, foi em coins
+      let pagouOrb = null;
+      if (typeof e.diamonds === 'number') { if (S.balOrb != null) pagouOrb = e.diamonds < S.balOrb; S.balOrb = e.diamonds; }
+      else if (S.balOrb != null) pagouOrb = false;
+      if (e.items && typeof e.items === 'object') handleStock(e.items, pagouOrb);
       const ks = Object.keys(e).filter((k) => /sorteio|market|compra/i.test(k));
       if (ks.length) log('estado[' + ks.join(',') + '] ' + JSON.stringify(ks.map((k) => e[k])).slice(0, 260), 'debug');
       return;
