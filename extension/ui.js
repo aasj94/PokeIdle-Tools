@@ -740,9 +740,9 @@ function createUI(root) {
     const tituloEl = el('b', { className: 'rtit', textContent: titulo() });
     const mut = (t) => el('div', { className: 'mut', textContent: t });
     const faseGrid = el('div', { className: 'fg2' },
-      fld('Calcular o peso', pFase), fld('Stat que mais pesa (líder)', pLider),
+      fld('Calcular o peso', pFase), fld('Stat líder', pLider),
       el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, pMega, ' ' + PESO_TXT_MEGA),
-      el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evol. ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
+      el('div', { className: 'est4 um', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evoluções ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
       el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' }));
     const gk = (t, ...x) => grupoK(r.id + '|' + t, t, ...x);
     const corpo = el('div', { className: 'rcorpo' },
@@ -779,7 +779,7 @@ function createUI(root) {
       if ($('csPLider')) $('csPLider').value = r.pesoLider || ''; if ($('csnPotMin')) $('csnPotMin').value = r.pesoNotaMin == null ? '' : r.pesoNotaMin; if ($('csnPotMax')) $('csnPotMax').value = r.pesoNotaMax == null ? '' : r.pesoNotaMax; if ($('csPFase')) $('csPFase').value = r.pesoFase || 'atual'; if ($('csPShiny')) $('csPShiny').value = r.pesoShiny || ''; if ($('csPEtMin')) $('csPEtMin').value = r.pesoEtMin == null ? '' : r.pesoEtMin; if ($('csPEtMax')) $('csPEtMax').value = r.pesoEtMax == null ? '' : r.pesoEtMax; if ($('csPMega')) $('csPMega').checked = !!r.pesoSemMega;
       set('cs_precoMin', pmn ? short(pmn) : '');
       csSig = '';
-      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
+      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, paginas: 30, lote: 5, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
     } });
     const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
       el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -1096,10 +1096,10 @@ function createUI(root) {
       { const f = (rot, ctl) => el('div', { className: 'fld' }, el('label', {}, rot), ctl);
         const sel = el('select', { id: pre + 'PLider' }, el('option', { value: '', textContent: 'qualquer' }), ...IVK.map((k) => el('option', { value: k, textContent: ROT_IV[k] })));
         const num = (id, ph, mx, st) => el('input', { type: 'number', step: st, min: '0', max: mx, placeholder: ph, id: pre + id });
-        const linha2 = el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), num('nPotMin', 'mín', '10000', '0.01'), el('span', { textContent: '≤' }), num('nPotMax', 'máx', '10000', '0.01'), el('span', { textContent: 'Evol. ≥' }), num('PEtMin', 'mín', '9', '1'), el('span', { textContent: '≤' }), num('PEtMax', 'máx', '9', '1'));
+        const linha2 = el('div', { className: 'est4 um', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), num('nPotMin', 'mín', '10000', '0.01'), el('span', { textContent: '≤' }), num('nPotMax', 'máx', '10000', '0.01'), el('span', { textContent: 'Evoluções ≥' }), num('PEtMin', 'mín', '9', '1'), el('span', { textContent: '≤' }), num('PEtMax', 'máx', '9', '1'));
         $(pre + 'PesoO').append(
           f('Calcular o peso', el('select', { id: pre + 'PFase' }, ...PESO_FASES.map(([v, t]) => el('option', { value: v, textContent: t })))),
-          f('Stat que mais pesa (líder)', sel),
+          f('Stat líder', sel),
           el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, el('input', { type: 'checkbox', id: pre + 'PMega' }), ' ' + PESO_TXT_MEGA),
           linha2,
           el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' })); }
@@ -1162,7 +1162,7 @@ function createUI(root) {
           const pct = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (v('cspm_' + k) != null && v('cspm_' + k) > 100) || (v('cspx_' + k) != null && v('cspx_' + k) > 100));
           if (pct.length) { csAviso('O peso em % vai de 0 a 100 (' + pct.map((k) => ROT_IV[k]).join(', ') + ' passou). Se você quer o número da Calculadora (ex.: 285), use o campo "Valor do stat" logo abaixo.'); return; }
           if (ruim.length) { csAviso('IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'); return; } }
-        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
+        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, paginas: Number($('csPag').value) || 30, lote: Number($('csLote').value) || 5, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
       });
     }
     const c = rp && rp.cons; if (!c) return;

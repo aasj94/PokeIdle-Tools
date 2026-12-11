@@ -1,3 +1,6 @@
+## 2.4.6
+- Consulta bem mais rápida: as páginas do mercado saem em rajada (a 1ª sozinha, depois 5 de uma vez, configurável em "Páginas por vez"); se o jogo disser "Devagar aí" a rajada diminui sozinha e as páginas que faltam são refeitas. Novo campo "Páginas a olhar" (padrão 30; antes parava em 10 e deixava anúncios sem ver). A mensagem final diz quantos anúncios foram vistos. Grupo Fase/nota/evoluções com campos em linhas separadas.
+
 ## 2.4.5
 - Filtros reorganizados (regras, Consulta e Compra Imediata): grupos recolhíveis (Faixas, IV individual, Valor do stat, Peso do stat em %, Fase/nota potencial/evoluções) com contador de filtros ativos, campos menores e dois stats por linha. A opção Shiny do Peso stat foi removida (o shiny segue o anúncio).
 

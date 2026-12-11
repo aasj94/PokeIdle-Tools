@@ -282,7 +282,11 @@
             <div class="fld"><label for="csOutl">Outland</label><select id="csOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="csOrdem">Ordenar por</label><select id="csOrdem"><option value="baratos">Menor preço</option><option value="recentes">Adicionados recentemente</option><option value="caros">Maior preço</option></select></div>
             </div>
-            <div class="fld"><label for="csLim">Quantidade máxima de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
+            <div class="fg2">
+              <div class="fld"><label for="csLim">Máx. de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
+              <div class="fld"><label for="csPag" title="Quantas páginas do mercado olhar (cada uma traz até ~72 anúncios)">Páginas a olhar (máx.)</label><input id="csPag" type="number" min="1" max="40" step="1" value="30"></div>
+              <div class="fld"><label for="csLote" title="Quantas páginas pedir ao mesmo tempo. Se o jogo reclamar, a extensão diminui sozinha.">Páginas por vez</label><input id="csLote" type="number" min="1" max="10" step="1" value="5"></div>
+            </div>
             <div class="fld"><label><input id="csShiny" type="checkbox"> ✨ só shiny</label> <label><input id="csMega" type="checkbox"> <span data-ti="mega"></span> só mega evolução</label> <label><input id="csLend" type="checkbox"> <span data-ti="lend"></span> só lendários</label> <label><input id="csZ" type="checkbox"> <b class="bdgz">TM</b> possui Z-Move</label> <label><input id="csAoe" type="checkbox"> <b class="bdga">AoE</b> possui TM AoE</label></div>
             <div class="est4" id="csEst" data-um="1"></div>
             <div class="est4" id="csIv"></div>

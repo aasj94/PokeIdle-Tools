@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.4.5
+// @version      2.4.6
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2348,7 +2348,7 @@ function definirCaptura(v) {
   const simVistos = new Set();
   const tentado = new Map();          // id do anúncio -> quando foi pedido
   let busca = { rows: [], em: 0, carregando: false, total: 0, msg: '' };
-  let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null };
+  let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null, voo: new Map(), feitas: new Set(), prox: 0, lote: 5 };
   let fila = [];                      // consultas pendentes da busca da tela
   let rotor = 0;
   let ultReq = 0, penalidade = 0, limitesRec = [], pausaRl = 0, pausasRl = [];
@@ -2646,17 +2646,30 @@ function definirCaptura(v) {
       }
     }
     // consulta de disponibilidade (aba Consulta): lista tudo que bate nos filtros, sem comprar
-    if (pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em < 10000 && (m.ordem === undefined || m.ordem === cons.extra.ordem) && (m.pagina === undefined || Number(m.pagina) === cons.pag - 1)) {
-      pendConsulta = null; cons.tent = 0;
-      const ids = new Set(cons.rows.map((r) => r.id));
-      for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); }
-      cons.total += linhas.length;
+    if (cons.carregando && cons.voo && cons.voo.size && (m.ordem === undefined || m.ordem === cons.extra.ordem)) {
+      const pg = m.pagina === undefined ? Math.min(...cons.voo.keys()) : Number(m.pagina);
+      if (cons.voo.has(pg)) {
+      cons.voo.delete(pg); cons.tent = 0;
+      if (!cons.feitas.has(pg)) {
+        cons.feitas.add(pg); cons.pag = cons.feitas.size;
+        const ids = new Set(cons.rows.map((r) => r.id));
+        for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); ids.add(a.id); }
+        cons.total += linhas.length;
+        const tot0 = Number(m.total) || 0, pp0 = Number(m.porPagina) || 24; if (tot0) { cons.totPags = Math.ceil(tot0 / pp0); cons.totAnuncios = tot0; }
+        if (!linhas.length) cons.fim = Math.min(cons.fim == null ? 1e9 : cons.fim, pg); // página vazia: não há mais depois dela
+      }
       if (cons.extra.ordem === 'caros') cons.rows.sort((x, y) => y.preco - x.preco); else if (cons.extra.ordem === 'baratos') cons.rows.sort((x, y) => x.preco - y.preco);
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
-      const tot = Number(m.total) || 0, pp = Number(m.porPagina) || 24;
-      if (!cheio && cons.pag < cons.pags && cons.pag * pp < tot && linhas.length) cons.msg = 'Consultando… página ' + cons.pag + ' · ' + cons.rows.length + ' encontrado(s).';
-      else { cons.carregando = false; cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (parei no limite de ' + cons.limite + ')' : '') + ' · ' + cons.total + ' anúncios vistos' + (tot > cons.total ? ' de ' + tot : '') + '.'; log('Consulta concluída: ' + cons.msg, 'info'); }
+      const ultima = Math.min(cons.pags, cons.totPags || cons.pags, cons.fim == null ? 1e9 : cons.fim);
+      const acabou = cheio || (cons.voo.size === 0 && cons.prox >= ultima);
+      if (!acabou) cons.msg = 'Consultando… ' + cons.feitas.size + ' de ' + ultima + ' página(s) · ' + cons.rows.length + ' encontrado(s).';
+      else {
+        cons.carregando = false; cons.voo.clear(); const tot = cons.totAnuncios || 0;
+        cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios (aumente "Páginas" para ver mais)' : '') + '.';
+        log('Consulta concluída: ' + cons.rows.length + ' encontrado(s), ' + cons.total + ' anúncio(s) vistos em ' + cons.feitas.size + ' página(s).', 'info');
+      }
       sujo = true; return;
+      }
     }
     // resultados da busca da tela
     if (pendConsulta && pendConsulta.tipo === 'busca' && Date.now() - pendConsulta.em < 8000) {
@@ -2747,7 +2760,7 @@ function definirCaptura(v) {
   function aoLimite() {
     S.limites++; limitesRec = limitesRec.filter((t) => Date.now() - t < 60000); limitesRec.push(Date.now());
     penalidade = Math.min(15000, penalidade + 2000); ultReq = Date.now();
-    if (cons.carregando && pendConsulta && pendConsulta.tipo === 'cons') { pendConsulta = null; cons.pag = Math.max(0, cons.pag - 1); }
+    if (cons.carregando && cons.voo && cons.voo.size) { cons.prox = Math.min(...cons.voo.keys()); cons.voo.clear(); if (cons.lote > 1) { cons.lote = Math.max(1, Math.floor(cons.lote / 2)); log('Consulta: o jogo pediu calma; passo a pedir ' + cons.lote + ' página(s) por vez.', 'info'); } }
     S.msg = 'O jogo avisou "Devagar aí". Aumentei o intervalo em ' + (penalidade / 1000) + ' s.'; log(S.msg, 'erro');
     if (limitesRec.length >= 6 && ativo) {
       // antes isso desligava a compra de vez, o que parecia "desligar sozinho". Agora pausa por 2 min e volta sozinha;
@@ -3002,15 +3015,22 @@ function definirCaptura(v) {
     pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
     if (ag.colSuja && Date.now() < ag.visAte && Date.now() - ag.ultCol > 3000) agEnviarColecao(false);
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
-    if (cons.carregando && !fila.length && pendConsulta && pendConsulta.tipo === 'cons' && Date.now() - pendConsulta.em > 10000) {
-      pendConsulta = null; cons.tent = (cons.tent || 0) + 1;
-      if (cons.tent <= 3) { cons.pag--; cons.msg = 'A página ' + (cons.pag + 1) + ' demorou; tentando de novo (' + cons.tent + '/3)…'; log('Consulta: sem resposta da página ' + (cons.pag + 1) + ', tentando de novo (' + cons.tent + '/3)', 'info'); }
-      else { cons.carregando = false; cons.msg = 'O jogo não respondeu à consulta (página ' + (cons.pag + 1) + '). Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); }
+    if (cons.carregando && cons.voo && cons.voo.size && [...cons.voo.values()].some((t) => Date.now() - t > 10000)) {
+      // alguma página não respondeu: refaz a partir da mais antiga que falta
+      const falta = Math.min(...cons.voo.keys()); cons.voo.clear(); cons.tent = (cons.tent || 0) + 1;
+      if (cons.tent <= 3) { cons.prox = falta; cons.msg = 'A página ' + (falta + 1) + ' demorou; tentando de novo (' + cons.tent + '/3)…'; log('Consulta: sem resposta da página ' + (falta + 1) + ', tentando de novo (' + cons.tent + '/3)', 'info'); }
+      else { cons.carregando = false; cons.msg = 'O jogo não respondeu à consulta (página ' + (falta + 1) + '). Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); }
       sujo = true;
     }
-    if (aberto && lider && cons.carregando && !fila.length && !pendConsulta && cons.pag < cons.pags && !aguardaPeso(cons.regra) && podeConsultar(true, true)) {
-      cons.pag++;
-      if (enviar(pedidoLista(Object.assign({}, cons.extra, { pagina: cons.pag - 1 })))) { marcarReq(); S.consultas++; pendConsulta = { tipo: 'cons', em: Date.now() }; } else cons.pag--;
+    const ultimaCons = cons.carregando ? Math.min(cons.pags, cons.totPags || cons.pags, cons.fim == null ? 1e9 : cons.fim) : 0;
+    if (aberto && lider && cons.carregando && !fila.length && cons.voo.size === 0 && cons.prox < ultimaCons && !aguardaPeso(cons.regra) && podeConsultar(true, true)) {
+      // a 1ª página vai sozinha (descobre o total); depois saem várias de uma vez (rajada), com uma folga curta entre elas
+      const qtd = cons.prox === 0 ? 1 : Math.max(1, Math.min(cons.lote, ultimaCons - cons.prox)); marcarReq();
+      for (let n = 0; n < qtd; n++) {
+        const pg = cons.prox++; if (cons.feitas.has(pg)) continue;
+        cons.voo.set(pg, Date.now() + n * 250); S.consultas++;
+        setTimeout(() => { if (cons.carregando && cons.voo.has(pg)) enviar(pedidoLista(Object.assign({}, cons.extra, { pagina: pg }))); }, n * 250);
+      }
     } else if (aberto && lider && fila.length && podeConsultar(true)) {
       const q = fila.shift();
       if (enviar(q)) { marcarReq(); S.consultas++; pendConsulta = { tipo: 'busca', em: Date.now() }; }
@@ -3139,7 +3159,7 @@ function definirCaptura(v) {
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r, extra.moeda));
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
-    cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 10))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
+    cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, prox: 0, voo: new Map(), feitas: new Set(), lote: Math.max(1, Math.min(10, Math.floor(num(o.lote) || 5))), totPags: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 30))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
     log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (lim0 < 1e15 ? ' até ' + fmtN(lim0) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
     sujo = true;
@@ -3182,7 +3202,7 @@ function definirCaptura(v) {
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
     else if (m.type === 'buscar') buscar(m);
     else if (m.type === 'consultar') consultar(m.filtros);
-    else if (m.type === 'consulta-cancelar') { if (cons.carregando) { cons.carregando = false; if (pendConsulta && pendConsulta.tipo === 'cons') pendConsulta = null; cons.msg = 'Consulta cancelada na página ' + Math.max(1, cons.pag) + ' (' + cons.rows.length + ' encontrado(s) até aqui).'; log('Consulta cancelada pela pessoa.'); sujo = true; } }
+    else if (m.type === 'consulta-cancelar') { if (cons.carregando) { cons.carregando = false; cons.voo.clear(); cons.msg = 'Consulta cancelada após ' + cons.feitas.size + ' página(s)' + ' (' + cons.rows.length + ' encontrado(s) até aqui).'; log('Consulta cancelada pela pessoa.'); sujo = true; } }
     else if (m.type === 'imed-ativo') { IMED.ativo = !!m.value; if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); log(IMED.ativo ? 'Compra Imediata LIGADA (até ' + IMED.limite + ' compra(s))' : 'Compra Imediata desligada', 'info'); sujo = true; }
     else if (m.type === 'manter') { if (m.regras !== undefined) cfg.manter.regras = !!m.regras; if (m.imed !== undefined) cfg.manter.imed = !!m.imed; salvar(); sujo = true; }
     else if (m.type === 'imed-limite') { if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); sujo = true; }
@@ -3740,6 +3760,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.4.6", "itens": ["Consulta bem mais rápida: as páginas do mercado saem em rajada (a 1ª sozinha, depois 5 de uma vez, configurável em \"Páginas por vez\"); se o jogo disser \"Devagar aí\" a rajada diminui sozinha e as páginas que faltam são refeitas. Novo campo \"Páginas a olhar\" (padrão 30; antes parava em 10 e deixava anúncios sem ver). A mensagem final diz quantos anúncios foram vistos. Grupo Fase/nota/evoluções com campos em linhas separadas."]},
      {"v": "2.4.5", "itens": ["Filtros reorganizados (regras, Consulta e Compra Imediata): grupos recolhíveis (Faixas, IV individual, Valor do stat, Peso do stat em %, Fase/nota potencial/evoluções) com contador de filtros ativos, campos menores e dois stats por linha. A opção Shiny do Peso stat foi removida (o shiny segue o anúncio)."]},
      {"v": "2.4.4", "itens": ["Consulta: páginas a cada 2,5 s (antes 4 s). Nota do Peso stat aceita 4.1 ou 4100 (milésimos). Quando nada passa, a mensagem mostra a maior nota vista na fase escolhida, para saber se o filtro está alto demais."]},
      {"v": "2.4.3", "itens": ["Peso stat: novo filtro por NOTA na fase escolhida (0 a 10, ex.: 4.1). Na última fase é a nota potencial da Calculadora (\"Potencial na evolução final\"); com \"ignorar Mega\" marcado usa só a evolução final sem Mega, e sem marcar considera também a Mega."]},
@@ -4625,9 +4646,9 @@ function definirCaptura(v) {
         const tituloEl = el('b', { className: 'rtit', textContent: titulo() });
         const mut = (t) => el('div', { className: 'mut', textContent: t });
         const faseGrid = el('div', { className: 'fg2' },
-          fld('Calcular o peso', pFase), fld('Stat que mais pesa (líder)', pLider),
+          fld('Calcular o peso', pFase), fld('Stat líder', pLider),
           el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, pMega, ' ' + PESO_TXT_MEGA),
-          el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evol. ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
+          el('div', { className: 'est4 um', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evoluções ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
           el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' }));
         const gk = (t, ...x) => grupoK(r.id + '|' + t, t, ...x);
         const corpo = el('div', { className: 'rcorpo' },
@@ -4664,7 +4685,7 @@ function definirCaptura(v) {
           if ($('csPLider')) $('csPLider').value = r.pesoLider || ''; if ($('csnPotMin')) $('csnPotMin').value = r.pesoNotaMin == null ? '' : r.pesoNotaMin; if ($('csnPotMax')) $('csnPotMax').value = r.pesoNotaMax == null ? '' : r.pesoNotaMax; if ($('csPFase')) $('csPFase').value = r.pesoFase || 'atual'; if ($('csPShiny')) $('csPShiny').value = r.pesoShiny || ''; if ($('csPEtMin')) $('csPEtMin').value = r.pesoEtMin == null ? '' : r.pesoEtMin; if ($('csPEtMax')) $('csPEtMax').value = r.pesoEtMax == null ? '' : r.pesoEtMax; if ($('csPMega')) $('csPMega').checked = !!r.pesoSemMega;
           set('cs_precoMin', pmn ? short(pmn) : '');
           csSig = '';
-          rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
+          rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, paginas: 30, lote: 5, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
         } });
         const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
           el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -4981,10 +5002,10 @@ function definirCaptura(v) {
           { const f = (rot, ctl) => el('div', { className: 'fld' }, el('label', {}, rot), ctl);
             const sel = el('select', { id: pre + 'PLider' }, el('option', { value: '', textContent: 'qualquer' }), ...IVK.map((k) => el('option', { value: k, textContent: ROT_IV[k] })));
             const num = (id, ph, mx, st) => el('input', { type: 'number', step: st, min: '0', max: mx, placeholder: ph, id: pre + id });
-            const linha2 = el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), num('nPotMin', 'mín', '10000', '0.01'), el('span', { textContent: '≤' }), num('nPotMax', 'máx', '10000', '0.01'), el('span', { textContent: 'Evol. ≥' }), num('PEtMin', 'mín', '9', '1'), el('span', { textContent: '≤' }), num('PEtMax', 'máx', '9', '1'));
+            const linha2 = el('div', { className: 'est4 um', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), num('nPotMin', 'mín', '10000', '0.01'), el('span', { textContent: '≤' }), num('nPotMax', 'máx', '10000', '0.01'), el('span', { textContent: 'Evoluções ≥' }), num('PEtMin', 'mín', '9', '1'), el('span', { textContent: '≤' }), num('PEtMax', 'máx', '9', '1'));
             $(pre + 'PesoO').append(
               f('Calcular o peso', el('select', { id: pre + 'PFase' }, ...PESO_FASES.map(([v, t]) => el('option', { value: v, textContent: t })))),
-              f('Stat que mais pesa (líder)', sel),
+              f('Stat líder', sel),
               el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, el('input', { type: 'checkbox', id: pre + 'PMega' }), ' ' + PESO_TXT_MEGA),
               linha2,
               el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' })); }
@@ -5047,7 +5068,7 @@ function definirCaptura(v) {
               const pct = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (v('cspm_' + k) != null && v('cspm_' + k) > 100) || (v('cspx_' + k) != null && v('cspx_' + k) > 100));
               if (pct.length) { csAviso('O peso em % vai de 0 a 100 (' + pct.map((k) => ROT_IV[k]).join(', ') + ' passou). Se você quer o número da Calculadora (ex.: 285), use o campo "Valor do stat" logo abaixo.'); return; }
               if (ruim.length) { csAviso('IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'); return; } }
-            rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
+            rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, paginas: Number($('csPag').value) || 30, lote: Number($('csLote').value) || 5, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
           });
         }
         const c = rp && rp.cons; if (!c) return;
@@ -5827,7 +5848,11 @@ function definirCaptura(v) {
                 <div class="fld"><label for="csOutl">Outland</label><select id="csOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
                 <div class="fld"><label for="csOrdem">Ordenar por</label><select id="csOrdem"><option value="baratos">Menor preço</option><option value="recentes">Adicionados recentemente</option><option value="caros">Maior preço</option></select></div>
                 </div>
-                <div class="fld"><label for="csLim">Quantidade máxima de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
+                <div class="fg2">
+                  <div class="fld"><label for="csLim">Máx. de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
+                  <div class="fld"><label for="csPag" title="Quantas páginas do mercado olhar (cada uma traz até ~72 anúncios)">Páginas a olhar (máx.)</label><input id="csPag" type="number" min="1" max="40" step="1" value="30"></div>
+                  <div class="fld"><label for="csLote" title="Quantas páginas pedir ao mesmo tempo. Se o jogo reclamar, a extensão diminui sozinha.">Páginas por vez</label><input id="csLote" type="number" min="1" max="10" step="1" value="5"></div>
+                </div>
                 <div class="fld"><label><input id="csShiny" type="checkbox"> ✨ só shiny</label> <label><input id="csMega" type="checkbox"> <span data-ti="mega"></span> só mega evolução</label> <label><input id="csLend" type="checkbox"> <span data-ti="lend"></span> só lendários</label> <label><input id="csZ" type="checkbox"> <b class="bdgz">TM</b> possui Z-Move</label> <label><input id="csAoe" type="checkbox"> <b class="bdga">AoE</b> possui TM AoE</label></div>
                 <div class="est4" id="csEst" data-um="1"></div>
                 <div class="est4" id="csIv"></div>
