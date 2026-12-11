@@ -1,3 +1,6 @@
+## 2.4.4
+- Consulta: páginas a cada 2,5 s (antes 4 s). Nota do Peso stat aceita 4.1 ou 4100 (milésimos). Quando nada passa, a mensagem mostra a maior nota vista na fase escolhida, para saber se o filtro está alto demais.
+
 ## 2.4.3
 - Peso stat: novo filtro por NOTA na fase escolhida (0 a 10, ex.: 4.1). Na última fase é a nota potencial da Calculadora ("Potencial na evolução final"); com "ignorar Mega" marcado usa só a evolução final sem Mega, e sem marcar considera também a Mega.
 

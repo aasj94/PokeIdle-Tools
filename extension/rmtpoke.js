@@ -27,6 +27,7 @@
   const BUS = window.__PM_BUS;
   const getWs = () => (BUS && BUS.ws ? BUS.ws() : null);
 
+  const INTERVALO_CONSULTA = 2.5;     // s entre páginas da Consulta/Compra Imediata feita pela pessoa (se o jogo reclamar, a penalidade automática aumenta)
   const INTERVALO_MIN = 4;            // s entre consultas (o jogo recusa pedidos muito seguidos)
   const COOLDOWN_ANUNCIO = 20000;     // não pede o mesmo anúncio de novo antes disso
   const CONFIRMA_MS = 14000;          // espera pela confirmação da compra
@@ -37,6 +38,7 @@
   // ---------- configuração ----------
   const PADRAO = { manter: { regras: false, regrasAtivo: false, imed: false, imedAtivo: false, imedLimite: 5 }, intervaloS: 5, antecipaMs: 0, regras: [], renova: [], renAtivo: false, renTotal: 0, limpaFav: { ativo: false, intervaloMin: 30, permanece: true }, agenda: { ativo: false, dias: 7, renovarAoPostar: true, permanece: true, fila: [] }, apoiar: { ativo: false, permanece: true, nicks: [], intervaloMin: 2, paginas: 15, feitos: [] }, simular: false };
   let cfg = JSON.parse(JSON.stringify(PADRAO));
+  const notaPeso = (v) => { const n = num(v); return n == null ? null : (n > 10 ? n / 1000 : n); }; // aceita 4.1 ou 4100 (milésimos, como o campo Nota do servidor)
   const num = (v) => (v === null || v === '' || v === undefined || !isFinite(Number(v)) ? null : Number(v));
   function normRegra(r) {
     r = r || {};
@@ -55,7 +57,7 @@
       pesoMax: { hp: num(r.pesoMax && r.pesoMax.hp), atk: num(r.pesoMax && r.pesoMax.atk), def: num(r.pesoMax && r.pesoMax.def), spAtk: num(r.pesoMax && r.pesoMax.spAtk), spDef: num(r.pesoMax && r.pesoMax.spDef), speed: num(r.pesoMax && r.pesoMax.speed) },
       pesoValMin: { hp: num(r.pesoValMin && r.pesoValMin.hp), atk: num(r.pesoValMin && r.pesoValMin.atk), def: num(r.pesoValMin && r.pesoValMin.def), spAtk: num(r.pesoValMin && r.pesoValMin.spAtk), spDef: num(r.pesoValMin && r.pesoValMin.spDef), speed: num(r.pesoValMin && r.pesoValMin.speed) },
       pesoValMax: { hp: num(r.pesoValMax && r.pesoValMax.hp), atk: num(r.pesoValMax && r.pesoValMax.atk), def: num(r.pesoValMax && r.pesoValMax.def), spAtk: num(r.pesoValMax && r.pesoValMax.spAtk), spDef: num(r.pesoValMax && r.pesoValMax.spDef), speed: num(r.pesoValMax && r.pesoValMax.speed) },
-      pesoLider: ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].includes(r.pesoLider) ? r.pesoLider : '', pesoFase: ['atual', 'final', 'qualquer'].includes(r.pesoFase) ? r.pesoFase : (r.pesoEvo ? 'final' : 'atual'), pesoShiny: r.pesoShiny === 'com' || r.pesoShiny === 'sem' ? r.pesoShiny : '', pesoSemMega: !!r.pesoSemMega, pesoNotaMin: num(r.pesoNotaMin), pesoNotaMax: num(r.pesoNotaMax), pesoEtMin: num(r.pesoEtMin), pesoEtMax: num(r.pesoEtMax),
+      pesoLider: ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].includes(r.pesoLider) ? r.pesoLider : '', pesoFase: ['atual', 'final', 'qualquer'].includes(r.pesoFase) ? r.pesoFase : (r.pesoEvo ? 'final' : 'atual'), pesoShiny: r.pesoShiny === 'com' || r.pesoShiny === 'sem' ? r.pesoShiny : '', pesoSemMega: !!r.pesoSemMega, pesoNotaMin: notaPeso(r.pesoNotaMin), pesoNotaMax: notaPeso(r.pesoNotaMax), pesoEtMin: num(r.pesoEtMin), pesoEtMax: num(r.pesoEtMax),
       precoMin: Math.max(0, Math.floor(num(r.precoMin) || 0)), precoMinOrb: Math.max(0, Math.floor(num(r.precoMinOrb) || 0)),
       shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe,
       usaGold: r.usaGold !== false, usaOrb: !!r.usaOrb,
@@ -292,6 +294,7 @@
         const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
         const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; const vn = r.pesoValMin && r.pesoValMin[k], vx = r.pesoValMax && r.pesoValMax[k]; return ((mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx)) && ((vn == null && vx == null) || faixa(e.val[k], vn == null ? null : vn, vx == null ? null : vx)); }) && (!r.pesoLider || e.lider === r.pesoLider) && ((r.pesoNotaMin == null && r.pesoNotaMax == null) || (e.nota != null && faixa(e.nota, r.pesoNotaMin, r.pesoNotaMax)));
         const ok = cand.find((i) => passa(w.est[i]));
+        if (w && cons.regra === r && cons.carregando) { const nm = Math.max(...cand.map((i) => w.est[i].nota || 0)); if (nm > (cons.notaMelhor || 0)) cons.notaMelhor = nm; }
         testes.push(ok != null);
         if (w) a.pesoIdx = ok != null ? ok : cand[0];
       }
@@ -313,12 +316,12 @@
       return true;
     } catch (e) { return false; }
   }
-  function podeConsultar(usuario) {
+  function podeConsultar(usuario, paginando) {
     if (Date.now() < pausaRl) return false; // pausa de segurança após vários "Devagar aí"
     const e = eng();
     if (usuario) { // busca pedida na tela: respeita só o meu intervalo e uma folga curta após o motor de itens
       const agoraMs = Date.now();
-      return agoraMs - ultReq >= INTERVALO_MIN * 1000 + penalidade && agoraMs - (e ? e.lastReq || 0 : 0) >= 1200;
+      return agoraMs - ultReq >= (paginando ? INTERVALO_CONSULTA : INTERVALO_MIN) * 1000 + penalidade && agoraMs - (e ? e.lastReq || 0 : 0) >= 1200;
     }
     const base = Math.max(INTERVALO_MIN, cfg.intervaloS) * 1000;
     // o ritmo das regras conta só os MEUS pedidos (antes contava também os do motor de compra de itens, que pedem a cada poucos
@@ -450,7 +453,7 @@
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
       const tot = Number(m.total) || 0, pp = Number(m.porPagina) || 24;
       if (!cheio && cons.pag < cons.pags && cons.pag * pp < tot && linhas.length) cons.msg = 'Consultando… página ' + cons.pag + ' · ' + cons.rows.length + ' encontrado(s).';
-      else { cons.carregando = false; cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').') : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (parei no limite de ' + cons.limite + ')' : '') + ' · ' + cons.total + ' anúncios vistos' + (tot > cons.total ? ' de ' + tot : '') + '.'; log('Consulta concluída: ' + cons.msg, 'info'); }
+      else { cons.carregando = false; cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (parei no limite de ' + cons.limite + ')' : '') + ' · ' + cons.total + ' anúncios vistos' + (tot > cons.total ? ' de ' + tot : '') + '.'; log('Consulta concluída: ' + cons.msg, 'info'); }
       sujo = true; return;
     }
     // resultados da busca da tela
@@ -803,7 +806,7 @@
       else { cons.carregando = false; cons.msg = 'O jogo não respondeu à consulta (página ' + (cons.pag + 1) + '). Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); }
       sujo = true;
     }
-    if (aberto && lider && cons.carregando && !fila.length && !pendConsulta && cons.pag < cons.pags && !aguardaPeso(cons.regra) && podeConsultar(true)) {
+    if (aberto && lider && cons.carregando && !fila.length && !pendConsulta && cons.pag < cons.pags && !aguardaPeso(cons.regra) && podeConsultar(true, true)) {
       cons.pag++;
       if (enviar(pedidoLista(Object.assign({}, cons.extra, { pagina: cons.pag - 1 })))) { marcarReq(); S.consultas++; pendConsulta = { tipo: 'cons', em: Date.now() }; } else cons.pag--;
     } else if (aberto && lider && fila.length && podeConsultar(true)) {
