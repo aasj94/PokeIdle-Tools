@@ -51,6 +51,9 @@
       ivs: { hp: num(r.ivs && r.ivs.hp), atk: num(r.ivs && r.ivs.atk), def: num(r.ivs && r.ivs.def), spAtk: num(r.ivs && r.ivs.spAtk), spDef: num(r.ivs && r.ivs.spDef), speed: num(r.ivs && r.ivs.speed) },
       pMax: num(r.pMax), ivMax: num(r.ivMax), qMax: num(r.qMax), nMax: num(r.nMax), bstMin: num(r.bstMin), bstMax: num(r.bstMax),
       ivsMax: { hp: num(r.ivsMax && r.ivsMax.hp), atk: num(r.ivsMax && r.ivsMax.atk), def: num(r.ivsMax && r.ivsMax.def), spAtk: num(r.ivsMax && r.ivsMax.spAtk), spDef: num(r.ivsMax && r.ivsMax.spDef), speed: num(r.ivsMax && r.ivsMax.speed) },
+      pesoMin: { hp: num(r.pesoMin && r.pesoMin.hp), atk: num(r.pesoMin && r.pesoMin.atk), def: num(r.pesoMin && r.pesoMin.def), spAtk: num(r.pesoMin && r.pesoMin.spAtk), spDef: num(r.pesoMin && r.pesoMin.spDef), speed: num(r.pesoMin && r.pesoMin.speed) },
+      pesoMax: { hp: num(r.pesoMax && r.pesoMax.hp), atk: num(r.pesoMax && r.pesoMax.atk), def: num(r.pesoMax && r.pesoMax.def), spAtk: num(r.pesoMax && r.pesoMax.spAtk), spDef: num(r.pesoMax && r.pesoMax.spDef), speed: num(r.pesoMax && r.pesoMax.speed) },
+      pesoLider: ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].includes(r.pesoLider) ? r.pesoLider : '', pesoFase: ['atual', 'final', 'qualquer'].includes(r.pesoFase) ? r.pesoFase : (r.pesoEvo ? 'final' : 'atual'), pesoShiny: r.pesoShiny === 'com' || r.pesoShiny === 'sem' ? r.pesoShiny : '', pesoSemMega: !!r.pesoSemMega, pesoEtMin: num(r.pesoEtMin), pesoEtMax: num(r.pesoEtMax),
       precoMin: Math.max(0, Math.floor(num(r.precoMin) || 0)), precoMinOrb: Math.max(0, Math.floor(num(r.precoMinOrb) || 0)),
       shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe,
       usaGold: r.usaGold !== false, usaOrb: !!r.usaOrb,
@@ -109,6 +112,7 @@
     return o;
   }
   try { const c = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (c) cfg = normCfg(c); } catch (e) { /* ignora */ }
+  const precarregaPeso = () => { try { if (cfg.regras.some((x) => x.ativo && temPeso(x))) PESO.carregar(); } catch (e) { /* ignora */ } };
   // grava a configuração no máximo uma vez a cada 300 ms (antes, cada clique/edição serializava tudo na hora) e ao fechar a página
   let salvarT = 0;
   const salvarAgora = () => { if (salvarT) { clearTimeout(salvarT); salvarT = 0; } try { localStorage.setItem(CHAVE, JSON.stringify(cfg)); } catch (e) { /* ignora */ } };
@@ -154,13 +158,16 @@
 
   function ln(l) {
     const f = l.ficha || {};
-    return {
+    const o = {
       id: l.id, pokemonId: l.pokemonId, nome: f.nome || '?', level: f.level || 0, shiny: !!f.shiny, speciesId: f.speciesId || 0,
       vendedor: l.vendedor || '', preco: Number(l.preco) || 0, moeda: l.moeda || 'gold', estado: l.estado || '', mega: f.mega == null && f.isMega == null ? null : !!(f.mega || f.isMega), lendario: f.lendario == null && f.legendary == null && f.isLendario == null ? null : !!(f.lendario || f.legendary || f.isLendario),
       compravelEm: Number(l.compravelEm) || 0, expiraEm: Number(l.expiraEm) || 0, criadoEm: Number(l.criadoEm) || 0,
       ivs: { hp: Number(f.ivs && f.ivs.hp), atk: Number(f.ivs && f.ivs.atk), def: Number(f.ivs && f.ivs.def), spAtk: Number(f.ivs && f.ivs.spAtk), spDef: Number(f.ivs && f.ivs.spDef), speed: Number(f.ivs && f.ivs.speed) },
-      p: Number(f.potencia) || 0, iv: Number(f.ivTotal) || 0, q: milesimos(f.quality), n: milesimos(f.nota)
+      p: Number(f.potencia) || 0, iv: Number(f.ivTotal) || 0, q: milesimos(f.quality), n: milesimos(f.nota),
+      zmove: f.tmElemental == null ? null : !!f.tmElemental, tmAoe: f.tmAoe == null ? null : !!f.tmAoe
     };
+    Object.defineProperty(o, '_f', { value: f, enumerable: false }); // ficha original, para o cálculo do peso (não vai para a tela)
+    return o;
   }
 
   const ordemOk = (v) => (v === 'baratos' || v === 'caros' ? v : 'recentes');
@@ -168,7 +175,85 @@
 
   // ---------- regras ----------
   const IVS = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'];
-  const temFiltro = (r) => IVS.some((k) => (r.ivs && r.ivs[k] != null) || (r.ivsMax && r.ivsMax[k] != null)) || r.p != null || r.iv != null || r.q != null || r.n != null || r.pMax != null || r.ivMax != null || r.qMax != null || r.nMax != null || r.bstMin != null || r.bstMax != null || r.precoMin > 0 || r.precoMinOrb > 0 || r.nivMin != null || r.nivMax != null || !!r.especie || r.shiny || r.mega || r.lendario || r.zmove || r.tmAoe;
+  // <PESO>
+  // "Peso stat": fatia de cada stat na "soma de nascimento" do Pokémon (a mesma conta da Calculadora do jogo). O anúncio não traz isso e o servidor
+  // não filtra por isso: a extensão calcula aqui, usando o próprio código (/shared/*.mjs) e o catálogo de espécies (/assets/creatures*.json) do jogo,
+  // então o resultado é idêntico ao da Calculadora e acompanha as atualizações do jogo. Se o carregamento falhar, a regra com peso não compra (e avisa no registro).
+  const PESO = (() => {
+    const st = { estado: 'novo', erro: '', M: null, formas: new Map(), memo: new Map() };
+    const carregador = () => {
+      const O = location.origin;
+      const imp = (n) => import(O + '/shared/' + n + '.mjs');
+      const get = (u) => fetch(O + '/assets/' + u + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      return Promise.all([imp('nota-pokemon'), imp('potencial-nota'), imp('megas'), imp('refino-stats'), imp('linhagem-nota'), get('creatures'), get('creatures-novos'), get('creatures-outland-novos'), get('creatures-formas')]).then(([nota, pot, megas, ref, lin, a, b, c, d]) => {
+        if (!a || !Array.isArray(a.creatures)) throw new Error('catálogo de espécies indisponível');
+        const lista = [];
+        for (const j of [a, b, c, d]) if (j && Array.isArray(j.creatures)) for (const x of j.creatures) lista.push(Object.assign({}, x));
+        const mapa = new Map(); for (const x of lista) mapa.set(x.pokeId, x);
+        for (const e of megas.criarEspeciesMega(lista)) { lista.push(e); mapa.set(e.pokeId, e); }
+        lin.anotarLinhagemDaNota(lista, (id) => mapa.get(id), megas.elosMegaDaNota(lista));
+        return { nota, pot, megas, ref, mapa };
+      });
+    };
+    function carregar() {
+      if (st.estado !== 'novo') return;
+      st.estado = 'carregando';
+      Promise.resolve().then(() => (window.__ateforpPesoCarregador || carregador)()).then((m) => { st.M = m; st.estado = 'ok'; }).catch((e) => { st.estado = 'erro'; st.erro = String((e && e.message) || e).slice(0, 120); });
+    }
+    // linha evolutiva do Pokémon: antecessores, a espécie atual e os descendentes (seguindo evolvesToId), mais formas finais ramificadas e Megas
+    function linha(sid, semMega) {
+      const k = sid + (semMega ? 's' : ''); let r = st.formas.get(k); if (r) return r;
+      const { mapa, pot, megas } = st.M; const cur = mapa.get(sid);
+      r = null;
+      if (cur) {
+        if (!st.pais) { st.pais = new Map(); for (const x of mapa.values()) if (x.evolvesToId && !st.pais.has(x.evolvesToId) && !megas.isMegaPokeId(x.pokeId)) st.pais.set(x.evolvesToId, x); }
+        const antes = []; for (let x = st.pais.get(sid), n = 0; x && n < 6; x = st.pais.get(x.pokeId), n++) antes.unshift(x);
+        const depois = []; for (let x = mapa.get(cur.evolvesToId), n = 0; x && n < 6; x = mapa.get(x.evolvesToId), n++) depois.push(x);
+        let fin = []; try { fin = pot.formasFinaisDaEspecie(cur, (id) => mapa.get(id)) || []; } catch (e) { fin = []; }
+        const temMega = fin.some((x) => megas.isMegaPokeId(x.pokeId));
+        if (semMega) fin = fin.filter((x) => !megas.isMegaPokeId(x.pokeId));
+        if (!fin.length) fin = depois.length ? [depois[depois.length - 1]] : [cur];
+        const estagios = antes.concat([cur], depois); const ia = antes.length;
+        for (const x of fin) if (!estagios.includes(x)) estagios.push(x);
+        r = { estagios, ia, fin: fin.map((x) => estagios.indexOf(x)), etapas: Math.max(depois.length, fin.some((x) => x !== cur && !megas.isMegaPokeId(x.pokeId)) ? 1 : 0) + (temMega && !semMega ? 1 : 0) };
+      }
+      st.formas.set(k, r || { vazio: true }); return r || { vazio: true };
+    }
+    // f = "ficha" do anúncio; o = { semMega: ignorar Mega, shiny: '' (como está) | 'com' | 'sem' }. Calcula o peso em cada fase da linha evolutiva.
+    function calcular(f, o) {
+      if (st.estado !== 'ok' || !f) return null;
+      const mk = (f.id != null ? f.id : '') + ':' + (o.semMega ? 1 : 0) + (o.shiny || '');
+      if (f.id != null && st.memo.has(mk)) return st.memo.get(mk);
+      let res = null;
+      try {
+        const { nota, ref, megas } = st.M; const L = linha(Number(f.speciesId), !!o.semMega);
+        if (!L.vazio) {
+          const g = o.shiny ? Object.assign({}, f, { shiny: o.shiny === 'com' }) : f;
+          const est = L.estagios.map((x) => {
+            const n = nota.notaDePokemon(g, x);
+            const fat = nota.fatiasNascimentoPorStat({ ivs: g.ivs, qualidade: Number(g.quality) || 1, potencia: g.potencia, shiny: !!g.shiny, bases: ref.basesComRefino(x, g.refino) });
+            const pct = {}; for (const y of fat) pct[y.key] = Math.round(y.pct * 1000) / 10;
+            return { forma: x.name, mega: !!megas.isMegaPokeId(x.pokeId), nota: n, pct, lider: fat[0].key };
+          });
+          let fi = L.fin[0]; for (const i of L.fin) if (est[i].nota != null && (est[fi].nota == null || est[i].nota > est[fi].nota)) fi = i;
+          const qual = []; for (let i = L.ia; i < est.length; i++) qual.push(i);
+          res = { est, atual: L.ia, final: fi, qualquer: qual, etapas: L.etapas };
+        }
+      } catch (e) { res = null; }
+      if (f.id != null) { if (st.memo.size > 3000) st.memo.clear(); st.memo.set(mk, res); }
+      return res;
+    }
+    return { carregar, calcular, estado: () => st.estado, erro: () => st.erro };
+  })();
+  // </PESO>
+  const temPeso = (r) => !!(r.pesoLider || r.pesoEtMin != null || r.pesoEtMax != null || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null)));
+  // consulta/regra com peso espera o carregamento dos dados do jogo (se falhar, segue: nada com peso passa e o registro avisa)
+  const aguardaPeso = (r) => { if (!r || !temPeso(r)) return false; const e = PESO.estado(); if (e === 'novo') PESO.carregar(); return e === 'novo' || e === 'carregando'; };
+  precarregaPeso();
+  const temFiltro = (r) => temPeso(r) || IVS.some((k) => (r.ivs && r.ivs[k] != null) || (r.ivsMax && r.ivsMax[k] != null)) || r.p != null || r.iv != null || r.q != null || r.n != null || r.pMax != null || r.ivMax != null || r.qMax != null || r.nMax != null || r.bstMin != null || r.bstMax != null || r.precoMin > 0 || r.precoMinOrb > 0 || r.nivMin != null || r.nivMax != null || !!r.especie || r.shiny || r.mega || r.lendario || r.zmove || r.tmAoe;
+  const ROT_STAT = { hp: 'HP', atk: 'ATK', def: 'DEF', spAtk: 'SP.ATK', spDef: 'SP.DEF', speed: 'SPD' };
+  let ultAvisoPeso = 0;
+  function avisoPeso() { if (Date.now() - ultAvisoPeso < 60000) return; ultAvisoPeso = Date.now(); const e = PESO.estado(); log(e === 'erro' ? 'Peso stat indisponível (' + PESO.erro() + '): regras com peso não compram até carregar' : 'Peso stat: carregando os dados do jogo…', e === 'erro' ? 'warn' : 'info'); }
   const precoMinDe = (r, moeda) => (moeda === 'orb' ? r.precoMinOrb : r.precoMin) || 0;
   // moedas da regra: coins ('gold') e/ou gemas ('orb'), cada uma com o seu preço máximo; nenhuma é obrigatória
   const moedasDe = (r) => { const m = []; if (r.usaGold && r.precoMax > 0) m.push('gold'); if (r.usaOrb && r.precoMaxOrb > 0) m.push('orb'); return m; };
@@ -179,6 +264,8 @@
     const lim = limiteDe(r, a.moeda);
     if ((a.moeda !== 'gold' && a.moeda !== 'orb') || !(lim > 0) || a.preco <= 0 || a.preco > lim) return false;
     if (precoMinDe(r, a.moeda) > 0 && a.preco < precoMinDe(r, a.moeda)) return false;
+    if (r.zmove && a.zmove === false) return false;
+    if (r.tmAoe && a.tmAoe === false) return false;
     if (r.especie && nomeNorm(a.nome).indexOf(nomeNorm(r.especie)) === -1) return false;
     if (r.shiny && !a.shiny) return false;
     if (r.mega && a.mega === false) return false; // o servidor já filtra (soMega); se a ficha disser que não é, descarto
@@ -194,6 +281,20 @@
     if (r.q != null || r.qMax != null) testes.push(faixa(a.q, r.q, r.qMax));
     if (r.n != null || r.nMax != null) testes.push(faixa(a.n, r.n, r.nMax));
     for (const k of IVS) { const mn = r.ivs && r.ivs[k], mx = r.ivsMax && r.ivsMax[k]; if (mn != null || mx != null) testes.push(faixa(a.ivs ? a.ivs[k] : NaN, mn == null ? null : mn, mx == null ? null : mx)); }
+    if (temPeso(r)) {
+      let w = null;
+      if (PESO.estado() === 'ok') w = PESO.calcular(a._f, { semMega: r.pesoSemMega, shiny: r.pesoShiny });
+      else { PESO.carregar(); avisoPeso(); }
+      if (r.pesoEtMin != null || r.pesoEtMax != null) testes.push(!!w && faixa(w.etapas, r.pesoEtMin, r.pesoEtMax));
+      if (r.pesoLider || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null))) {
+        const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
+        const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; return (mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx); }) && (!r.pesoLider || e.lider === r.pesoLider);
+        const ok = cand.find((i) => passa(w.est[i]));
+        testes.push(ok != null);
+        if (w) a.pesoIdx = ok != null ? ok : cand[0];
+      }
+      if (w) a.pesoTxt = 'peso por fase: ' + w.est.map((e, i) => e.forma + ' ' + ROT_STAT[e.lider] + ' ' + e.pct[e.lider] + '%' + (i === a.pesoIdx ? '*' : '')).join(' → ') + (w.etapas ? ' | ' + w.etapas + ' evolução(ões) restante(s)' : '');
+    }
     if (!testes.length) return true;
     return r.modo === 'ou' ? testes.some(Boolean) : testes.every(Boolean);
   }
@@ -676,7 +777,9 @@
     const regras = cfg.regras.filter(regraValida);
     if (!regras.length) return false;
     const pares = []; for (const x of regras) for (const m of moedasDe(x)) pares.push([x, m]); // cada regra consulta cada moeda marcada
-    const [r, moeda] = pares[rotor % pares.length]; rotor++;
+    const [r, moeda] = pares[rotor % pares.length];
+    if (aguardaPeso(r)) return false;
+    rotor++;
     const extra = { precoMax: String(limiteDe(r, moeda)), moeda };
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r, moeda));
@@ -698,7 +801,7 @@
       else { cons.carregando = false; cons.msg = 'O jogo não respondeu à consulta (página ' + (cons.pag + 1) + '). Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); }
       sujo = true;
     }
-    if (aberto && lider && cons.carregando && !fila.length && !pendConsulta && cons.pag < cons.pags && podeConsultar(true)) {
+    if (aberto && lider && cons.carregando && !fila.length && !pendConsulta && cons.pag < cons.pags && !aguardaPeso(cons.regra) && podeConsultar(true)) {
       cons.pag++;
       if (enviar(pedidoLista(Object.assign({}, cons.extra, { pagina: cons.pag - 1 })))) { marcarReq(); S.consultas++; pendConsulta = { tipo: 'cons', em: Date.now() }; } else cons.pag--;
     } else if (aberto && lider && fila.length && podeConsultar(true)) {
@@ -822,6 +925,7 @@
     const orb = o.moeda === 'orb', lim0 = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15;
     // a conferência (casa) lê o limite da moeda da consulta: sem isso toda linha em gemas era descartada
     const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim0, precoMaxOrb: orb ? lim0 : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
+    if (temPeso(r)) PESO.carregar();
     const extra = { moeda: orb ? 'orb' : 'gold' };
     if (r.especie) extra.busca = r.especie;
     if (lim0 < 1e15) extra.precoMax = String(lim0);
@@ -843,6 +947,7 @@
     // mesmos filtros das regras e da consulta (P, IV, Q, N, nível, IVs, shiny, mega, lendário); a conferência final é o casa()
     const lim = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15, orb = busca.moeda === 'orb';
     const rg = normRegra(Object.assign({}, o, { id: 'imed', especie: o.nome || '', ativo: true, modo: 'e', outland: busca.outland, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim, precoMaxOrb: orb ? lim : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
+    if (temPeso(rg)) PESO.carregar();
     busca.regra = rg;
     const pags = Math.max(1, Math.min(4, Math.floor(num(o.paginas) || 2)));
     for (let p = 0; p < pags; p++) {
@@ -864,7 +969,7 @@
     else if (m.type === 'ativo') {
       ativo = !!m.value; S.msg = ativo ? 'Ligado.' : 'Desligado.'; log(ativo ? 'Compra automática de Pokémon LIGADA (' + cfg.regras.filter(regraValida).length + ' regra(s) válida(s))' : 'Compra automática de Pokémon desligada', 'info'); if (ativo) ultReq = 0; sujo = true;
     } else if (m.type === 'cfg') {
-      { const mtv = cfg.manter, rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); cfg.manter = mtv; cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
+      { const mtv = cfg.manter, rv = cfg.renova, sm = cfg.simular, ra = cfg.renAtivo, ap = cfg.apoiar, lfc = cfg.limpaFav, rt = cfg.renTotal, ag = cfg.agenda; cfg = normCfg(m.cfg); precarregaPeso(); cfg.manter = mtv; cfg.renAtivo = ra; cfg.apoiar = ap; cfg.limpaFav = lfc; cfg.renTotal = rt; cfg.agenda = ag; if (!m.cfg || !Array.isArray(m.cfg.renova)) cfg.renova = rv; if (!m.cfg || m.cfg.simular === undefined) cfg.simular = sm; for (const r of cfg.renova) { const o = (rv || []).find((x) => x.id === r.id); if (o) { r.renovacoes = o.renovacoes; r.ultima = o.ultima; } } }
       // preserva a contagem de comprados que a tela não conhece
       salvar(); sujo = true;
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }

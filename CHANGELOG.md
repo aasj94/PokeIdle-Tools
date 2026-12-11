@@ -1,3 +1,6 @@
+## 2.4.0
+- Novo filtro de compra "Peso stat" (regras, Consulta e Compra Imediata): peso de cada stat na nota, como na Calculadora do jogo. Mínimo/máximo em % por stat, stat líder, escolha da fase (atual, última fase ou qualquer fase), calcular com/sem shiny, ignorar Mega (calcula no Charizard e não na Mega) e filtro por nº de evoluções restantes. A linha mostra a progressão por fase. O servidor não devolve esse dado: a extensão calcula usando o próprio código do jogo; combine com Nota/IV/Potência para filtrar no servidor.
+
 ## 2.3.99
 - Memória: limites e limpeza nas listas internas que podiam crescer sem teto (fila de respostas do mercado, tentativas de compra, cooldown). Para conferir o consumo, rode __ateforpRmtPokeDbg.mem() no console da aba do jogo.
 
