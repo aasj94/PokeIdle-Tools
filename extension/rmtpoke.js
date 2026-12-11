@@ -147,7 +147,7 @@
   const simVistos = new Set();
   const tentado = new Map();          // id do anúncio -> quando foi pedido
   let busca = { rows: [], em: 0, carregando: false, total: 0, msg: '' };
-  let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null, voo: new Map(), feitas: new Set(), prox: 0, lote: 5 };
+  let cons = { rows: [], carregando: false, total: 0, msg: '', em: 0, regra: null, pag: 0, pags: 0, extra: null, voo: new Map(), feitas: new Set(), refaz: [], tentP: {}, perdidas: 0, prox: 0, lote: 5 };
   let fila = [];                      // consultas pendentes da busca da tela
   let rotor = 0;
   let ultReq = 0, penalidade = 0, limitesRec = [], pausaRl = 0, pausasRl = [];
@@ -459,14 +459,10 @@
       }
       if (cons.extra.ordem === 'caros') cons.rows.sort((x, y) => y.preco - x.preco); else if (cons.extra.ordem === 'baratos') cons.rows.sort((x, y) => x.preco - y.preco);
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
-      const ultima = Math.min(cons.pags, cons.totPags || cons.pags, cons.fim == null ? 1e9 : cons.fim);
-      const acabou = cheio || (cons.voo.size === 0 && cons.prox >= ultima);
+      const ultima = Math.min(cons.pags, cons.totPags || 1, cons.fim == null ? 1e9 : cons.fim);
+      const acabou = cheio || (cons.voo.size === 0 && !cons.refaz.length && cons.prox >= ultima);
       if (!acabou) cons.msg = 'Consultando… ' + cons.feitas.size + ' de ' + ultima + ' página(s) · ' + cons.rows.length + ' encontrado(s).';
-      else {
-        cons.carregando = false; cons.voo.clear(); const tot = cons.totAnuncios || 0;
-        cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios (aumente "Páginas" para ver mais)' : '') + '.';
-        log('Consulta concluída: ' + cons.rows.length + ' encontrado(s), ' + cons.total + ' anúncio(s) vistos em ' + cons.feitas.size + ' página(s).', 'info');
-      }
+      else fimConsulta(cheio);
       sujo = true; return;
       }
     }
@@ -559,7 +555,7 @@
   function aoLimite() {
     S.limites++; limitesRec = limitesRec.filter((t) => Date.now() - t < 60000); limitesRec.push(Date.now());
     penalidade = Math.min(15000, penalidade + 2000); ultReq = Date.now();
-    if (cons.carregando && cons.voo && cons.voo.size) { cons.prox = Math.min(...cons.voo.keys()); cons.voo.clear(); if (cons.lote > 1) { cons.lote = Math.max(1, Math.floor(cons.lote / 2)); log('Consulta: o jogo pediu calma; passo a pedir ' + cons.lote + ' página(s) por vez.', 'info'); } }
+    if (cons.carregando && cons.voo && cons.voo.size) { cons.refaz.push(...cons.voo.keys()); cons.voo.clear(); if (cons.lote > 1) { cons.lote = Math.max(1, Math.floor(cons.lote / 2)); log('Consulta: o jogo pediu calma; passo a pedir ' + cons.lote + ' página(s) por vez.', 'info'); } }
     S.msg = 'O jogo avisou "Devagar aí". Aumentei o intervalo em ' + (penalidade / 1000) + ' s.'; log(S.msg, 'erro');
     if (limitesRec.length >= 6 && ativo) {
       // antes isso desligava a compra de vez, o que parecia "desligar sozinho". Agora pausa por 2 min e volta sozinha;
@@ -814,22 +810,30 @@
     pump(); renTick(); if (aberto && lider) { apFavoritar(); lfTick(); } agTick();
     if (ag.colSuja && Date.now() < ag.visAte && Date.now() - ag.ultCol > 3000) agEnviarColecao(false);
     if (busca.carregando && !fila.length && (!pendConsulta || pendConsulta.tipo !== 'busca' || Date.now() - pendConsulta.em > 10000)) { busca.carregando = false; busca.msg = busca.rows.length + ' anúncio(s) em retenção (algumas páginas não responderam).'; pendConsulta = null; sujo = true; }
-    if (cons.carregando && cons.voo && cons.voo.size && [...cons.voo.values()].some((t) => Date.now() - t > 10000)) {
-      // alguma página não respondeu: refaz a partir da mais antiga que falta
-      const falta = Math.min(...cons.voo.keys()); cons.voo.clear(); cons.tent = (cons.tent || 0) + 1;
-      if (cons.tent <= 3) { cons.prox = falta; cons.msg = 'A página ' + (falta + 1) + ' demorou; tentando de novo (' + cons.tent + '/3)…'; log('Consulta: sem resposta da página ' + (falta + 1) + ', tentando de novo (' + cons.tent + '/3)', 'info'); }
-      else { cons.carregando = false; cons.msg = 'O jogo não respondeu à consulta (página ' + (falta + 1) + '). Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); }
-      sujo = true;
+    if (cons.carregando && cons.voo && cons.voo.size) {
+      // o jogo às vezes ignora em silêncio um pedido de uma rajada: refaz só as páginas que não vieram (até 3 vezes cada)
+      for (const [pg, t] of [...cons.voo]) {
+        if (Date.now() - t <= 6000) continue;
+        cons.voo.delete(pg); cons.tentP[pg] = (cons.tentP[pg] || 0) + 1;
+        if (cons.tentP[pg] <= 3) { cons.refaz.push(pg); log('Consulta: página ' + (pg + 1) + ' sem resposta, pedindo de novo (' + cons.tentP[pg] + '/3)', 'info'); }
+        else { cons.perdidas++; log('Consulta: o jogo não respondeu a página ' + (pg + 1) + '; sigo sem ela.', 'erro'); }
+        sujo = true;
+      }
+      if (cons.carregando && (cons.perdidas >= 3 || (cons.perdidas && !cons.totPags))) { cons.carregando = false; cons.voo.clear(); cons.refaz = []; cons.msg = 'O jogo não respondeu à consulta (' + cons.perdidas + ' página(s) sem resposta). ' + (cons.rows.length ? cons.rows.length + ' encontrado(s) até aqui. ' : '') + 'Tente de novo em instantes; se persistir, veja o Registro.'; log(cons.msg, 'erro'); sujo = true; return; }
+      if (cons.carregando && !cons.voo.size && !cons.refaz.length && cons.prox >= Math.min(cons.pags, cons.totPags || 1, cons.fim == null ? 1e9 : cons.fim)) fimConsulta(false);
     }
-    const ultimaCons = cons.carregando ? Math.min(cons.pags, cons.totPags || cons.pags, cons.fim == null ? 1e9 : cons.fim) : 0;
-    if (aberto && lider && cons.carregando && !fila.length && cons.voo.size === 0 && cons.prox < ultimaCons && !aguardaPeso(cons.regra) && podeConsultar(true, true)) {
+    const ultimaCons = cons.carregando ? Math.min(cons.pags, cons.totPags || 1, cons.fim == null ? 1e9 : cons.fim) : 0;
+    if (aberto && lider && cons.carregando && !fila.length && cons.voo.size === 0 && (cons.refaz.length || cons.prox < ultimaCons) && !aguardaPeso(cons.regra) && podeConsultar(true, true)) {
       // a 1ª página vai sozinha (descobre o total); depois saem várias de uma vez (rajada), com uma folga curta entre elas
-      const qtd = cons.prox === 0 ? 1 : Math.max(1, Math.min(cons.lote, ultimaCons - cons.prox)); marcarReq();
-      for (let n = 0; n < qtd; n++) {
-        const pg = cons.prox++; if (cons.feitas.has(pg)) continue;
+      const pgs = []; while (cons.refaz.length && pgs.length < cons.lote) { const pg = cons.refaz.shift(); if (!cons.feitas.has(pg)) pgs.push(pg); }
+      const qtdNovas = cons.prox === 0 ? 1 : Math.max(0, Math.min(cons.lote - pgs.length, ultimaCons - cons.prox));
+      for (let n = 0; n < qtdNovas; n++) { const pg = cons.prox++; if (!cons.feitas.has(pg)) pgs.push(pg); }
+      marcarReq();
+      pgs.forEach((pg, n) => {
         cons.voo.set(pg, Date.now() + n * 250); S.consultas++;
         setTimeout(() => { if (cons.carregando && cons.voo.has(pg)) enviar(pedidoLista(Object.assign({}, cons.extra, { pagina: pg }))); }, n * 250);
-      }
+      });
+      if (!pgs.length && !cons.voo.size && !cons.refaz.length) fimConsulta(false);
     } else if (aberto && lider && fila.length && podeConsultar(true)) {
       const q = fila.shift();
       if (enviar(q)) { marcarReq(); S.consultas++; pendConsulta = { tipo: 'busca', em: Date.now() }; }
@@ -945,6 +949,13 @@
       }
     }, '*');
   }
+  function fimConsulta(cheio) {
+    cons.carregando = false; cons.voo.clear(); cons.refaz = []; const tot = cons.totAnuncios || 0;
+    cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios' + (cheio ? '' : ' (aumente "Páginas" para ver mais)') : '') + '.';
+    if (cons.perdidas) cons.msg += ' ' + cons.perdidas + ' página(s) não responderam.';
+    log('Consulta concluída: ' + cons.rows.length + ' encontrado(s), ' + cons.total + ' anúncio(s) vistos em ' + cons.feitas.size + ' página(s).', 'info');
+    sujo = true;
+  }
   function consultar(o) {
     o = o || {};
     if (cons.carregando) return;
@@ -958,7 +969,7 @@
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r, extra.moeda));
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
-    cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, prox: 0, voo: new Map(), feitas: new Set(), lote: Math.max(1, Math.min(10, Math.floor(num(o.lote) || 5))), totPags: 0, pags: Math.max(1, Math.min(40, Math.floor(num(o.paginas) || 30))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
+    cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, prox: 0, voo: new Map(), feitas: new Set(), refaz: [], tentP: {}, perdidas: 0, lote: Math.max(1, Math.min(10, Math.floor(num(o.lote) || 5))), totPags: 0, pags: Math.max(1, Math.min(400, Math.floor(num(o.paginas) || 400))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
     log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (lim0 < 1e15 ? ' até ' + fmtN(lim0) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
     sujo = true;

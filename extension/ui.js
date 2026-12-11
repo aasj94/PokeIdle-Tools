@@ -60,7 +60,9 @@ function dinheiroAoDigitar(input) {
     if (/[a-z,]/i.test(v)) return;
     const pos = input.selectionStart == null ? v.length : input.selectionStart;
     const digitosAntes = v.slice(0, pos).replace(/\D/g, '').length;
-    const dig = v.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    // os zeros à esquerda ficam enquanto você edita (apagar o "75" de 75.000.000 deixa 000.000, e digitar "80" volta a 80.000.000);
+    // eles só são limpos ao sair do campo
+    const dig = v.replace(/\D/g, '');
     const novo = dig.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     if (novo === v) return;
     input.value = novo;
@@ -68,6 +70,7 @@ function dinheiroAoDigitar(input) {
     while (p < novo.length && n < digitosAntes) { if (/\d/.test(novo[p])) n++; p++; }
     try { input.setSelectionRange(p, p); } catch (e) { /* ignora */ }
   });
+  input.addEventListener('blur', () => { const v = input.value; if (!/[a-z,]/i.test(v) && /^[\d.]+$/.test(v)) { const d = v.replace(/\D/g, '').replace(/^0+(?=\d)/, ''); const n = d.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); if (n !== v) { input.value = n; input.dispatchEvent(new Event('change', { bubbles: true })); } } });
   return input;
 }
 
@@ -779,7 +782,7 @@ function createUI(root) {
       if ($('csPLider')) $('csPLider').value = r.pesoLider || ''; if ($('csnPotMin')) $('csnPotMin').value = r.pesoNotaMin == null ? '' : r.pesoNotaMin; if ($('csnPotMax')) $('csnPotMax').value = r.pesoNotaMax == null ? '' : r.pesoNotaMax; if ($('csPFase')) $('csPFase').value = r.pesoFase || 'atual'; if ($('csPShiny')) $('csPShiny').value = r.pesoShiny || ''; if ($('csPEtMin')) $('csPEtMin').value = r.pesoEtMin == null ? '' : r.pesoEtMin; if ($('csPEtMax')) $('csPEtMax').value = r.pesoEtMax == null ? '' : r.pesoEtMax; if ($('csPMega')) $('csPMega').checked = !!r.pesoSemMega;
       set('cs_precoMin', pmn ? short(pmn) : '');
       csSig = '';
-      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, paginas: 30, lote: 5, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
+      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, paginas: 0, lote: 5, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoNotaMin: r.pesoNotaMin, pesoNotaMax: r.pesoNotaMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
     } });
     const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
       el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -1052,7 +1055,7 @@ function createUI(root) {
         r.ativo = on.checked; r.a = Math.floor(parseNum(a.value)) || 0; r.b = Math.floor(parseNum(b.value)) || 0; r.intervaloMin = Math.max(30, Math.floor(Number(iv.value) || 30)); r.nome = l.nome + ' Nv ' + l.level;
         rnEnviar(); rnTempos();
       };
-      on.addEventListener('change', set); for (const x of [a, b, iv]) x.addEventListener('input', () => { if (r) set(); });
+      on.addEventListener('change', set); for (const x of [a, b, iv]) x.addEventListener('change', () => { if (r) set(); }); // só ao terminar de editar: um valor pela metade nunca é gravado
       const ok = regraOk(r);
       const corpo = el('div', { hidden: !rnExp[l.id] },
         el('div', { className: 'row inline' }, el('label', {}, 'Preço A ', a), el('label', {}, 'Preço B ', b), el('label', {}, 'Intervalo (min) ', iv)),
@@ -1162,7 +1165,7 @@ function createUI(root) {
           const pct = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (v('cspm_' + k) != null && v('cspm_' + k) > 100) || (v('cspx_' + k) != null && v('cspx_' + k) > 100));
           if (pct.length) { csAviso('O peso em % vai de 0 a 100 (' + pct.map((k) => ROT_IV[k]).join(', ') + ' passou). Se você quer o número da Calculadora (ex.: 285), use o campo "Valor do stat" logo abaixo.'); return; }
           if (ruim.length) { csAviso('IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'); return; } }
-        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, paginas: Number($('csPag').value) || 30, lote: Number($('csLote').value) || 5, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
+        rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, paginas: Number($('csPag').value) || 0, lote: Number($('csLote').value) || 5, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
       });
     }
     const c = rp && rp.cons; if (!c) return;
