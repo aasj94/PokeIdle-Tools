@@ -975,6 +975,7 @@
     } else if (m.type === 'zerar-contagens') { cfg.regras.forEach((r) => { r.comprados = 0; }); salvar(); sujo = true; }
     else if (m.type === 'buscar') buscar(m);
     else if (m.type === 'consultar') consultar(m.filtros);
+    else if (m.type === 'consulta-cancelar') { if (cons.carregando) { cons.carregando = false; if (pendConsulta && pendConsulta.tipo === 'cons') pendConsulta = null; cons.msg = 'Consulta cancelada na página ' + Math.max(1, cons.pag) + ' (' + cons.rows.length + ' encontrado(s) até aqui).'; log('Consulta cancelada pela pessoa.'); sujo = true; } }
     else if (m.type === 'imed-ativo') { IMED.ativo = !!m.value; if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); log(IMED.ativo ? 'Compra Imediata LIGADA (até ' + IMED.limite + ' compra(s))' : 'Compra Imediata desligada', 'info'); sujo = true; }
     else if (m.type === 'manter') { if (m.regras !== undefined) cfg.manter.regras = !!m.regras; if (m.imed !== undefined) cfg.manter.imed = !!m.imed; salvar(); sujo = true; }
     else if (m.type === 'imed-limite') { if (num(m.limite) > 0) IMED.limite = Math.floor(num(m.limite)); sujo = true; }

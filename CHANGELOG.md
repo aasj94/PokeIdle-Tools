@@ -1,3 +1,6 @@
+## 2.4.1
+- Consulta: botão Cancelar consulta (interrompe a busca em andamento) e aviso quando um IV individual passa de 31 (impossível, a consulta nem é enviada). O valor do stat da Calculadora não é IV; para o peso use a seção Peso do stat.
+
 ## 2.4.0
 - Novo filtro de compra "Peso stat" (regras, Consulta e Compra Imediata): peso de cada stat na nota, como na Calculadora do jogo. Mínimo/máximo em % por stat, stat líder, escolha da fase (atual, última fase ou qualquer fase), calcular com/sem shiny, ignorar Mega (calcula no Charizard e não na Mega) e filtro por nº de evoluções restantes. A linha mostra a progressão por fase. O servidor não devolve esse dado: a extensão calcula usando o próprio código do jogo; combine com Nota/IV/Potência para filtrar no servidor.
 

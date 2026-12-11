@@ -286,7 +286,7 @@
             <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
             <div class="est4" id="csPesoG"></div>
             <div class="fld" id="csPesoO"></div>
-            <div class="btns"><button id="csGo" class="icon">Consultar</button><button id="csRegra" class="icon">Criar regra com estes filtros</button></div>
+            <div class="btns"><button id="csGo" class="icon">Consultar</button><button id="csCancel" class="icon" style="display:none">Cancelar consulta</button><button id="csRegra" class="icon">Criar regra com estes filtros</button></div>
             <div class="mut" id="csMsg"></div>
             <div id="csLista" class="list"></div>
           </div>

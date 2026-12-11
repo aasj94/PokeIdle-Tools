@@ -1107,14 +1107,17 @@ function createUI(root) {
         rpSig = ''; rpEnviarCfg(); navTop = 'pokemon'; navPk = 'auto'; navAu = 'poke'; renderMercadoSub();
         $('pkInfo').textContent = atualiza ? 'Regra "' + (atualiza.nome || atualiza.especie) + '" atualizada com os filtros da consulta. Confira com o botão Consultar Pokémon disponíveis antes de ligar a compra.' : 'Regra criada a partir da consulta. Confira com o botão Consultar Pokémon disponíveis antes de ligar a compra.';
       });
+      $('csCancel').addEventListener('click', () => rpCmd({ type: 'consulta-cancelar' }));
       $('csGo').addEventListener('click', () => {
         const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
         const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('csiv_' + k);
+        { const ruim = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (ivs[k] != null && ivs[k] > 31) || (v('csivx_' + k) != null && v('csivx_' + k) > 31));
+          if (ruim.length) { $('csMsg').textContent = 'IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'; return; } }
         rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
       });
     }
     const c = rp && rp.cons; if (!c) return;
-    $('csGo').disabled = !!c.carregando || !rp.conectado;
+    $('csGo').disabled = !!c.carregando || !rp.conectado; $('csCancel').style.display = c.carregando ? '' : 'none';
     $('csMsg').textContent = c.msg || '';
     const sig = c.rows.map((r) => r.id + ':' + r.preco).join(',') + c.carregando;
     if (sig === csSig) return; csSig = sig;
