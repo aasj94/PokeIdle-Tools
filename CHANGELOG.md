@@ -1,3 +1,6 @@
+## 2.4.11
+- Consulta do mercado: página que o jogo devolvia vazia no meio da lista (por limite de pedidos) era tratada como o fim, e a varredura parava em 20 ou 30 páginas. Agora ela é pedida de novo e a consulta vai até a última página. A mensagem final também mostra, quando nada passa, a nota de cada fase do melhor Pokémon visto e avisa se algum anúncio não pôde ser calculado.
+
 ## 2.4.10
 - Caixas de marcar (só shiny, só mega, só lendários, Z-Move, AoE, renovar etc.): o clique só vale na caixa e no texto; antes a área vazia ao lado do texto também marcava. Aviso de versão ganhou o botão "Recarregar a aba do jogo" (quando o script da aba é mais antigo que o painel, a Consulta ficava presa em 30 páginas).
 

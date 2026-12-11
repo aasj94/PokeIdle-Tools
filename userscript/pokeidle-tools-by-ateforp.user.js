@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.4.10
+// @version      2.4.11
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2223,7 +2223,7 @@ function definirCaptura(v) {
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
-  const RMT_VERSAO = '2.4.10'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
+  const RMT_VERSAO = '2.4.11'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;
@@ -2497,7 +2497,8 @@ function definirCaptura(v) {
         const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
         const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; const vn = r.pesoValMin && r.pesoValMin[k], vx = r.pesoValMax && r.pesoValMax[k]; return ((mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx)) && ((vn == null && vx == null) || faixa(e.val[k], vn == null ? null : vn, vx == null ? null : vx)); }) && (!r.pesoLider || e.lider === r.pesoLider) && ((r.pesoNotaMin == null && r.pesoNotaMax == null) || (e.nota != null && faixa(e.nota, r.pesoNotaMin, r.pesoNotaMax)));
         const ok = cand.find((i) => passa(w.est[i]));
-        if (w && cons.regra === r && cons.carregando) { const nm = Math.max(...cand.map((i) => w.est[i].nota || 0)); if (nm > (cons.notaMelhor || 0)) cons.notaMelhor = nm; }
+        if (!w && PESO.estado() === 'ok' && cons.regra === r && cons.carregando) cons.semPeso = (cons.semPeso || 0) + 1;
+        if (w && cons.regra === r && cons.carregando) { const nm = Math.max(...cand.map((i) => w.est[i].nota || 0)); if (nm > (cons.notaMelhor || 0)) { cons.notaMelhor = nm; cons.melhorTxt = w.est.map((e, i) => e.forma + ' ' + (e.nota == null ? '?' : (Math.round(e.nota * 1000) / 1000)) + (cand.includes(i) ? '' : ' (fora da fase)')).join(' → '); } }
         testes.push(ok != null);
         if (w) a.pesoIdx = ok != null ? ok : cand[0];
       }
@@ -2651,13 +2652,20 @@ function definirCaptura(v) {
       const pg = m.pagina === undefined ? Math.min(...cons.voo.keys()) : Number(m.pagina);
       if (cons.voo.has(pg)) {
       cons.voo.delete(pg); cons.tent = 0;
-      if (!cons.feitas.has(pg)) {
+      const tp0 = Math.ceil((Number(m.total) || cons.totAnuncios || 0) / (Number(m.porPagina) || 24));
+      if (!linhas.length && !cons.feitas.has(pg) && pg < tp0 - 1) {
+        // página vazia no meio da lista = o jogo respondeu "vazio" por limite/atraso, não é o fim: pede de novo (até 3x) e, se insistir, pula
+        cons.tentP[pg] = (cons.tentP[pg] || 0) + 1;
+        if (cons.tentP[pg] <= 3) { cons.refaz.push(pg); log('Consulta: página ' + (pg + 1) + ' veio vazia (total ' + tp0 + ' págs), pedindo de novo (' + cons.tentP[pg] + '/3)', 'info'); }
+        else { cons.feitas.add(pg); cons.vazias = (cons.vazias || 0) + 1; log('Consulta: página ' + (pg + 1) + ' continua vazia; pulo.', 'erro'); }
+        if (Number(m.total)) { cons.totPags = tp0; cons.totAnuncios = Number(m.total); }
+      } else if (!cons.feitas.has(pg)) {
         cons.feitas.add(pg); cons.pag = cons.feitas.size;
         const ids = new Set(cons.rows.map((r) => r.id));
-        for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); ids.add(a.id); }
+        for (const a of linhas) { if (ids.has(a.id)) continue; if (a.estado === 'aberto') { if (casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); ids.add(a.id); } } else { a.moeda = cons.extra.moeda || 'gold'; if (casa(cons.regra, a)) cons.retidos = (cons.retidos || 0) + 1; } }
         cons.total += linhas.length;
         const tot0 = Number(m.total) || 0, pp0 = Number(m.porPagina) || 24; if (tot0) { cons.totPags = Math.ceil(tot0 / pp0); cons.totAnuncios = tot0; }
-        if (!linhas.length) cons.fim = Math.min(cons.fim == null ? 1e9 : cons.fim, pg); // página vazia: não há mais depois dela
+        if (!linhas.length && pg >= tp0 - 1) cons.fim = Math.min(cons.fim == null ? 1e9 : cons.fim, pg); // página vazia: não há mais depois dela
       }
       if (cons.extra.ordem === 'caros') cons.rows.sort((x, y) => y.preco - x.preco); else if (cons.extra.ordem === 'baratos') cons.rows.sort((x, y) => x.preco - y.preco);
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
@@ -3154,7 +3162,11 @@ function definirCaptura(v) {
   }
   function fimConsulta(cheio) {
     cons.carregando = false; cons.voo.clear(); cons.refaz = []; const tot = cons.totAnuncios || 0;
-    cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios' + (cheio ? '' : ' (aumente "Páginas" para ver mais)') : '') + '.';
+    cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + (cons.melhorTxt ? ' (' + cons.melhorTxt + ')' : '') + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios' + (cheio ? '' : ' (aumente "Páginas" para ver mais)') : '') + '.';
+    if (!cons.rows.length) {
+      if (cons.retidos) cons.msg += ' Atenção: ' + cons.retidos + ' anúncio(s) bate(m) nos filtros mas não está(ão) aberto(s) para compra (em retenção/vendido).';
+      if (cons.semPeso) cons.msg += ' Não consegui calcular o peso/nota de ' + cons.semPeso + ' anúncio(s) (espécie fora do catálogo do jogo?).';
+    }
     if (cons.perdidas) cons.msg += ' ' + cons.perdidas + ' página(s) não responderam.';
     log('Consulta concluída: ' + cons.rows.length + ' encontrado(s), ' + cons.total + ' anúncio(s) vistos em ' + cons.feitas.size + ' página(s).', 'info');
     sujo = true;
@@ -3776,6 +3788,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.4.11", "itens": ["Consulta do mercado: página que o jogo devolvia vazia no meio da lista (por limite de pedidos) era tratada como o fim, e a varredura parava em 20 ou 30 páginas. Agora ela é pedida de novo e a consulta vai até a última página. A mensagem final também mostra, quando nada passa, a nota de cada fase do melhor Pokémon visto e avisa se algum anúncio não pôde ser calculado."]},
      {"v": "2.4.10", "itens": ["Caixas de marcar (só shiny, só mega, só lendários, Z-Move, AoE, renovar etc.): o clique só vale na caixa e no texto; antes a área vazia ao lado do texto também marcava. Aviso de versão ganhou o botão \"Recarregar a aba do jogo\" (quando o script da aba é mais antigo que o painel, a Consulta ficava presa em 30 páginas)."]},
      {"v": "2.4.9", "itens": ["Aviso de versão: se você atualizou a extensão mas não recarregou a aba do jogo, o painel novo passa a falar com o script antigo da aba (por isso a Consulta ainda parava em 30 páginas). Agora o título da Consulta mostra a versão e avisa em vermelho \"recarregue a aba (F5)\" quando as duas partes estão em versões diferentes."]},
      {"v": "2.4.8", "itens": ["CORREÇÃO IMPORTANTE nos campos de dinheiro (Preço A/B da renovação, preços das regras etc.): ao apagar os primeiros dígitos (ex.: o 75 de 75.000.000) o campo virava 0 e engolia os zeros da direita; agora os zeros ficam enquanto você edita (apague o 75, digite 80 e fica 80.000.000) e só são limpos ao sair do campo. A renovação passou a gravar só ao terminar de editar (sair do campo ou Enter), então um valor pela metade nunca é gravado nem postado. Consulta: se o jogo ignora uma página da rajada, só ela é pedida de novo (até 3 vezes); sem resposta nenhuma a consulta desiste com aviso."]},

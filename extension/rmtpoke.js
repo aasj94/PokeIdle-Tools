@@ -22,7 +22,7 @@
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
-  const RMT_VERSAO = '2.4.10'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
+  const RMT_VERSAO = '2.4.11'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;
@@ -296,7 +296,8 @@
         const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
         const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; const vn = r.pesoValMin && r.pesoValMin[k], vx = r.pesoValMax && r.pesoValMax[k]; return ((mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx)) && ((vn == null && vx == null) || faixa(e.val[k], vn == null ? null : vn, vx == null ? null : vx)); }) && (!r.pesoLider || e.lider === r.pesoLider) && ((r.pesoNotaMin == null && r.pesoNotaMax == null) || (e.nota != null && faixa(e.nota, r.pesoNotaMin, r.pesoNotaMax)));
         const ok = cand.find((i) => passa(w.est[i]));
-        if (w && cons.regra === r && cons.carregando) { const nm = Math.max(...cand.map((i) => w.est[i].nota || 0)); if (nm > (cons.notaMelhor || 0)) cons.notaMelhor = nm; }
+        if (!w && PESO.estado() === 'ok' && cons.regra === r && cons.carregando) cons.semPeso = (cons.semPeso || 0) + 1;
+        if (w && cons.regra === r && cons.carregando) { const nm = Math.max(...cand.map((i) => w.est[i].nota || 0)); if (nm > (cons.notaMelhor || 0)) { cons.notaMelhor = nm; cons.melhorTxt = w.est.map((e, i) => e.forma + ' ' + (e.nota == null ? '?' : (Math.round(e.nota * 1000) / 1000)) + (cand.includes(i) ? '' : ' (fora da fase)')).join(' → '); } }
         testes.push(ok != null);
         if (w) a.pesoIdx = ok != null ? ok : cand[0];
       }
@@ -450,13 +451,20 @@
       const pg = m.pagina === undefined ? Math.min(...cons.voo.keys()) : Number(m.pagina);
       if (cons.voo.has(pg)) {
       cons.voo.delete(pg); cons.tent = 0;
-      if (!cons.feitas.has(pg)) {
+      const tp0 = Math.ceil((Number(m.total) || cons.totAnuncios || 0) / (Number(m.porPagina) || 24));
+      if (!linhas.length && !cons.feitas.has(pg) && pg < tp0 - 1) {
+        // página vazia no meio da lista = o jogo respondeu "vazio" por limite/atraso, não é o fim: pede de novo (até 3x) e, se insistir, pula
+        cons.tentP[pg] = (cons.tentP[pg] || 0) + 1;
+        if (cons.tentP[pg] <= 3) { cons.refaz.push(pg); log('Consulta: página ' + (pg + 1) + ' veio vazia (total ' + tp0 + ' págs), pedindo de novo (' + cons.tentP[pg] + '/3)', 'info'); }
+        else { cons.feitas.add(pg); cons.vazias = (cons.vazias || 0) + 1; log('Consulta: página ' + (pg + 1) + ' continua vazia; pulo.', 'erro'); }
+        if (Number(m.total)) { cons.totPags = tp0; cons.totAnuncios = Number(m.total); }
+      } else if (!cons.feitas.has(pg)) {
         cons.feitas.add(pg); cons.pag = cons.feitas.size;
         const ids = new Set(cons.rows.map((r) => r.id));
-        for (const a of linhas) if (a.estado === 'aberto' && !ids.has(a.id) && casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); ids.add(a.id); }
+        for (const a of linhas) { if (ids.has(a.id)) continue; if (a.estado === 'aberto') { if (casa(cons.regra, a)) { a.moeda = cons.extra.moeda || 'gold'; cons.rows.push(a); ids.add(a.id); } } else { a.moeda = cons.extra.moeda || 'gold'; if (casa(cons.regra, a)) cons.retidos = (cons.retidos || 0) + 1; } }
         cons.total += linhas.length;
         const tot0 = Number(m.total) || 0, pp0 = Number(m.porPagina) || 24; if (tot0) { cons.totPags = Math.ceil(tot0 / pp0); cons.totAnuncios = tot0; }
-        if (!linhas.length) cons.fim = Math.min(cons.fim == null ? 1e9 : cons.fim, pg); // página vazia: não há mais depois dela
+        if (!linhas.length && pg >= tp0 - 1) cons.fim = Math.min(cons.fim == null ? 1e9 : cons.fim, pg); // página vazia: não há mais depois dela
       }
       if (cons.extra.ordem === 'caros') cons.rows.sort((x, y) => y.preco - x.preco); else if (cons.extra.ordem === 'baratos') cons.rows.sort((x, y) => x.preco - y.preco);
       const cheio = cons.rows.length >= cons.limite; if (cheio) cons.rows.length = cons.limite;
@@ -953,7 +961,11 @@
   }
   function fimConsulta(cheio) {
     cons.carregando = false; cons.voo.clear(); cons.refaz = []; const tot = cons.totAnuncios || 0;
-    cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios' + (cheio ? '' : ' (aumente "Páginas" para ver mais)') : '') + '.';
+    cons.msg = !cons.rows.length ? (tot === 0 ? 'Nenhum Pokémon disponível com esses filtros no mercado agora.' : 'Nenhum Pokémon disponível com esses filtros (olhei ' + cons.total + ' anúncios' + (tot > cons.total ? ' de ' + tot : '') + ').' + (cons.notaMelhor ? ' Maior nota na fase escolhida entre os que olhei: ' + (Math.round(cons.notaMelhor * 1000) / 1000) + (cons.melhorTxt ? ' (' + cons.melhorTxt + ')' : '') + '.' : '')) : cons.rows.length + ' Pokémon encontrado(s)' + (cheio ? ' (limite de ' + cons.limite + ' atingido)' : '') + (cons.totAnuncios > cons.total ? ' · olhei ' + cons.total + ' de ' + cons.totAnuncios + ' anúncios' + (cheio ? '' : ' (aumente "Páginas" para ver mais)') : '') + '.';
+    if (!cons.rows.length) {
+      if (cons.retidos) cons.msg += ' Atenção: ' + cons.retidos + ' anúncio(s) bate(m) nos filtros mas não está(ão) aberto(s) para compra (em retenção/vendido).';
+      if (cons.semPeso) cons.msg += ' Não consegui calcular o peso/nota de ' + cons.semPeso + ' anúncio(s) (espécie fora do catálogo do jogo?).';
+    }
     if (cons.perdidas) cons.msg += ' ' + cons.perdidas + ' página(s) não responderam.';
     log('Consulta concluída: ' + cons.rows.length + ' encontrado(s), ' + cons.total + ' anúncio(s) vistos em ' + cons.feitas.size + ' página(s).', 'info');
     sujo = true;
