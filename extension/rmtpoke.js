@@ -22,6 +22,7 @@
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
+  const RMT_VERSAO = '2.4.9'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;
@@ -940,6 +941,7 @@
     sujo = false; ultEmit = Date.now();
     window.postMessage({
       ch: CH, from: 'rmtpoke', type: 'state', state: {
+        versao: RMT_VERSAO,
         agenda: { ativo: cfg.agenda.ativo, dias: cfg.agenda.dias, espera: cfg.agenda.espera, armado: ag.armado, renovarAoPostar: cfg.agenda.renovarAoPostar, permanece: cfg.agenda.permanece, fila: cfg.agenda.fila, msg: ag.msg, max: ag.max, voo: ag.voo ? ag.voo.item.pid : 0, taxaDia: ag.taxaDia, diasMax: ag.diasMax, anuncios: ren.meus ? ren.meus.filter((l) => l.estado === 'aberto' || !l.estado).length : null, colecao: ag.colecao.length },
         limpaFav: { ativo: cfg.limpaFav.ativo, intervaloMin: cfg.limpaFav.intervaloMin, permanece: cfg.limpaFav.permanece, msg: lf.msg, ult: lf.ult, prox: cfg.limpaFav.ativo ? lf.prox : 0, removidos: lf.removidos, pendentes: lf.fila.length, consultando: !!lf.voo },
         apoiar: { ativo: cfg.apoiar.ativo, msg: ap.msg, favoritados: ap.favoritados, fila: ap.fila.length, varrendo: !!ap.ciclo, ultCiclo: ap.ultCiclo, proxEm: ap.proxEm, vistos: ap.vistos, feitos: apFeitos.size },

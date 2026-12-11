@@ -1087,6 +1087,7 @@ function createUI(root) {
   let csInit = false, csSig = '';
   function montaCampos() {
     if ($('csEst').childElementCount) return;
+    $('csVer').textContent = ((window.__ateforpReleases || [])[0] ? 'v' + window.__ateforpReleases[0].v : '');
     for (const pre of ['cs', 'im']) {
       for (const [kmn, kmx, rot, ph] of FAIXAS) {
         $(pre + 'Est').append(el('span', { textContent: rot + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph, id: pre + '_' + kmn }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph === 'mín.' ? 'máx.' : ph, id: pre + '_' + kmx }));
@@ -1169,6 +1170,8 @@ function createUI(root) {
       });
     }
     const c = rp && rp.cons; if (!c) return;
+    { const vUi = (window.__ateforpReleases || [])[0], velho = !!(vUi && rp.versao !== vUi.v); // painel novo + script da aba do jogo antigo (a aba não foi recarregada)
+      $('csVer').textContent = vUi ? 'v' + vUi.v + (velho ? ' · ⚠ a aba do jogo ainda roda o script ' + (rp.versao ? 'v' + rp.versao : 'antigo') + ': recarregue a aba (F5)' : '') : ''; $('csVer').style.color = velho ? '#ffb4a8' : ''; $('csVer').style.fontWeight = velho ? '700' : ''; }
     $('csGo').disabled = !!c.carregando || !rp.conectado; $('csCancel').style.display = c.carregando ? '' : 'none';
     $('csMsg').textContent = (csAvisoTxt && Date.now() - csAvisoEm < 10000) ? csAvisoTxt : (c.msg || '');
     const sig = c.rows.map((r) => r.id + ':' + r.preco).join(',') + c.carregando;

@@ -1,3 +1,6 @@
+## 2.4.9
+- Aviso de versão: se você atualizou a extensão mas não recarregou a aba do jogo, o painel novo passa a falar com o script antigo da aba (por isso a Consulta ainda parava em 30 páginas). Agora o título da Consulta mostra a versão e avisa em vermelho "recarregue a aba (F5)" quando as duas partes estão em versões diferentes.
+
 ## 2.4.8
 - CORREÇÃO IMPORTANTE nos campos de dinheiro (Preço A/B da renovação, preços das regras etc.): ao apagar os primeiros dígitos (ex.: o 75 de 75.000.000) o campo virava 0 e engolia os zeros da direita; agora os zeros ficam enquanto você edita (apague o 75, digite 80 e fica 80.000.000) e só são limpos ao sair do campo. A renovação passou a gravar só ao terminar de editar (sair do campo ou Enter), então um valor pela metade nunca é gravado nem postado. Consulta: se o jogo ignora uma página da rajada, só ela é pedida de novo (até 3 vezes); sem resposta nenhuma a consulta desiste com aviso.
 

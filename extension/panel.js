@@ -271,7 +271,7 @@
             </nav>
         <div id="sub-cons" hidden>
           <div class="card">
-            <h2>CONSULTAR O MERCADO</h2>
+            <h2>CONSULTAR O MERCADO <small id="csVer" class="mut"></small></h2>
             <div class="mut">Veja o que há à venda (em coins ou em gemas, à sua escolha) de acordo com os filtros. <b>Não compra nada.</b> Campos vazios são ignorados. Depois de achar o que quer, use "Criar regra com estes filtros" para pôr na compra automática.</div>
             <div class="fld"><label for="csEsp">Pokémon</label><input id="csEsp" type="text" placeholder="ex.: Snorlax (vazio = todos)"></div>
             <div class="fg2">
