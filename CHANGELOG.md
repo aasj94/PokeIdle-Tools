@@ -1,3 +1,6 @@
+## 2.4.10
+- Caixas de marcar (só shiny, só mega, só lendários, Z-Move, AoE, renovar etc.): o clique só vale na caixa e no texto; antes a área vazia ao lado do texto também marcava. Aviso de versão ganhou o botão "Recarregar a aba do jogo" (quando o script da aba é mais antigo que o painel, a Consulta ficava presa em 30 páginas).
+
 ## 2.4.9
 - Aviso de versão: se você atualizou a extensão mas não recarregou a aba do jogo, o painel novo passa a falar com o script antigo da aba (por isso a Consulta ainda parava em 30 páginas). Agora o título da Consulta mostra a versão e avisa em vermelho "recarregue a aba (F5)" quando as duas partes estão em versões diferentes.
 

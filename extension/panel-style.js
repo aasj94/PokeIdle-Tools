@@ -148,6 +148,9 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fld { display: grid; gap: 3px; }
 .fld label { color: var(--mut); font-size: 12px; font-weight: 600; }
+/* o clique só vale na caixa e no texto, não na área vazia ao lado (o rótulo não ocupa mais a linha inteira) */
+.fld > label { justify-self: start; max-width: 100%; }
+label.chk, label:has(> input[type=checkbox]) { width: fit-content; max-width: 100%; }
 .fld input[type=text], .fld input[type=number], .fld select { width: 100%; box-sizing: border-box; }
 .fld button { width: 100%; }
 .rcab { justify-content: space-between; gap: 8px; }
