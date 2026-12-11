@@ -1,3 +1,6 @@
+## 2.4.5
+- Filtros reorganizados (regras, Consulta e Compra Imediata): grupos recolhíveis (Faixas, IV individual, Valor do stat, Peso do stat em %, Fase/nota potencial/evoluções) com contador de filtros ativos, campos menores e dois stats por linha. A opção Shiny do Peso stat foi removida (o shiny segue o anúncio).
+
 ## 2.4.4
 - Consulta: páginas a cada 2,5 s (antes 4 s). Nota do Peso stat aceita 4.1 ou 4100 (milésimos). Quando nada passa, a mensagem mostra a maior nota vista na fase escolhida, para saber se o filtro está alto demais.
 

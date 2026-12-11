@@ -157,8 +157,21 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .smlin { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .resumo { background: #0c2a1a; border: 1px solid #1f6b3a; color: #bfeccf; border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.4; }
 .mut.bad { color: var(--bad); } .resumo.bad { background: #2a1210; border-color: #7a2a22; color: #f3b9b2; }
-.est4 { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 4px 6px; align-items: center; margin: 4px 0; }
-.est4 input { width: 100%; }
+.est4 { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px 5px; align-items: center; margin: 4px 0; }
+.est4 input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 3px 4px; }
+.est4 span { white-space: nowrap; }
+.est4.um { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+.fg { border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; background: rgba(255,255,255,.02); }
+.fg > summary { cursor: pointer; padding: 6px 9px; font-weight: 700; font-size: 12px; color: var(--ouro); list-style: none; display: flex; align-items: center; gap: 6px; user-select: none; }
+.fg > summary::-webkit-details-marker { display: none; }
+.fg > summary::before { content: '▸'; color: var(--mut); transition: transform .12s; }
+.fg[open] > summary::before { transform: rotate(90deg); }
+.fg .fgn { margin-left: auto; font-size: 10px; padding: 1px 6px; border-radius: 9px; background: #2d4a7a; color: #cfe0ff; font-weight: 600; }
+.fg .fgn:empty { display: none; }
+.fg > .fgb { padding: 2px 9px 8px; display: grid; gap: 4px; }
+.fg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fg2 .fld { min-width: 0; } .fg2 select { min-width: 0; font-size: 12px; }
+.fg .mut { font-size: 11px; line-height: 1.35; }
 .bdgz, .bdga { font-size: 10px; padding: 1px 4px; border-radius: 4px; background: #2d4a7a; color: #cfe0ff; } .bdga { background: #5a2d7a; color: #f0d6ff; }
 .est4 span { color: var(--mut); font-size: 12px; }
 .row.inline select, .row.inline input[type=text] { max-width: 100%; }

@@ -274,18 +274,20 @@
             <h2>CONSULTAR O MERCADO</h2>
             <div class="mut">Veja o que há à venda (em coins ou em gemas, à sua escolha) de acordo com os filtros. <b>Não compra nada.</b> Campos vazios são ignorados. Depois de achar o que quer, use "Criar regra com estes filtros" para pôr na compra automática.</div>
             <div class="fld"><label for="csEsp">Pokémon</label><input id="csEsp" type="text" placeholder="ex.: Snorlax (vazio = todos)"></div>
+            <div class="fg2">
             <div class="fld"><label for="csMoeda">Moeda</label><select id="csMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
             <div class="fld"><label for="csPreco">Preço máximo</label><input id="csPreco" type="text" placeholder="ex.: 30M"></div>
+            </div>
+            <div class="fg2">
             <div class="fld"><label for="csOutl">Outland</label><select id="csOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="csOrdem">Ordenar por</label><select id="csOrdem"><option value="baratos">Menor preço</option><option value="recentes">Adicionados recentemente</option><option value="caros">Maior preço</option></select></div>
+            </div>
             <div class="fld"><label for="csLim">Quantidade máxima de resultados</label><input id="csLim" type="number" min="1" max="500" step="1" value="20"></div>
             <div class="fld"><label><input id="csShiny" type="checkbox"> ✨ só shiny</label> <label><input id="csMega" type="checkbox"> <span data-ti="mega"></span> só mega evolução</label> <label><input id="csLend" type="checkbox"> <span data-ti="lend"></span> só lendários</label> <label><input id="csZ" type="checkbox"> <b class="bdgz">TM</b> possui Z-Move</label> <label><input id="csAoe" type="checkbox"> <b class="bdga">AoE</b> possui TM AoE</label></div>
-            <div class="est4" id="csEst"></div>
-            <div class="mut">IV individual (31 = perfeito):</div>
+            <div class="est4" id="csEst" data-um="1"></div>
             <div class="est4" id="csIv"></div>
             <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
             <div class="est4" id="csPesoG"></div>
-            <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
             <div class="est4" id="csPesoV"></div>
             <div class="fld" id="csPesoO"></div>
             <div class="btns"><button id="csGo" class="icon">Consultar</button><button id="csCancel" class="icon" style="display:none">Cancelar consulta</button><button id="csRegra" class="icon">Criar regra com estes filtros</button></div>
@@ -323,19 +325,21 @@
           <div class="card">
             <h2>BUSCAR EM RETENÇÃO</h2>
             <div class="fld"><label for="imNome">Pokémon</label><input id="imNome" type="text" placeholder="nome (vazio = qualquer)"></div>
+            <div class="fg2">
             <div class="fld"><label for="imMoeda">Moeda</label><select id="imMoeda"><option value="gold">Coins</option><option value="orb">Gemas</option></select></div>
             <div class="fld"><label for="imPreco">Preço máximo</label><input id="imPreco" type="text" placeholder="ex.: 30M (vazio = sem limite)"></div>
+            </div>
             <div class="fld"><label><input id="imShiny" type="checkbox"> ✨ só shiny</label> <label><input id="imMega" type="checkbox"> <span data-ti="mega"></span> só mega evolução</label> <label><input id="imLend" type="checkbox"> <span data-ti="lend"></span> só lendários</label> <label><input id="imZ" type="checkbox"> <b class="bdgz">TM</b> possui Z-Move</label> <label><input id="imAoe" type="checkbox"> <b class="bdga">AoE</b> possui TM AoE</label></div>
-            <div class="est4" id="imEst"></div>
-            <div class="mut">IV individual (31 = perfeito):</div>
+            <div class="est4" id="imEst" data-um="1"></div>
             <div class="est4" id="imIv"></div>
             <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
             <div class="est4" id="imPesoG"></div>
-            <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
             <div class="est4" id="imPesoV"></div>
             <div class="fld" id="imPesoO"></div>
+            <div class="fg2">
             <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>
+            </div>
             <div class="fld"><label for="imLim">Quantidade (buscar e comprar até)</label><input id="imLim" type="number" min="1" max="100" step="1" value="5"></div>
             <div class="fld"><button id="imBuscar" class="icon">Buscar em retenção</button></div>
             <div class="mut" id="imMsg"></div>

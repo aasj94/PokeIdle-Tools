@@ -588,9 +588,35 @@ function createUI(root) {
   const ROT_IV = { hp: 'HP', atk: 'ATK', def: 'DEF', spAtk: 'SP.ATK', spDef: 'SP.DEF', speed: 'SPD' };
   // faixas (mín – máx) como no filtro do mercado do jogo: cada linha = "rótulo ≥ [mín]  ≤ [máx]"
   const FAIXAS = [['p', 'pMax', 'Potência', '1–5'], ['iv', 'ivMax', 'IV total', '0–192'], ['q', 'qMax', 'Qualidade', '1700'], ['n', 'nMax', 'Nota', '3500'], ['nivMin', 'nivMax', 'Nível', 'mín.'], ['bstMin', 'bstMax', 'BST', '600']];
+  // grupos de filtros recolhíveis: o título mostra quantos filtros do grupo estão em uso; abre sozinho se já houver algum
+  const contaGrupo = (root) => { let n = 0; for (const i of root.querySelectorAll('input,select')) { if (i.type === 'checkbox') { if (i.checked) n++; } else if (i.tagName === 'SELECT') { if (i.selectedIndex > 0) n++; } else if (String(i.value).trim() !== '') n++; } return n; };
+  const grupo = (titulo, ...filhos) => {
+    const num = el('span', { className: 'fgn' }); const corpo = el('div', { className: 'fgb' }, ...filhos);
+    const d = el('details', { className: 'fg' }, el('summary', {}, el('span', { textContent: titulo }), num), corpo);
+    const atualiza = () => { const n = contaGrupo(corpo); num.textContent = n ? n + (n === 1 ? ' ativo' : ' ativos') : ''; return n; };
+    d.addEventListener('input', atualiza); d.addEventListener('change', atualiza); d.atualiza = atualiza;
+    d.abreSeAtivo = () => { if (atualiza()) d.open = true; };
+    return d;
+  };
+  const fgAberto = new Map(); // lembra se a pessoa abriu/fechou o grupo (a tela da regra é refeita quando a configuração muda)
+  const grupoK = (chave, titulo, ...filhos) => { const d = grupo(titulo, ...filhos); if (fgAberto.has(chave)) { d.open = fgAberto.get(chave); d.atualiza(); } else d.abreSeAtivo(); d.addEventListener('toggle', () => fgAberto.set(chave, d.open)); return d; };
+  // agrupa os campos estáticos do painel (Consulta / Compra Imediata) que o montaCampos preenche
+  const agrupaPainel = (pre) => {
+    const ant = (e) => (e.previousElementSibling && e.previousElementSibling.classList.contains('mut') ? e.previousElementSibling : null);
+    const faz = (titulo, ids, grade) => {
+      const els = ids.map((i) => $(pre + i)); const dica = els.map(ant).filter(Boolean);
+      const pai = els[0].parentNode, marca = document.createComment(''); pai.insertBefore(marca, dica[0] || els[0]); const g = grupo(titulo, ...dica, ...els); pai.insertBefore(g, marca); marca.remove();
+      if (grade) els.forEach((e) => e.classList.add('fg2'));
+      els.forEach((e) => { if (e.dataset && e.dataset.um) e.classList.add('um'); });
+      return g;
+    };
+    const gs = [faz('Faixas (potência, IV total, qualidade, nota, nível, BST, preço mín.)', ['Est']), faz('IV individual (0 a 31)', ['Iv']), faz('Valor do stat na Calculadora (ex.: 285)', ['PesoV']), faz('Peso do stat na nota (%)', ['PesoG']), faz('Fase, nota potencial e evoluções', ['PesoO'], true)];
+    for (const g of gs) g.abreSeAtivo();
+    return gs;
+  };
   let csAvisoTxt = '', csAvisoEm = 0; const csAviso = (t) => { csAvisoTxt = t; csAvisoEm = Date.now(); $('csMsg').textContent = t; };
-  const PESO_FASES = [['atual', 'na própria espécie (fase atual do anúncio)'], ['final', 'na última fase (evolução máxima, como a nota potencial)'], ['qualquer', 'em qualquer fase daqui pra frente (passa se alguma fase servir)']];
-  const PESO_SHINY = [['', 'shiny como está no anúncio'], ['com', 'calcular COM shiny'], ['sem', 'calcular SEM shiny']];
+  const PESO_FASES = [['atual', 'na espécie atual'], ['final', 'na última fase'], ['qualquer', 'em qualquer fase (daqui pra frente)']];
+  const PESO_SHINY = [['', 'como no anúncio'], ['com', 'calcular COM shiny'], ['sem', 'calcular SEM shiny']];
   const PESO_TXT_MEGA = 'ignorar Mega (não calcula nem conta a Mega como evolução)';
   // lê as faixas dos campos da Consulta (cs) ou da Compra Imediata (im)
   function leFaixas(pre) {
@@ -675,9 +701,9 @@ function createUI(root) {
     const qtd = el('input', { type: 'number', min: '1', max: '999', step: '1', value: String(r.qtd || 1) });
     qtd.addEventListener('input', () => { r.qtd = Math.max(1, Number(qtd.value) || 1); rpEnviarCfg(); });
     r.ivs = r.ivs || {}; r.ivsMax = r.ivsMax || {};
-    const est = el('div', { className: 'est4' });
+    const est = el('div', { className: 'est4 um' });
     for (const [kmn, kmx, rot, ph] of FAIXAS) { for (const x of campoNum(r, kmn, rot + ' ≥', ph)) est.append(x); const mx = campoNum(r, kmx, '≤', ph === 'mín.' ? 'máx.' : ph); for (const x of mx) est.append(x); }
-    const estLv = el('div', { className: 'est4' });
+    const estLv = el('div', { className: 'est4 um' });
     const precoMinG = el('input', { type: 'text', placeholder: '—', value: r.precoMin ? short(r.precoMin) : '' });
     precoMinG.addEventListener('change', () => { r.precoMin = parseNum(precoMinG.value) || 0; precoMinG.value = r.precoMin ? short(r.precoMin) : ''; rpEnviarCfg(); });
     const precoMinO = el('input', { type: 'text', placeholder: '—', value: r.precoMinOrb ? short(r.precoMinOrb) : '' });
@@ -694,7 +720,6 @@ function createUI(root) {
     const pLider = el('select', {}, el('option', { value: '', textContent: 'qualquer stat' }), ...IVK.map((k) => el('option', { value: k, textContent: ROT_IV[k] })));
     pLider.value = r.pesoLider || ''; pLider.addEventListener('change', () => { r.pesoLider = pLider.value; rpEnviarCfg(); });
     const pFase = el('select', {}, ...PESO_FASES.map(([v, t]) => el('option', { value: v, textContent: t }))); pFase.value = r.pesoFase || 'atual'; pFase.addEventListener('change', () => { r.pesoFase = pFase.value; rpEnviarCfg(); });
-    const pShiny = el('select', {}, ...PESO_SHINY.map(([v, t]) => el('option', { value: v, textContent: t }))); pShiny.value = r.pesoShiny || ''; pShiny.addEventListener('change', () => { r.pesoShiny = pShiny.value; rpEnviarCfg(); });
     const mkNp = (campo, ph) => { const i = el('input', { type: 'number', step: '0.01', min: '0', max: '10000', placeholder: ph, value: r[campo] == null ? '' : String(r[campo]) }); i.addEventListener('input', () => { r[campo] = i.value.trim() === '' ? null : Math.max(0, Math.min(10000, Number(i.value))); rpEnviarCfg(); }); return i; };
     const mkEt = (campo, ph) => { const i = el('input', { type: 'number', step: '1', min: '0', max: '9', placeholder: ph, value: r[campo] == null ? '' : String(r[campo]) }); i.addEventListener('input', () => { r[campo] = i.value.trim() === '' ? null : Math.max(0, Math.floor(Number(i.value))); rpEnviarCfg(); }); return i; };
     const pMega = el('input', { type: 'checkbox', checked: !!r.pesoSemMega }); pMega.addEventListener('change', () => { r.pesoSemMega = pMega.checked; rpEnviarCfg(); });
@@ -713,22 +738,26 @@ function createUI(root) {
     const fld = (rot, ...x) => el('div', { className: 'fld' }, el('label', {}, rot), ...x);
     const titulo = () => (r.nome || r.especie || 'Regra sem nome') + (r.especie && r.nome && r.nome !== r.especie ? ' · ' + r.especie : '');
     const tituloEl = el('b', { className: 'rtit', textContent: titulo() });
+    const mut = (t) => el('div', { className: 'mut', textContent: t });
+    const faseGrid = el('div', { className: 'fg2' },
+      fld('Calcular o peso', pFase), fld('Stat que mais pesa (líder)', pLider),
+      el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, pMega, ' ' + PESO_TXT_MEGA),
+      el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evol. ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
+      el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' }));
+    const gk = (t, ...x) => grupoK(r.id + '|' + t, t, ...x);
     const corpo = el('div', { className: 'rcorpo' },
       fld('Nome da regra (opcional)', nome),
       fld('Pokémon (vazio = qualquer espécie)', esp),
-      fld('Comprar quando bater', modo),
-      fld('Outland', outl),
-      est, estLv,
-      el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
-      el('div', { className: 'mut', textContent: 'Peso do stat na nota, em % (0 a 100; cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):' }), estPeso,
-      el('div', { className: 'mut', textContent: 'Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:' }), estVal,
-      fld('Stat que mais pesa (líder)', pLider),
-      el('div', { className: 'fld' }, el('label', {}, 'Calcular o peso '), pFase, el('label', {}, 'Shiny '), pShiny, el('label', {}, pMega, ' ' + PESO_TXT_MEGA), el('label', {}, 'Nota (0 a 10, ex.: 4.1) na fase escolhida acima: a "nota potencial" quando for a última fase ≥ '), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: ' ≤ ' }), mkNp('pesoNotaMax', 'máx'), el('label', {}, 'Evoluções restantes (a Mega conta, salvo "ignorar Mega") ≥ '), mkEt('pesoEtMin', 'mín'), el('span', { textContent: ' ≤ ' }), mkEt('pesoEtMax', 'máx')),
+      el('div', { className: 'fg2' }, fld('Comprar quando bater', modo), fld('Outland', outl)),
       el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' ', iconeTipo('mega'), ' só mega evolução'), el('label', {}, lend, ' ', iconeTipo('lend'), ' só lendários'), el('label', {}, zmv, ' ', el('b', { className: 'bdgz', textContent: 'TM' }), ' possui Z-Move'), el('label', {}, aoe, ' ', el('b', { className: 'bdga', textContent: 'AoE' }), ' possui TM AoE')),
-      el('div', { className: 'mut', textContent: 'Moeda de compra (marque uma ou as duas; cada uma com o seu preço máximo):' }),
-      el('div', { className: 'fld' }, el('label', {}, usaG, ' Coins · preço máximo por Pokémon'), preco),
-      el('div', { className: 'fld' }, el('label', {}, usaO, ' Gemas · preço máximo por Pokémon'), precoO),
+      mut('Moeda de compra (marque uma ou as duas; cada uma com o seu preço máximo):'),
+      el('div', { className: 'fg2' }, el('div', { className: 'fld' }, el('label', {}, usaG, ' Coins · preço máx.'), preco), el('div', { className: 'fld' }, el('label', {}, usaO, ' Gemas · preço máx.'), precoO)),
       fld('Quantidade máxima a comprar', qtd),
+      gk('Faixas (potência, IV total, qualidade, nota, nível, BST, preço mín.)', est, estLv),
+      gk('IV individual (0 a 31)', estIv),
+      gk('Valor do stat na Calculadora (ex.: 285)', mut('O número ao lado da barra na Calculadora (ex.: 285); não é IV nem %.'), estVal),
+      gk('Peso do stat na nota (%)', mut('0 a 100, cálculo da Calculadora do jogo. O servidor não filtra isso: combine com Nota/IV/Potência.'), estPeso),
+      gk('Fase, nota potencial e evoluções', faseGrid),
       el('div', { className: 'btns' }, rem));
     const colapsada = () => (rpCol[r.id] === undefined ? valida : !!rpCol[r.id]);
     const seta = el('button', { className: 'icon rseta', title: 'Abrir/fechar os detalhes da regra' });
@@ -1064,11 +1093,20 @@ function createUI(root) {
       for (const k of IVK) {
         $(pre + 'PesoG').append(el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'mín %', id: pre + 'pm_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'máx %', id: pre + 'px_' + k }));
       }
-      { const sel = el('select', { id: pre + 'PLider' }, el('option', { value: '', textContent: 'qualquer stat' }), ...IVK.map((k) => el('option', { value: k, textContent: ROT_IV[k] })));
-        $(pre + 'PesoO').append(el('label', {}, 'Stat que mais pesa (líder) '), sel, el('label', {}, 'Calcular o peso '), el('select', { id: pre + 'PFase' }, ...PESO_FASES.map(([v, t]) => el('option', { value: v, textContent: t }))), el('label', {}, 'Shiny '), el('select', { id: pre + 'PShiny' }, ...PESO_SHINY.map(([v, t]) => el('option', { value: v, textContent: t }))), el('label', {}, 'Nota (0 a 10, ex.: 4.1) na fase escolhida (a "nota potencial" na última fase) ≥ '), el('input', { type: 'number', step: '0.01', min: '0', max: '10000', placeholder: 'mín', id: pre + 'nPotMin' }), el('span', { textContent: ' ≤ ' }), el('input', { type: 'number', step: '0.01', min: '0', max: '10000', placeholder: 'máx', id: pre + 'nPotMax' }), el('label', {}, 'Evoluções restantes ≥ '), el('input', { type: 'number', step: '1', min: '0', max: '9', placeholder: 'mín', id: pre + 'PEtMin' }), el('span', { textContent: ' ≤ ' }), el('input', { type: 'number', step: '1', min: '0', max: '9', placeholder: 'máx', id: pre + 'PEtMax' }), el('label', {}, el('input', { type: 'checkbox', id: pre + 'PMega' }), ' ' + PESO_TXT_MEGA)); }
+      { const f = (rot, ctl) => el('div', { className: 'fld' }, el('label', {}, rot), ctl);
+        const sel = el('select', { id: pre + 'PLider' }, el('option', { value: '', textContent: 'qualquer' }), ...IVK.map((k) => el('option', { value: k, textContent: ROT_IV[k] })));
+        const num = (id, ph, mx, st) => el('input', { type: 'number', step: st, min: '0', max: mx, placeholder: ph, id: pre + id });
+        const linha2 = el('div', { className: 'est4', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), num('nPotMin', 'mín', '10000', '0.01'), el('span', { textContent: '≤' }), num('nPotMax', 'máx', '10000', '0.01'), el('span', { textContent: 'Evol. ≥' }), num('PEtMin', 'mín', '9', '1'), el('span', { textContent: '≤' }), num('PEtMax', 'máx', '9', '1'));
+        $(pre + 'PesoO').append(
+          f('Calcular o peso', el('select', { id: pre + 'PFase' }, ...PESO_FASES.map(([v, t]) => el('option', { value: v, textContent: t })))),
+          f('Stat que mais pesa (líder)', sel),
+          el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, el('input', { type: 'checkbox', id: pre + 'PMega' }), ' ' + PESO_TXT_MEGA),
+          linha2,
+          el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' })); }
       for (const k of IVK) {
         $(pre + 'Iv').append(el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: 'mín', id: pre + 'iv_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: 'máx', id: pre + 'ivx_' + k }));
       }
+      agrupaPainel(pre);
     }
   }
   function renderCons() {
