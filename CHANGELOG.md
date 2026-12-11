@@ -1,3 +1,6 @@
+## 2.4.3
+- Peso stat: novo filtro por NOTA na fase escolhida (0 a 10, ex.: 4.1). Na última fase é a nota potencial da Calculadora ("Potencial na evolução final"); com "ignorar Mega" marcado usa só a evolução final sem Mega, e sem marcar considera também a Mega.
+
 ## 2.4.2
 - Peso stat: novo filtro por VALOR do stat (o número da Calculadora, ex.: SP.ATK 285), além do peso em %. Aviso quando o peso em % passa de 100 (o valor do stat não é %). O aviso de IV acima de 31 agora não some na hora.
 
