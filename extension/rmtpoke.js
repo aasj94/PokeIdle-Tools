@@ -53,6 +53,8 @@
       ivsMax: { hp: num(r.ivsMax && r.ivsMax.hp), atk: num(r.ivsMax && r.ivsMax.atk), def: num(r.ivsMax && r.ivsMax.def), spAtk: num(r.ivsMax && r.ivsMax.spAtk), spDef: num(r.ivsMax && r.ivsMax.spDef), speed: num(r.ivsMax && r.ivsMax.speed) },
       pesoMin: { hp: num(r.pesoMin && r.pesoMin.hp), atk: num(r.pesoMin && r.pesoMin.atk), def: num(r.pesoMin && r.pesoMin.def), spAtk: num(r.pesoMin && r.pesoMin.spAtk), spDef: num(r.pesoMin && r.pesoMin.spDef), speed: num(r.pesoMin && r.pesoMin.speed) },
       pesoMax: { hp: num(r.pesoMax && r.pesoMax.hp), atk: num(r.pesoMax && r.pesoMax.atk), def: num(r.pesoMax && r.pesoMax.def), spAtk: num(r.pesoMax && r.pesoMax.spAtk), spDef: num(r.pesoMax && r.pesoMax.spDef), speed: num(r.pesoMax && r.pesoMax.speed) },
+      pesoValMin: { hp: num(r.pesoValMin && r.pesoValMin.hp), atk: num(r.pesoValMin && r.pesoValMin.atk), def: num(r.pesoValMin && r.pesoValMin.def), spAtk: num(r.pesoValMin && r.pesoValMin.spAtk), spDef: num(r.pesoValMin && r.pesoValMin.spDef), speed: num(r.pesoValMin && r.pesoValMin.speed) },
+      pesoValMax: { hp: num(r.pesoValMax && r.pesoValMax.hp), atk: num(r.pesoValMax && r.pesoValMax.atk), def: num(r.pesoValMax && r.pesoValMax.def), spAtk: num(r.pesoValMax && r.pesoValMax.spAtk), spDef: num(r.pesoValMax && r.pesoValMax.spDef), speed: num(r.pesoValMax && r.pesoValMax.speed) },
       pesoLider: ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].includes(r.pesoLider) ? r.pesoLider : '', pesoFase: ['atual', 'final', 'qualquer'].includes(r.pesoFase) ? r.pesoFase : (r.pesoEvo ? 'final' : 'atual'), pesoShiny: r.pesoShiny === 'com' || r.pesoShiny === 'sem' ? r.pesoShiny : '', pesoSemMega: !!r.pesoSemMega, pesoEtMin: num(r.pesoEtMin), pesoEtMax: num(r.pesoEtMax),
       precoMin: Math.max(0, Math.floor(num(r.precoMin) || 0)), precoMinOrb: Math.max(0, Math.floor(num(r.precoMinOrb) || 0)),
       shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe,
@@ -233,7 +235,7 @@
             const n = nota.notaDePokemon(g, x);
             const fat = nota.fatiasNascimentoPorStat({ ivs: g.ivs, qualidade: Number(g.quality) || 1, potencia: g.potencia, shiny: !!g.shiny, bases: ref.basesComRefino(x, g.refino) });
             const pct = {}; for (const y of fat) pct[y.key] = Math.round(y.pct * 1000) / 10;
-            return { forma: x.name, mega: !!megas.isMegaPokeId(x.pokeId), nota: n, pct, lider: fat[0].key };
+            const val = {}; for (const y of fat) val[y.key] = Math.round(Number(y.valor)); return { forma: x.name, mega: !!megas.isMegaPokeId(x.pokeId), nota: n, pct, val, lider: fat[0].key };
           });
           let fi = L.fin[0]; for (const i of L.fin) if (est[i].nota != null && (est[fi].nota == null || est[i].nota > est[fi].nota)) fi = i;
           const qual = []; for (let i = L.ia; i < est.length; i++) qual.push(i);
@@ -246,7 +248,7 @@
     return { carregar, calcular, estado: () => st.estado, erro: () => st.erro };
   })();
   // </PESO>
-  const temPeso = (r) => !!(r.pesoLider || r.pesoEtMin != null || r.pesoEtMax != null || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null)));
+  const temPeso = (r) => !!(r.pesoLider || r.pesoEtMin != null || r.pesoEtMax != null || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null) || (r.pesoValMin && r.pesoValMin[k] != null) || (r.pesoValMax && r.pesoValMax[k] != null)));
   // consulta/regra com peso espera o carregamento dos dados do jogo (se falhar, segue: nada com peso passa e o registro avisa)
   const aguardaPeso = (r) => { if (!r || !temPeso(r)) return false; const e = PESO.estado(); if (e === 'novo') PESO.carregar(); return e === 'novo' || e === 'carregando'; };
   precarregaPeso();
@@ -286,9 +288,9 @@
       if (PESO.estado() === 'ok') w = PESO.calcular(a._f, { semMega: r.pesoSemMega, shiny: r.pesoShiny });
       else { PESO.carregar(); avisoPeso(); }
       if (r.pesoEtMin != null || r.pesoEtMax != null) testes.push(!!w && faixa(w.etapas, r.pesoEtMin, r.pesoEtMax));
-      if (r.pesoLider || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null))) {
+      if (r.pesoLider || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null) || (r.pesoValMin && r.pesoValMin[k] != null) || (r.pesoValMax && r.pesoValMax[k] != null))) {
         const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
-        const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; return (mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx); }) && (!r.pesoLider || e.lider === r.pesoLider);
+        const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; const vn = r.pesoValMin && r.pesoValMin[k], vx = r.pesoValMax && r.pesoValMax[k]; return ((mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx)) && ((vn == null && vx == null) || faixa(e.val[k], vn == null ? null : vn, vx == null ? null : vx)); }) && (!r.pesoLider || e.lider === r.pesoLider);
         const ok = cand.find((i) => passa(w.est[i]));
         testes.push(ok != null);
         if (w) a.pesoIdx = ok != null ? ok : cand[0];

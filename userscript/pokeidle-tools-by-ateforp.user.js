@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PokeIdle Tools by Ateforp
 // @namespace    https://pokeidle.io/
-// @version      2.4.1
+// @version      2.4.2
 // @icon         data:image/png;base64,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
 // @description  Configurações de PvE, PvP, compras, tudo automático e num painel só.
 // @match        https://pokeidle.io/*
@@ -2254,6 +2254,8 @@ function definirCaptura(v) {
       ivsMax: { hp: num(r.ivsMax && r.ivsMax.hp), atk: num(r.ivsMax && r.ivsMax.atk), def: num(r.ivsMax && r.ivsMax.def), spAtk: num(r.ivsMax && r.ivsMax.spAtk), spDef: num(r.ivsMax && r.ivsMax.spDef), speed: num(r.ivsMax && r.ivsMax.speed) },
       pesoMin: { hp: num(r.pesoMin && r.pesoMin.hp), atk: num(r.pesoMin && r.pesoMin.atk), def: num(r.pesoMin && r.pesoMin.def), spAtk: num(r.pesoMin && r.pesoMin.spAtk), spDef: num(r.pesoMin && r.pesoMin.spDef), speed: num(r.pesoMin && r.pesoMin.speed) },
       pesoMax: { hp: num(r.pesoMax && r.pesoMax.hp), atk: num(r.pesoMax && r.pesoMax.atk), def: num(r.pesoMax && r.pesoMax.def), spAtk: num(r.pesoMax && r.pesoMax.spAtk), spDef: num(r.pesoMax && r.pesoMax.spDef), speed: num(r.pesoMax && r.pesoMax.speed) },
+      pesoValMin: { hp: num(r.pesoValMin && r.pesoValMin.hp), atk: num(r.pesoValMin && r.pesoValMin.atk), def: num(r.pesoValMin && r.pesoValMin.def), spAtk: num(r.pesoValMin && r.pesoValMin.spAtk), spDef: num(r.pesoValMin && r.pesoValMin.spDef), speed: num(r.pesoValMin && r.pesoValMin.speed) },
+      pesoValMax: { hp: num(r.pesoValMax && r.pesoValMax.hp), atk: num(r.pesoValMax && r.pesoValMax.atk), def: num(r.pesoValMax && r.pesoValMax.def), spAtk: num(r.pesoValMax && r.pesoValMax.spAtk), spDef: num(r.pesoValMax && r.pesoValMax.spDef), speed: num(r.pesoValMax && r.pesoValMax.speed) },
       pesoLider: ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].includes(r.pesoLider) ? r.pesoLider : '', pesoFase: ['atual', 'final', 'qualquer'].includes(r.pesoFase) ? r.pesoFase : (r.pesoEvo ? 'final' : 'atual'), pesoShiny: r.pesoShiny === 'com' || r.pesoShiny === 'sem' ? r.pesoShiny : '', pesoSemMega: !!r.pesoSemMega, pesoEtMin: num(r.pesoEtMin), pesoEtMax: num(r.pesoEtMax),
       precoMin: Math.max(0, Math.floor(num(r.precoMin) || 0)), precoMinOrb: Math.max(0, Math.floor(num(r.precoMinOrb) || 0)),
       shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe,
@@ -2434,7 +2436,7 @@ function definirCaptura(v) {
             const n = nota.notaDePokemon(g, x);
             const fat = nota.fatiasNascimentoPorStat({ ivs: g.ivs, qualidade: Number(g.quality) || 1, potencia: g.potencia, shiny: !!g.shiny, bases: ref.basesComRefino(x, g.refino) });
             const pct = {}; for (const y of fat) pct[y.key] = Math.round(y.pct * 1000) / 10;
-            return { forma: x.name, mega: !!megas.isMegaPokeId(x.pokeId), nota: n, pct, lider: fat[0].key };
+            const val = {}; for (const y of fat) val[y.key] = Math.round(Number(y.valor)); return { forma: x.name, mega: !!megas.isMegaPokeId(x.pokeId), nota: n, pct, val, lider: fat[0].key };
           });
           let fi = L.fin[0]; for (const i of L.fin) if (est[i].nota != null && (est[fi].nota == null || est[i].nota > est[fi].nota)) fi = i;
           const qual = []; for (let i = L.ia; i < est.length; i++) qual.push(i);
@@ -2447,7 +2449,7 @@ function definirCaptura(v) {
     return { carregar, calcular, estado: () => st.estado, erro: () => st.erro };
   })();
   // </PESO>
-  const temPeso = (r) => !!(r.pesoLider || r.pesoEtMin != null || r.pesoEtMax != null || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null)));
+  const temPeso = (r) => !!(r.pesoLider || r.pesoEtMin != null || r.pesoEtMax != null || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null) || (r.pesoValMin && r.pesoValMin[k] != null) || (r.pesoValMax && r.pesoValMax[k] != null)));
   // consulta/regra com peso espera o carregamento dos dados do jogo (se falhar, segue: nada com peso passa e o registro avisa)
   const aguardaPeso = (r) => { if (!r || !temPeso(r)) return false; const e = PESO.estado(); if (e === 'novo') PESO.carregar(); return e === 'novo' || e === 'carregando'; };
   precarregaPeso();
@@ -2487,9 +2489,9 @@ function definirCaptura(v) {
       if (PESO.estado() === 'ok') w = PESO.calcular(a._f, { semMega: r.pesoSemMega, shiny: r.pesoShiny });
       else { PESO.carregar(); avisoPeso(); }
       if (r.pesoEtMin != null || r.pesoEtMax != null) testes.push(!!w && faixa(w.etapas, r.pesoEtMin, r.pesoEtMax));
-      if (r.pesoLider || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null))) {
+      if (r.pesoLider || IVS.some((k) => (r.pesoMin && r.pesoMin[k] != null) || (r.pesoMax && r.pesoMax[k] != null) || (r.pesoValMin && r.pesoValMin[k] != null) || (r.pesoValMax && r.pesoValMax[k] != null))) {
         const cand = !w ? [] : r.pesoFase === 'final' ? [w.final] : r.pesoFase === 'qualquer' ? w.qualquer : [w.atual];
-        const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; return (mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx); }) && (!r.pesoLider || e.lider === r.pesoLider);
+        const passa = (e) => IVS.every((k) => { const mn = r.pesoMin && r.pesoMin[k], mx = r.pesoMax && r.pesoMax[k]; const vn = r.pesoValMin && r.pesoValMin[k], vx = r.pesoValMax && r.pesoValMax[k]; return ((mn == null && mx == null) || faixa(e.pct[k], mn == null ? null : mn, mx == null ? null : mx)) && ((vn == null && vx == null) || faixa(e.val[k], vn == null ? null : vn, vx == null ? null : vx)); }) && (!r.pesoLider || e.lider === r.pesoLider);
         const ok = cand.find((i) => passa(w.est[i]));
         testes.push(ok != null);
         if (w) a.pesoIdx = ok != null ? ok : cand[0];
@@ -3721,6 +3723,7 @@ function definirCaptura(v) {
     
     // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
     window.__ateforpReleases = [
+     {"v": "2.4.2", "itens": ["Peso stat: novo filtro por VALOR do stat (o número da Calculadora, ex.: SP.ATK 285), além do peso em %. Aviso quando o peso em % passa de 100 (o valor do stat não é %). O aviso de IV acima de 31 agora não some na hora."]},
      {"v": "2.4.1", "itens": ["Consulta: botão Cancelar consulta (interrompe a busca em andamento) e aviso quando um IV individual passa de 31 (impossível, a consulta nem é enviada). O valor do stat da Calculadora não é IV; para o peso use a seção Peso do stat."]},
      {"v": "2.4.0", "itens": ["Novo filtro de compra \"Peso stat\" (regras, Consulta e Compra Imediata): peso de cada stat na nota, como na Calculadora do jogo. Mínimo/máximo em % por stat, stat líder, escolha da fase (atual, última fase ou qualquer fase), calcular com/sem shiny, ignorar Mega (calcula no Charizard e não na Mega) e filtro por nº de evoluções restantes. A linha mostra a progressão por fase. O servidor não devolve esse dado: a extensão calcula usando o próprio código do jogo; combine com Nota/IV/Potência para filtrar no servidor."]},
      {"v": "2.3.99", "itens": ["Memória: limites e limpeza nas listas internas que podiam crescer sem teto (fila de respostas do mercado, tentativas de compra, cooldown). Para conferir o consumo, rode __ateforpRmtPokeDbg.mem() no console da aba do jogo."]},
@@ -4450,6 +4453,7 @@ function definirCaptura(v) {
       const ROT_IV = { hp: 'HP', atk: 'ATK', def: 'DEF', spAtk: 'SP.ATK', spDef: 'SP.DEF', speed: 'SPD' };
       // faixas (mín – máx) como no filtro do mercado do jogo: cada linha = "rótulo ≥ [mín]  ≤ [máx]"
       const FAIXAS = [['p', 'pMax', 'Potência', '1–5'], ['iv', 'ivMax', 'IV total', '0–192'], ['q', 'qMax', 'Qualidade', '1700'], ['n', 'nMax', 'Nota', '3500'], ['nivMin', 'nivMax', 'Nível', 'mín.'], ['bstMin', 'bstMax', 'BST', '600']];
+      let csAvisoTxt = '', csAvisoEm = 0; const csAviso = (t) => { csAvisoTxt = t; csAvisoEm = Date.now(); $('csMsg').textContent = t; };
       const PESO_FASES = [['atual', 'na própria espécie (fase atual do anúncio)'], ['final', 'na última fase (evolução máxima, como a nota potencial)'], ['qualquer', 'em qualquer fase daqui pra frente (passa se alguma fase servir)']];
       const PESO_SHINY = [['', 'shiny como está no anúncio'], ['com', 'calcular COM shiny'], ['sem', 'calcular SEM shiny']];
       const PESO_TXT_MEGA = 'ignorar Mega (não calcula nem conta a Mega como evolução)';
@@ -4459,8 +4463,8 @@ function definirCaptura(v) {
         const o = { pMax: v(pre + '_pMax'), ivMax: v(pre + '_ivMax'), qMax: v(pre + '_qMax'), nMax: v(pre + '_nMax'), bstMin: v(pre + '_bstMin'), bstMax: v(pre + '_bstMax'), ivsMax: {} };
         const pm = $(pre + '_precoMin'); o.precoMin = pm ? (parseNum(pm.value) || 0) : 0;
         for (const k of IVK) o.ivsMax[k] = v(pre + 'ivx_' + k);
-        o.pesoMin = {}; o.pesoMax = {};
-        for (const k of IVK) { o.pesoMin[k] = v(pre + 'pm_' + k); o.pesoMax[k] = v(pre + 'px_' + k); }
+        o.pesoMin = {}; o.pesoMax = {}; o.pesoValMin = {}; o.pesoValMax = {};
+        for (const k of IVK) { o.pesoMin[k] = v(pre + 'pm_' + k); o.pesoMax[k] = v(pre + 'px_' + k); o.pesoValMin[k] = v(pre + 'vm_' + k); o.pesoValMax[k] = v(pre + 'vx_' + k); }
         o.pesoLider = $(pre + 'PLider') ? $(pre + 'PLider').value : ''; o.pesoFase = $(pre + 'PFase') ? $(pre + 'PFase').value : 'atual'; o.pesoShiny = $(pre + 'PShiny') ? $(pre + 'PShiny').value : ''; o.pesoEtMin = $(pre + 'PEtMin') && $(pre + 'PEtMin').value.trim() !== '' ? Number($(pre + 'PEtMin').value) : null; o.pesoEtMax = $(pre + 'PEtMax') && $(pre + 'PEtMax').value.trim() !== '' ? Number($(pre + 'PEtMax').value) : null; o.pesoSemMega = !!($(pre + 'PMega') && $(pre + 'PMega').checked);
         return o;
       }
@@ -4485,6 +4489,7 @@ function definirCaptura(v) {
         if (r.precoMin > 0 || r.precoMinOrb > 0) crit.push('preço mínimo ' + [r.precoMin > 0 ? short(r.precoMin) + ' coins' : '', r.precoMinOrb > 0 ? short(r.precoMinOrb) + ' gemas' : ''].filter(Boolean).join(' / '));
         if (r.zmove) crit.push('possui Z-Move'); if (r.tmAoe) crit.push('possui TM AoE');
         if (r.pesoMin && r.pesoMax) {
+          for (const k of IVK) { const a = (r.pesoValMin || {})[k], b = (r.pesoValMax || {})[k]; if (a != null || b != null) crit.push('valor do ' + ROT_IV[k] + ' (Calculadora) ' + (a != null && b != null ? 'entre ' + a + ' e ' + b : a != null ? '≥ ' + a : '≤ ' + b)); }
           for (const k of IVK) { const a = r.pesoMin[k], b = r.pesoMax[k]; if (a != null || b != null) crit.push('peso ' + ROT_IV[k] + ' ' + (a != null && b != null ? 'entre ' + a + '% e ' + b + '%' : a != null ? '≥ ' + a + '%' : '≤ ' + b + '%')); }
           if (r.pesoLider) crit.push('stat líder ' + ROT_IV[r.pesoLider]);
           if (r.pesoLider || IVK.some((k) => r.pesoMin[k] != null || r.pesoMax[k] != null)) crit.push('peso calculado ' + (r.pesoFase === 'final' ? 'na última fase' : r.pesoFase === 'qualquer' ? 'em qualquer fase' : 'na própria espécie') + (r.pesoSemMega ? ' (sem Mega)' : '') + (r.pesoShiny === 'com' ? ' (com shiny)' : r.pesoShiny === 'sem' ? ' (sem shiny)' : ''));
@@ -4542,7 +4547,9 @@ function definirCaptura(v) {
         const precoMinO = el('input', { type: 'text', placeholder: '—', value: r.precoMinOrb ? short(r.precoMinOrb) : '' });
         precoMinO.addEventListener('change', () => { r.precoMinOrb = parseNum(precoMinO.value) || 0; precoMinO.value = r.precoMinOrb ? short(r.precoMinOrb) : ''; rpEnviarCfg(); });
         estLv.append(el('span', { textContent: 'Preço ≥ coins' }), precoMinG, el('span', { textContent: 'gemas' }), precoMinO);
-        r.pesoMin = r.pesoMin || {}; r.pesoMax = r.pesoMax || {};
+        r.pesoMin = r.pesoMin || {}; r.pesoMax = r.pesoMax || {}; r.pesoValMin = r.pesoValMin || {}; r.pesoValMax = r.pesoValMax || {};
+        const estVal = el('div', { className: 'est4' });
+        for (const k of IVK) { const mkv = (obj, ph) => { const inp = el('input', { type: 'number', step: '1', min: '0', placeholder: ph, value: obj[k] == null ? '' : String(obj[k]) }); inp.addEventListener('input', () => { obj[k] = inp.value.trim() === '' ? null : Math.max(0, Number(inp.value)); rpEnviarCfg(); }); return inp; }; estVal.append(el('span', { textContent: ROT_IV[k] + ' ≥' }), mkv(r.pesoValMin, 'mín'), el('span', { textContent: '≤' }), mkv(r.pesoValMax, 'máx')); }
         const estPeso = el('div', { className: 'est4' });
         for (const k of IVK) {
           const mkp = (obj, ph) => { const inp = el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: ph, value: obj[k] == null ? '' : String(obj[k]) }); inp.addEventListener('input', () => { obj[k] = inp.value.trim() === '' ? null : Math.max(0, Math.min(100, Number(inp.value))); rpEnviarCfg(); }); return inp; };
@@ -4576,7 +4583,8 @@ function definirCaptura(v) {
           fld('Outland', outl),
           est, estLv,
           el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
-          el('div', { className: 'mut', textContent: 'Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):' }), estPeso,
+          el('div', { className: 'mut', textContent: 'Peso do stat na nota, em % (0 a 100; cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):' }), estPeso,
+          el('div', { className: 'mut', textContent: 'Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:' }), estVal,
           fld('Stat que mais pesa (líder)', pLider),
           el('div', { className: 'fld' }, el('label', {}, 'Calcular o peso '), pFase, el('label', {}, 'Shiny '), pShiny, el('label', {}, pMega, ' ' + PESO_TXT_MEGA), el('label', {}, 'Evoluções restantes (a Mega conta, salvo "ignorar Mega") ≥ '), mkEt('pesoEtMin', 'mín'), el('span', { textContent: ' ≤ ' }), mkEt('pesoEtMax', 'máx')),
           el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' ', iconeTipo('mega'), ' só mega evolução'), el('label', {}, lend, ' ', iconeTipo('lend'), ' só lendários'), el('label', {}, zmv, ' ', el('b', { className: 'bdgz', textContent: 'TM' }), ' possui Z-Move'), el('label', {}, aoe, ' ', el('b', { className: 'bdga', textContent: 'AoE' }), ' possui TM AoE')),
@@ -4601,11 +4609,11 @@ function definirCaptura(v) {
           for (const k of Object.keys(iv)) set('csiv_' + k, iv[k]);
           for (const k of ['pMax', 'ivMax', 'qMax', 'nMax', 'bstMin', 'bstMax']) set('cs_' + k, r[k]);
           for (const k of IVK) set('csivx_' + k, r.ivsMax[k]);
-          for (const k of IVK) { set('cspm_' + k, (r.pesoMin || {})[k]); set('cspx_' + k, (r.pesoMax || {})[k]); }
+          for (const k of IVK) { set('cspm_' + k, (r.pesoMin || {})[k]); set('cspx_' + k, (r.pesoMax || {})[k]); set('csvm_' + k, (r.pesoValMin || {})[k]); set('csvx_' + k, (r.pesoValMax || {})[k]); }
           if ($('csPLider')) $('csPLider').value = r.pesoLider || ''; if ($('csPFase')) $('csPFase').value = r.pesoFase || 'atual'; if ($('csPShiny')) $('csPShiny').value = r.pesoShiny || ''; if ($('csPEtMin')) $('csPEtMin').value = r.pesoEtMin == null ? '' : r.pesoEtMin; if ($('csPEtMax')) $('csPEtMax').value = r.pesoEtMax == null ? '' : r.pesoEtMax; if ($('csPMega')) $('csPMega').checked = !!r.pesoSemMega;
           set('cs_precoMin', pmn ? short(pmn) : '');
           csSig = '';
-          rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
+          rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
         } });
         const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
           el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -4915,6 +4923,7 @@ function definirCaptura(v) {
             $(pre + 'Est').append(el('span', { textContent: rot + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph, id: pre + '_' + kmn }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph === 'mín.' ? 'máx.' : ph, id: pre + '_' + kmx }));
           }
           $(pre + 'Est').append(el('span', { textContent: 'Preço ≥' }), el('input', { type: 'text', placeholder: '—', id: pre + '_precoMin' }), el('span', {}), el('span', {}));
+          $(pre + 'PesoV').append(...IVK.flatMap((k) => [el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', placeholder: 'mín', id: pre + 'vm_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', placeholder: 'máx', id: pre + 'vx_' + k })]));
           for (const k of IVK) {
             $(pre + 'PesoG').append(el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'mín %', id: pre + 'pm_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'máx %', id: pre + 'px_' + k }));
           }
@@ -4971,16 +4980,19 @@ function definirCaptura(v) {
           });
           $('csCancel').addEventListener('click', () => rpCmd({ type: 'consulta-cancelar' }));
           $('csGo').addEventListener('click', () => {
+            csAvisoTxt = '';
             const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
             const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('csiv_' + k);
             { const ruim = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (ivs[k] != null && ivs[k] > 31) || (v('csivx_' + k) != null && v('csivx_' + k) > 31));
-              if (ruim.length) { $('csMsg').textContent = 'IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'; return; } }
+              const pct = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (v('cspm_' + k) != null && v('cspm_' + k) > 100) || (v('cspx_' + k) != null && v('cspx_' + k) > 100));
+              if (pct.length) { csAviso('O peso em % vai de 0 a 100 (' + pct.map((k) => ROT_IV[k]).join(', ') + ' passou). Se você quer o número da Calculadora (ex.: 285), use o campo "Valor do stat" logo abaixo.'); return; }
+              if (ruim.length) { csAviso('IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'); return; } }
             rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
           });
         }
         const c = rp && rp.cons; if (!c) return;
         $('csGo').disabled = !!c.carregando || !rp.conectado; $('csCancel').style.display = c.carregando ? '' : 'none';
-        $('csMsg').textContent = c.msg || '';
+        $('csMsg').textContent = (csAvisoTxt && Date.now() - csAvisoEm < 10000) ? csAvisoTxt : (c.msg || '');
         const sig = c.rows.map((r) => r.id + ':' + r.preco).join(',') + c.carregando;
         if (sig === csSig) return; csSig = sig;
         const box = $('csLista'); box.textContent = '';
@@ -5758,6 +5770,8 @@ function definirCaptura(v) {
                 <div class="est4" id="csIv"></div>
                 <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
                 <div class="est4" id="csPesoG"></div>
+                <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
+                <div class="est4" id="csPesoV"></div>
                 <div class="fld" id="csPesoO"></div>
                 <div class="btns"><button id="csGo" class="icon">Consultar</button><button id="csCancel" class="icon" style="display:none">Cancelar consulta</button><button id="csRegra" class="icon">Criar regra com estes filtros</button></div>
                 <div class="mut" id="csMsg"></div>
@@ -5802,6 +5816,8 @@ function definirCaptura(v) {
                 <div class="est4" id="imIv"></div>
                 <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
                 <div class="est4" id="imPesoG"></div>
+                <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
+                <div class="est4" id="imPesoV"></div>
                 <div class="fld" id="imPesoO"></div>
                 <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
                 <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>

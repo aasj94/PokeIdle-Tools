@@ -1,3 +1,6 @@
+## 2.4.2
+- Peso stat: novo filtro por VALOR do stat (o número da Calculadora, ex.: SP.ATK 285), além do peso em %. Aviso quando o peso em % passa de 100 (o valor do stat não é %). O aviso de IV acima de 31 agora não some na hora.
+
 ## 2.4.1
 - Consulta: botão Cancelar consulta (interrompe a busca em andamento) e aviso quando um IV individual passa de 31 (impossível, a consulta nem é enviada). O valor do stat da Calculadora não é IV; para o peso use a seção Peso do stat.
 

@@ -588,6 +588,7 @@ function createUI(root) {
   const ROT_IV = { hp: 'HP', atk: 'ATK', def: 'DEF', spAtk: 'SP.ATK', spDef: 'SP.DEF', speed: 'SPD' };
   // faixas (mín – máx) como no filtro do mercado do jogo: cada linha = "rótulo ≥ [mín]  ≤ [máx]"
   const FAIXAS = [['p', 'pMax', 'Potência', '1–5'], ['iv', 'ivMax', 'IV total', '0–192'], ['q', 'qMax', 'Qualidade', '1700'], ['n', 'nMax', 'Nota', '3500'], ['nivMin', 'nivMax', 'Nível', 'mín.'], ['bstMin', 'bstMax', 'BST', '600']];
+  let csAvisoTxt = '', csAvisoEm = 0; const csAviso = (t) => { csAvisoTxt = t; csAvisoEm = Date.now(); $('csMsg').textContent = t; };
   const PESO_FASES = [['atual', 'na própria espécie (fase atual do anúncio)'], ['final', 'na última fase (evolução máxima, como a nota potencial)'], ['qualquer', 'em qualquer fase daqui pra frente (passa se alguma fase servir)']];
   const PESO_SHINY = [['', 'shiny como está no anúncio'], ['com', 'calcular COM shiny'], ['sem', 'calcular SEM shiny']];
   const PESO_TXT_MEGA = 'ignorar Mega (não calcula nem conta a Mega como evolução)';
@@ -597,8 +598,8 @@ function createUI(root) {
     const o = { pMax: v(pre + '_pMax'), ivMax: v(pre + '_ivMax'), qMax: v(pre + '_qMax'), nMax: v(pre + '_nMax'), bstMin: v(pre + '_bstMin'), bstMax: v(pre + '_bstMax'), ivsMax: {} };
     const pm = $(pre + '_precoMin'); o.precoMin = pm ? (parseNum(pm.value) || 0) : 0;
     for (const k of IVK) o.ivsMax[k] = v(pre + 'ivx_' + k);
-    o.pesoMin = {}; o.pesoMax = {};
-    for (const k of IVK) { o.pesoMin[k] = v(pre + 'pm_' + k); o.pesoMax[k] = v(pre + 'px_' + k); }
+    o.pesoMin = {}; o.pesoMax = {}; o.pesoValMin = {}; o.pesoValMax = {};
+    for (const k of IVK) { o.pesoMin[k] = v(pre + 'pm_' + k); o.pesoMax[k] = v(pre + 'px_' + k); o.pesoValMin[k] = v(pre + 'vm_' + k); o.pesoValMax[k] = v(pre + 'vx_' + k); }
     o.pesoLider = $(pre + 'PLider') ? $(pre + 'PLider').value : ''; o.pesoFase = $(pre + 'PFase') ? $(pre + 'PFase').value : 'atual'; o.pesoShiny = $(pre + 'PShiny') ? $(pre + 'PShiny').value : ''; o.pesoEtMin = $(pre + 'PEtMin') && $(pre + 'PEtMin').value.trim() !== '' ? Number($(pre + 'PEtMin').value) : null; o.pesoEtMax = $(pre + 'PEtMax') && $(pre + 'PEtMax').value.trim() !== '' ? Number($(pre + 'PEtMax').value) : null; o.pesoSemMega = !!($(pre + 'PMega') && $(pre + 'PMega').checked);
     return o;
   }
@@ -623,6 +624,7 @@ function createUI(root) {
     if (r.precoMin > 0 || r.precoMinOrb > 0) crit.push('preço mínimo ' + [r.precoMin > 0 ? short(r.precoMin) + ' coins' : '', r.precoMinOrb > 0 ? short(r.precoMinOrb) + ' gemas' : ''].filter(Boolean).join(' / '));
     if (r.zmove) crit.push('possui Z-Move'); if (r.tmAoe) crit.push('possui TM AoE');
     if (r.pesoMin && r.pesoMax) {
+      for (const k of IVK) { const a = (r.pesoValMin || {})[k], b = (r.pesoValMax || {})[k]; if (a != null || b != null) crit.push('valor do ' + ROT_IV[k] + ' (Calculadora) ' + (a != null && b != null ? 'entre ' + a + ' e ' + b : a != null ? '≥ ' + a : '≤ ' + b)); }
       for (const k of IVK) { const a = r.pesoMin[k], b = r.pesoMax[k]; if (a != null || b != null) crit.push('peso ' + ROT_IV[k] + ' ' + (a != null && b != null ? 'entre ' + a + '% e ' + b + '%' : a != null ? '≥ ' + a + '%' : '≤ ' + b + '%')); }
       if (r.pesoLider) crit.push('stat líder ' + ROT_IV[r.pesoLider]);
       if (r.pesoLider || IVK.some((k) => r.pesoMin[k] != null || r.pesoMax[k] != null)) crit.push('peso calculado ' + (r.pesoFase === 'final' ? 'na última fase' : r.pesoFase === 'qualquer' ? 'em qualquer fase' : 'na própria espécie') + (r.pesoSemMega ? ' (sem Mega)' : '') + (r.pesoShiny === 'com' ? ' (com shiny)' : r.pesoShiny === 'sem' ? ' (sem shiny)' : ''));
@@ -680,7 +682,9 @@ function createUI(root) {
     const precoMinO = el('input', { type: 'text', placeholder: '—', value: r.precoMinOrb ? short(r.precoMinOrb) : '' });
     precoMinO.addEventListener('change', () => { r.precoMinOrb = parseNum(precoMinO.value) || 0; precoMinO.value = r.precoMinOrb ? short(r.precoMinOrb) : ''; rpEnviarCfg(); });
     estLv.append(el('span', { textContent: 'Preço ≥ coins' }), precoMinG, el('span', { textContent: 'gemas' }), precoMinO);
-    r.pesoMin = r.pesoMin || {}; r.pesoMax = r.pesoMax || {};
+    r.pesoMin = r.pesoMin || {}; r.pesoMax = r.pesoMax || {}; r.pesoValMin = r.pesoValMin || {}; r.pesoValMax = r.pesoValMax || {};
+    const estVal = el('div', { className: 'est4' });
+    for (const k of IVK) { const mkv = (obj, ph) => { const inp = el('input', { type: 'number', step: '1', min: '0', placeholder: ph, value: obj[k] == null ? '' : String(obj[k]) }); inp.addEventListener('input', () => { obj[k] = inp.value.trim() === '' ? null : Math.max(0, Number(inp.value)); rpEnviarCfg(); }); return inp; }; estVal.append(el('span', { textContent: ROT_IV[k] + ' ≥' }), mkv(r.pesoValMin, 'mín'), el('span', { textContent: '≤' }), mkv(r.pesoValMax, 'máx')); }
     const estPeso = el('div', { className: 'est4' });
     for (const k of IVK) {
       const mkp = (obj, ph) => { const inp = el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: ph, value: obj[k] == null ? '' : String(obj[k]) }); inp.addEventListener('input', () => { obj[k] = inp.value.trim() === '' ? null : Math.max(0, Math.min(100, Number(inp.value))); rpEnviarCfg(); }); return inp; };
@@ -714,7 +718,8 @@ function createUI(root) {
       fld('Outland', outl),
       est, estLv,
       el('div', { className: 'mut', textContent: 'IV individual (31 = perfeito):' }), estIv,
-      el('div', { className: 'mut', textContent: 'Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):' }), estPeso,
+      el('div', { className: 'mut', textContent: 'Peso do stat na nota, em % (0 a 100; cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):' }), estPeso,
+      el('div', { className: 'mut', textContent: 'Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:' }), estVal,
       fld('Stat que mais pesa (líder)', pLider),
       el('div', { className: 'fld' }, el('label', {}, 'Calcular o peso '), pFase, el('label', {}, 'Shiny '), pShiny, el('label', {}, pMega, ' ' + PESO_TXT_MEGA), el('label', {}, 'Evoluções restantes (a Mega conta, salvo "ignorar Mega") ≥ '), mkEt('pesoEtMin', 'mín'), el('span', { textContent: ' ≤ ' }), mkEt('pesoEtMax', 'máx')),
       el('div', { className: 'fld' }, el('label', {}, shiny, ' ✨ só shiny'), el('label', {}, mega, ' ', iconeTipo('mega'), ' só mega evolução'), el('label', {}, lend, ' ', iconeTipo('lend'), ' só lendários'), el('label', {}, zmv, ' ', el('b', { className: 'bdgz', textContent: 'TM' }), ' possui Z-Move'), el('label', {}, aoe, ' ', el('b', { className: 'bdga', textContent: 'AoE' }), ' possui TM AoE')),
@@ -739,11 +744,11 @@ function createUI(root) {
       for (const k of Object.keys(iv)) set('csiv_' + k, iv[k]);
       for (const k of ['pMax', 'ivMax', 'qMax', 'nMax', 'bstMin', 'bstMax']) set('cs_' + k, r[k]);
       for (const k of IVK) set('csivx_' + k, r.ivsMax[k]);
-      for (const k of IVK) { set('cspm_' + k, (r.pesoMin || {})[k]); set('cspx_' + k, (r.pesoMax || {})[k]); }
+      for (const k of IVK) { set('cspm_' + k, (r.pesoMin || {})[k]); set('cspx_' + k, (r.pesoMax || {})[k]); set('csvm_' + k, (r.pesoValMin || {})[k]); set('csvx_' + k, (r.pesoValMax || {})[k]); }
       if ($('csPLider')) $('csPLider').value = r.pesoLider || ''; if ($('csPFase')) $('csPFase').value = r.pesoFase || 'atual'; if ($('csPShiny')) $('csPShiny').value = r.pesoShiny || ''; if ($('csPEtMin')) $('csPEtMin').value = r.pesoEtMin == null ? '' : r.pesoEtMin; if ($('csPEtMax')) $('csPEtMax').value = r.pesoEtMax == null ? '' : r.pesoEtMax; if ($('csPMega')) $('csPMega').checked = !!r.pesoSemMega;
       set('cs_precoMin', pmn ? short(pmn) : '');
       csSig = '';
-      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
+      rpCmd({ type: 'consultar', filtros: { ordem: 'baratos', limite: 50, especie: r.especie || '', moeda: mo, precoMax: pmx || 0, shiny: !!r.shiny, mega: !!r.mega, lendario: !!r.lendario, zmove: !!r.zmove, tmAoe: !!r.tmAoe, outland: r.outland || 'omitir', modo: r.modo === 'ou' ? 'ou' : 'e', nivMin: r.nivMin, nivMax: r.nivMax, p: r.p, iv: r.iv, q: r.q, n: r.n, ivs: iv, pMax: r.pMax, ivMax: r.ivMax, qMax: r.qMax, nMax: r.nMax, bstMin: r.bstMin, bstMax: r.bstMax, ivsMax: r.ivsMax, pesoMin: r.pesoMin, pesoMax: r.pesoMax, pesoLider: r.pesoLider, pesoValMin: r.pesoValMin, pesoValMax: r.pesoValMax, pesoFase: r.pesoFase, pesoShiny: r.pesoShiny, pesoEtMin: r.pesoEtMin, pesoEtMax: r.pesoEtMax, pesoSemMega: r.pesoSemMega, precoMin: pmn || 0, paginas: 30 } });
     } });
     const cardEl = el('div', { className: 'card' + (valida ? '' : ' warn') },
       el('div', { className: 'row inline rcab' }, el('label', {}, ativo, ' ligada'), tituloEl, seta),
@@ -1053,6 +1058,7 @@ function createUI(root) {
         $(pre + 'Est').append(el('span', { textContent: rot + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph, id: pre + '_' + kmn }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', placeholder: ph === 'mín.' ? 'máx.' : ph, id: pre + '_' + kmx }));
       }
       $(pre + 'Est').append(el('span', { textContent: 'Preço ≥' }), el('input', { type: 'text', placeholder: '—', id: pre + '_precoMin' }), el('span', {}), el('span', {}));
+      $(pre + 'PesoV').append(...IVK.flatMap((k) => [el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', placeholder: 'mín', id: pre + 'vm_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', placeholder: 'máx', id: pre + 'vx_' + k })]));
       for (const k of IVK) {
         $(pre + 'PesoG').append(el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'mín %', id: pre + 'pm_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '0.1', min: '0', max: '100', placeholder: 'máx %', id: pre + 'px_' + k }));
       }
@@ -1109,16 +1115,19 @@ function createUI(root) {
       });
       $('csCancel').addEventListener('click', () => rpCmd({ type: 'consulta-cancelar' }));
       $('csGo').addEventListener('click', () => {
+        csAvisoTxt = '';
         const v = (id) => { const x = $(id).value.trim(); return x === '' ? null : Number(x); };
         const ivs = {}; for (const k of ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed']) ivs[k] = v('csiv_' + k);
         { const ruim = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (ivs[k] != null && ivs[k] > 31) || (v('csivx_' + k) != null && v('csivx_' + k) > 31));
-          if (ruim.length) { $('csMsg').textContent = 'IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'; return; } }
+          const pct = ['hp', 'atk', 'def', 'spAtk', 'spDef', 'speed'].filter((k) => (v('cspm_' + k) != null && v('cspm_' + k) > 100) || (v('cspx_' + k) != null && v('cspx_' + k) > 100));
+          if (pct.length) { csAviso('O peso em % vai de 0 a 100 (' + pct.map((k) => ROT_IV[k]).join(', ') + ' passou). Se você quer o número da Calculadora (ex.: 285), use o campo "Valor do stat" logo abaixo.'); return; }
+          if (ruim.length) { csAviso('IV individual vai de 0 a 31 (você pôs ' + ruim.map((k) => ROT_IV[k] + ' ' + (ivs[k] > 31 ? ivs[k] : v('csivx_' + k))).join(', ') + '), então nada passaria. O valor do stat na Calculadora não é o IV; para o peso use a seção "Peso do stat".'); return; } }
         rpCmd({ type: 'consultar', filtros: { ordem: $('csOrdem').value, limite: Number($('csLim').value) || 20, especie: $('csEsp').value.trim(), moeda: $('csMoeda').value, precoMax: parseNum($('csPreco').value) || 0, shiny: $('csShiny').checked, mega: $('csMega').checked, lendario: $('csLend').checked, zmove: $('csZ').checked, tmAoe: $('csAoe').checked, ...leFaixas('cs'), outland: $('csOutl').value, modo: 'e', nivMin: v('cs_nivMin'), nivMax: v('cs_nivMax'), p: v('cs_p'), iv: v('cs_iv'), q: v('cs_q'), n: v('cs_n'), ivs, paginas: 30 } });
       });
     }
     const c = rp && rp.cons; if (!c) return;
     $('csGo').disabled = !!c.carregando || !rp.conectado; $('csCancel').style.display = c.carregando ? '' : 'none';
-    $('csMsg').textContent = c.msg || '';
+    $('csMsg').textContent = (csAvisoTxt && Date.now() - csAvisoEm < 10000) ? csAvisoTxt : (c.msg || '');
     const sig = c.rows.map((r) => r.id + ':' + r.preco).join(',') + c.carregando;
     if (sig === csSig) return; csSig = sig;
     const box = $('csLista'); box.textContent = '';

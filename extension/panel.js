@@ -285,6 +285,8 @@
             <div class="est4" id="csIv"></div>
             <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
             <div class="est4" id="csPesoG"></div>
+            <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
+            <div class="est4" id="csPesoV"></div>
             <div class="fld" id="csPesoO"></div>
             <div class="btns"><button id="csGo" class="icon">Consultar</button><button id="csCancel" class="icon" style="display:none">Cancelar consulta</button><button id="csRegra" class="icon">Criar regra com estes filtros</button></div>
             <div class="mut" id="csMsg"></div>
@@ -329,6 +331,8 @@
             <div class="est4" id="imIv"></div>
             <div class="mut">Peso do stat na nota, em % (cálculo da Calculadora do jogo; o servidor não filtra isso: combine com Nota/IV/Potência):</div>
             <div class="est4" id="imPesoG"></div>
+            <div class="mut">Valor do stat na Calculadora (o número ao lado da barra, ex.: 285), não é IV nem %:</div>
+            <div class="est4" id="imPesoV"></div>
             <div class="fld" id="imPesoO"></div>
             <div class="fld"><label for="imOutl">Outland</label><select id="imOutl"><option value="omitir">omitir Outland</option><option value="incluir">incluir Outland</option><option value="so">somente Outland</option></select></div>
             <div class="fld"><label for="imOrdem">Ordenar por</label><select id="imOrdem"><option value="recentes">Adicionados recentemente</option><option value="baratos">Menor preço</option><option value="caros">Maior preço</option></select></div>
