@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.4.7", "itens": ["Visual: nos cartões de compra de itens, o texto \"comprado …\" e a \"faixa …\" não ficam mais grudados (ex.: \"coinsfaixa\"), com espaço entre eles mesmo em painel estreito."]},
  {"v": "2.4.6", "itens": ["Consulta bem mais rápida: as páginas do mercado saem em rajada (a 1ª sozinha, depois 5 de uma vez, configurável em \"Páginas por vez\"); se o jogo disser \"Devagar aí\" a rajada diminui sozinha e as páginas que faltam são refeitas. Novo campo \"Páginas a olhar\" (padrão 30; antes parava em 10 e deixava anúncios sem ver). A mensagem final diz quantos anúncios foram vistos. Grupo Fase/nota/evoluções com campos em linhas separadas."]},
  {"v": "2.4.5", "itens": ["Filtros reorganizados (regras, Consulta e Compra Imediata): grupos recolhíveis (Faixas, IV individual, Valor do stat, Peso do stat em %, Fase/nota potencial/evoluções) com contador de filtros ativos, campos menores e dois stats por linha. A opção Shiny do Peso stat foi removida (o shiny segue o anúncio)."]},
  {"v": "2.4.4", "itens": ["Consulta: páginas a cada 2,5 s (antes 4 s). Nota do Peso stat aceita 4.1 ou 4100 (milésimos). Quando nada passa, a mensagem mostra a maior nota vista na fase escolhida, para saber se o filtro está alto demais."]},

@@ -60,13 +60,13 @@ header button.icon { border-color: var(--frameD); background: rgba(10,30,60,.35)
 .rule .name small { font-weight: normal; }
 .rule .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rule .moedas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 6px 0; font-size: 12px; } .rule .grid + .grid { margin-top: 6px; }
-.rule .prog .got, .rule .prog .range { white-space: pre-line; } .rule .prog .range { text-align: right; }
+.rule .prog .got, .rule .prog .range { white-space: pre-line; } .rule .prog .range { text-align: right; margin-left: auto; }
 .rule .grid label { display: grid; grid-template-rows: 1fr auto; gap: 2px; color: var(--mut); font-size: 11px; }
 .rule .grid input { width: 100%; color: var(--txt); font-size: 13px; }
 .rule .info { color: var(--mut); font-size: 11px; margin-top: 6px; }
 .bar { height: 6px; background: #0f1d30; border-radius: 99px; overflow: hidden; margin-top: 8px; }
 .bar > i { display: block; height: 100%; background: var(--ok); }
-.prog { display: flex; justify-content: space-between; color: var(--mut); font-size: 11px; margin-top: 3px; }
+.prog { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--mut); font-size: 11px; margin-top: 3px; }
 .empty { color: var(--mut); padding: 10px 0; }
 
 .picker { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }

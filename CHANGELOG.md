@@ -1,3 +1,6 @@
+## 2.4.7
+- Visual: nos cartões de compra de itens, o texto "comprado …" e a "faixa …" não ficam mais grudados (ex.: "coinsfaixa"), com espaço entre eles mesmo em painel estreito.
+
 ## 2.4.6
 - Consulta bem mais rápida: as páginas do mercado saem em rajada (a 1ª sozinha, depois 5 de uma vez, configurável em "Páginas por vez"); se o jogo disser "Devagar aí" a rajada diminui sozinha e as páginas que faltam são refeitas. Novo campo "Páginas a olhar" (padrão 30; antes parava em 10 e deixava anúncios sem ver). A mensagem final diz quantos anúncios foram vistos. Grupo Fase/nota/evoluções com campos em linhas separadas.
 
