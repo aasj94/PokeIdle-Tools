@@ -1,3 +1,6 @@
+## 2.4.12
+- Consulta do mercado: corrigido de vez o limite de 30 páginas (720 anúncios). O botão Consultar enviava 30 páginas sempre, por um resto de código antigo que ignorava o campo Páginas a olhar. Agora, com o campo vazio, ele olha todas as páginas (até 400).
+
 ## 2.4.11
 - Consulta do mercado: página que o jogo devolvia vazia no meio da lista (por limite de pedidos) era tratada como o fim, e a varredura parava em 20 ou 30 páginas. Agora ela é pedida de novo e a consulta vai até a última página. A mensagem final também mostra, quando nada passa, a nota de cada fase do melhor Pokémon visto e avisa se algum anúncio não pôde ser calculado.
 
