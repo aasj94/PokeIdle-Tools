@@ -1,3 +1,6 @@
+## 2.4.14
+- Consulta: anúncios com preço "infinito" (9.007.199.254.740.991, usado em anúncios sem preço de verdade, como o Bulbasaur do recado 'e o preço') eram descartados pelo teto de preço interno de 1 quatrilhão, antes de calcular a nota. Agora aparecem quando o campo Preço máximo está vazio.
+
 ## 2.4.13
 - Mesma correção da 2.4.12 (Consultar olha todas as páginas), republicada com número novo para forçar a atualização no Greasy Fork. Sem outras mudanças.
 

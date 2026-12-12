@@ -22,7 +22,7 @@
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
-  const RMT_VERSAO = '2.4.13'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
+  const RMT_VERSAO = '2.4.14'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;
@@ -973,19 +973,19 @@
   function consultar(o) {
     o = o || {};
     if (cons.carregando) return;
-    const orb = o.moeda === 'orb', lim0 = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15;
+    const orb = o.moeda === 'orb', lim0 = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 9007199254740991;
     // a conferência (casa) lê o limite da moeda da consulta: sem isso toda linha em gemas era descartada
     const r = normRegra(Object.assign({}, o, { id: 'consulta', ativo: true, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim0, precoMaxOrb: orb ? lim0 : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
     if (temPeso(r)) PESO.carregar();
     const extra = { moeda: orb ? 'orb' : 'gold' };
     if (r.especie) extra.busca = r.especie;
-    if (lim0 < 1e15) extra.precoMax = String(lim0);
+    if (lim0 < 9007199254740991) extra.precoMax = String(lim0);
     if (r.shiny) extra.soShiny = true;
     Object.assign(extra, filtrosServidor(r, extra.moeda));
     extra.semOutland = r.outland === 'omitir'; extra.ordem = ordemOk(o.ordem);
     cons = { rows: [], carregando: true, total: 0, msg: 'Consultando…', em: Date.now(), regra: r, pag: 0, prox: 0, voo: new Map(), feitas: new Set(), refaz: [], tentP: {}, perdidas: 0, lote: Math.max(1, Math.min(10, Math.floor(num(o.lote) || 5))), totPags: 0, pags: Math.max(1, Math.min(400, Math.floor(num(o.paginas) || 400))), limite: Math.max(1, Math.min(500, Math.floor(num(o.limite) || 20))), extra };
     pendConsulta = null; fila = [];
-    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (lim0 < 1e15 ? ' até ' + fmtN(lim0) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
+    log('Consulta iniciada: ' + (r.especie || 'todas as espécies') + (lim0 < 9007199254740991 ? ' até ' + fmtN(lim0) : '') + ' em ' + (extra.moeda === 'orb' ? 'gemas' : 'coins') + ', até ' + cons.pags + ' página(s)', 'info');
     sujo = true;
   }
   function buscar(o) {
@@ -996,7 +996,7 @@
     busca.moeda = o.moeda === 'orb' ? 'orb' : 'gold';
     fila = []; busca.outland = o.outland === 'incluir' || o.outland === 'so' ? o.outland : 'omitir';
     // mesmos filtros das regras e da consulta (P, IV, Q, N, nível, IVs, shiny, mega, lendário); a conferência final é o casa()
-    const lim = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 1e15, orb = busca.moeda === 'orb';
+    const lim = num(o.precoMax) > 0 ? Math.floor(num(o.precoMax)) : 9007199254740991, orb = busca.moeda === 'orb';
     const rg = normRegra(Object.assign({}, o, { id: 'imed', especie: o.nome || '', ativo: true, modo: 'e', outland: busca.outland, qtd: 1, usaGold: !orb, usaOrb: orb, precoMax: orb ? 0 : lim, precoMaxOrb: orb ? lim : 0, precoMin: orb ? 0 : o.precoMin, precoMinOrb: orb ? o.precoMin : 0 }));
     if (temPeso(rg)) PESO.carregar();
     busca.regra = rg;
@@ -1004,7 +1004,7 @@
     for (let p = 0; p < pags; p++) {
       const extra = { pagina: p, moeda: busca.moeda };
       if (o.nome) extra.busca = String(o.nome).slice(0, 40);
-      if (lim < 1e15) extra.precoMax = String(lim);
+      if (lim < 9007199254740991) extra.precoMax = String(lim);
       if (rg.shiny) extra.soShiny = true;
       Object.assign(extra, filtrosServidor(rg, busca.moeda));
       extra.semOutland = o.outland !== 'incluir' && o.outland !== 'so'; extra.ordem = ordemOk(o.ordem);
