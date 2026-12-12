@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.4.15", "itens": ["Consulta: a lista mostrava só os 150 primeiros resultados, mesmo com mais encontrados (ex.: \"224 encontrados\" e 150 na tela). Os mais caros ficavam de fora, como anúncios de preço altíssimo. Agora aparecem todos, até o limite de Máx. de resultados (500)."]},
  {"v": "2.4.14", "itens": ["Consulta: anúncios com preço \"infinito\" (9.007.199.254.740.991, usado em anúncios sem preço de verdade, como o Bulbasaur do recado 'e o preço') eram descartados pelo teto de preço interno de 1 quatrilhão, antes de calcular a nota. Agora aparecem quando o campo Preço máximo está vazio."]},
  {"v": "2.4.13", "itens": ["Mesma correção da 2.4.12 (Consultar olha todas as páginas), republicada com número novo para forçar a atualização no Greasy Fork. Sem outras mudanças."]},
  {"v": "2.4.12", "itens": ["Consulta do mercado: corrigido de vez o limite de 30 páginas (720 anúncios). O botão Consultar enviava 30 páginas sempre, por um resto de código antigo que ignorava o campo Páginas a olhar. Agora, com o campo vazio, ele olha todas as páginas (até 400)."]},

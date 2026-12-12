@@ -1,3 +1,6 @@
+## 2.4.15
+- Consulta: a lista mostrava só os 150 primeiros resultados, mesmo com mais encontrados (ex.: "224 encontrados" e 150 na tela). Os mais caros ficavam de fora, como anúncios de preço altíssimo. Agora aparecem todos, até o limite de Máx. de resultados (500).
+
 ## 2.4.14
 - Consulta: anúncios com preço "infinito" (9.007.199.254.740.991, usado em anúncios sem preço de verdade, como o Bulbasaur do recado 'e o preço') eram descartados pelo teto de preço interno de 1 quatrilhão, antes de calcular a nota. Agora aparecem quando o campo Preço máximo está vazio.
 
