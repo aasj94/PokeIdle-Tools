@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.4.13", "itens": ["Mesma correção da 2.4.12 (Consultar olha todas as páginas), republicada com número novo para forçar a atualização no Greasy Fork. Sem outras mudanças."]},
  {"v": "2.4.12", "itens": ["Consulta do mercado: corrigido de vez o limite de 30 páginas (720 anúncios). O botão Consultar enviava 30 páginas sempre, por um resto de código antigo que ignorava o campo Páginas a olhar. Agora, com o campo vazio, ele olha todas as páginas (até 400)."]},
  {"v": "2.4.11", "itens": ["Consulta do mercado: página que o jogo devolvia vazia no meio da lista (por limite de pedidos) era tratada como o fim, e a varredura parava em 20 ou 30 páginas. Agora ela é pedida de novo e a consulta vai até a última página. A mensagem final também mostra, quando nada passa, a nota de cada fase do melhor Pokémon visto e avisa se algum anúncio não pôde ser calculado."]},
  {"v": "2.4.10", "itens": ["Caixas de marcar (só shiny, só mega, só lendários, Z-Move, AoE, renovar etc.): o clique só vale na caixa e no texto; antes a área vazia ao lado do texto também marcava. Aviso de versão ganhou o botão \"Recarregar a aba do jogo\" (quando o script da aba é mais antigo que o painel, a Consulta ficava presa em 30 páginas)."]},

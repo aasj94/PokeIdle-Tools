@@ -22,7 +22,7 @@
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
-  const RMT_VERSAO = '2.4.12'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
+  const RMT_VERSAO = '2.4.13'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;

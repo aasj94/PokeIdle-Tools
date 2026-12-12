@@ -1,3 +1,6 @@
+## 2.4.13
+- Mesma correção da 2.4.12 (Consultar olha todas as páginas), republicada com número novo para forçar a atualização no Greasy Fork. Sem outras mudanças.
+
 ## 2.4.12
 - Consulta do mercado: corrigido de vez o limite de 30 páginas (720 anúncios). O botão Consultar enviava 30 páginas sempre, por um resto de código antigo que ignorava o campo Páginas a olhar. Agora, com o campo vazio, ele olha todas as páginas (até 400).
 
