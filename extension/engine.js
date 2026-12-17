@@ -544,6 +544,10 @@
   BUS.q = { vitrine: [], favoritos: [], meus: [] };
   BUS.mark = (aba) => { const q = BUS.q[aba]; if (!q) return; const t = Date.now(); while (q.length && (t - q[0].em > 12000 || q.length > 40)) q.shift(); q.push({ mine: true, em: t }); }; // limitada: sem conexão/resposta a fila não cresce
   const ABA_PEDIDO = { 'market.listar': 'vitrine', 'market.favoritos': 'favoritos', 'market.meus': 'meus' };
+  // A pessoa está usando o mercado agora? (pedido do jogo ainda sem resposta ou enviado há poucos segundos). A extensão não manda consulta
+  // nesse intervalo: se a resposta do meu pedido e a do jogo se cruzassem, a tela da pessoa trocava sozinha para a minha lista.
+  BUS.ultJogo = 0;
+  BUS.jogoOcupado = () => { const t = Date.now(); if (t - BUS.ultJogo < 2500) return true; for (const k in BUS.q) { if (BUS.q[k].some((e) => !e.mine && t - e.em < 8000)) return true; } return false; };
   const ocultarOn = () => { try { return localStorage.getItem('ateforp_mostrar_consultas') !== '1'; } catch (e) { return true; } };
   function classificar(ev) {
     try {
@@ -565,7 +569,7 @@
     Object.defineProperty(ws, 'onmessage', { configurable: true, get() { return atual; }, set(f) { if (atual) origRem.call(ws, 'message', wrap(atual)); atual = f; if (typeof f === 'function') origAdd.call(ws, 'message', wrap(f)); } });
     const envioJogo = ws.send;
     ws.send = function (d) {
-      try { if (typeof d === 'string') { const m = /"t":"(market\.(?:listar|favoritos|meus))"/.exec(d.slice(0, 80)); if (m) { const q = BUS.q[ABA_PEDIDO[m[1]]]; q.push({ mine: false, em: Date.now() }); while (q.length > 40) q.shift(); } } } catch (err) { /* ignora */ }
+      try { if (typeof d === 'string') { const m = /"t":"(market\.(?:listar|favoritos|meus))"/.exec(d.slice(0, 80)); if (m) { const q = BUS.q[ABA_PEDIDO[m[1]]]; q.push({ mine: false, em: Date.now() }); BUS.ultJogo = Date.now(); while (q.length > 40) q.shift(); } } } catch (err) { /* ignora */ }
       return envioJogo.apply(this, arguments);
     };
   }

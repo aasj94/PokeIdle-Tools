@@ -1,3 +1,6 @@
+## 2.4.16
+- Mercado RMT: a tela do jogo não troca mais sozinha enquanto você pesquisa. Quando havia um Pokémon em contagem regressiva para compra, a consulta de atualização dele cruzava com a sua busca e a lista dele aparecia no lugar da sua. Agora a extensão espera a sua busca terminar (até 15 s) antes de mandar qualquer consulta.
+
 ## 2.4.15
 - Consulta: a lista mostrava só os 150 primeiros resultados, mesmo com mais encontrados (ex.: "224 encontrados" e 150 na tela). Os mais caros ficavam de fora, como anúncios de preço altíssimo. Agora aparecem todos, até o limite de Máx. de resultados (500).
 

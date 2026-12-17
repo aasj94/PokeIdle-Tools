@@ -22,7 +22,7 @@
   if (window.__ateforpRmtPoke) return;
   window.__ateforpRmtPoke = true;
 
-  const RMT_VERSAO = '2.4.15'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
+  const RMT_VERSAO = '2.4.16'; // atualizado a cada versão; a tela compara com a dela e avisa se a aba do jogo ficou com o script antigo
   const CH = 'ateforp-rmtpoke';
   const CHAVE = 'ateforp_rmtpoke';
   const BUS = window.__PM_BUS;
@@ -319,8 +319,11 @@
       return true;
     } catch (e) { return false; }
   }
+  let esperaJogo = 0;
   function podeConsultar(usuario, paginando) {
     if (Date.now() < pausaRl) return false; // pausa de segurança após vários "Devagar aí"
+    // a pessoa está navegando no mercado: não cruzo meu pedido com o dela (a resposta trocava a tela dela). No máximo 15 s de espera seguida.
+    if (BUS && BUS.jogoOcupado && BUS.jogoOcupado()) { if (!esperaJogo) esperaJogo = Date.now(); if (Date.now() - esperaJogo < 15000) return false; } else esperaJogo = 0;
     const e = eng();
     if (usuario) { // busca pedida na tela: respeita só o meu intervalo e uma folga curta após o motor de itens
       const agoraMs = Date.now();
