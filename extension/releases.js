@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.4.17", "itens": ["Compra Imediata: a lista de anúncios em retenção mostrava sempre \"coins\", mesmo quando o anúncio era em gemas. Agora mostra a moeda certa."]},
  {"v": "2.4.16", "itens": ["Mercado RMT: a tela do jogo não troca mais sozinha enquanto você pesquisa. Quando havia um Pokémon em contagem regressiva para compra, a consulta de atualização dele cruzava com a sua busca e a lista dele aparecia no lugar da sua. Agora a extensão espera a sua busca terminar (até 15 s) antes de mandar qualquer consulta."]},
  {"v": "2.4.15", "itens": ["Consulta: a lista mostrava só os 150 primeiros resultados, mesmo com mais encontrados (ex.: \"224 encontrados\" e 150 na tela). Os mais caros ficavam de fora, como anúncios de preço altíssimo. Agora aparecem todos, até o limite de Máx. de resultados (500)."]},
  {"v": "2.4.14", "itens": ["Consulta: anúncios com preço \"infinito\" (9.007.199.254.740.991, usado em anúncios sem preço de verdade, como o Bulbasaur do recado 'e o preço') eram descartados pelo teto de preço interno de 1 quatrilhão, antes de calcular a nota. Agora aparecem quando o campo Preço máximo está vazio."]},

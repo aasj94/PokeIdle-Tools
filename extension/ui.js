@@ -835,7 +835,7 @@ function createUI(root) {
       } });
       lista.append(el('div', { className: 'row-poke' },
         el('b', { textContent: a.nome }), el('span', { className: 'mut', textContent: ' ' + infoPoke(a) }),
-        el('div', { textContent: fmt(a.preco) + ' coins · ' + (a.vendedor || '?') + ' · libera em ' + (falta > 0 ? mmss(falta) : 'agora') }), btn));
+        el('div', { textContent: fmt(a.preco) + (a.moeda === 'orb' ? ' gemas' : ' coins') + ' · ' + (a.vendedor || '?') + ' · libera em ' + (falta > 0 ? mmss(falta) : 'agora') }), btn));
     }
     if (!(b.rows || []).length) lista.append(el('div', { className: 'mut', textContent: 'Nada listado.' }));
     const arm = $('imArmadas'); arm.textContent = '';

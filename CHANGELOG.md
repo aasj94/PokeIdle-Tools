@@ -1,3 +1,6 @@
+## 2.4.17
+- Compra Imediata: a lista de anúncios em retenção mostrava sempre "coins", mesmo quando o anúncio era em gemas. Agora mostra a moeda certa.
+
 ## 2.4.16
 - Mercado RMT: a tela do jogo não troca mais sozinha enquanto você pesquisa. Quando havia um Pokémon em contagem regressiva para compra, a consulta de atualização dele cruzava com a sua busca e a lista dele aparecia no lugar da sua. Agora a extensão espera a sua busca terminar (até 15 s) antes de mandar qualquer consulta.
 
