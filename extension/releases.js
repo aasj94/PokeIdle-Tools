@@ -1,5 +1,6 @@
 // Resumo das versões (aba "Novidades"). A primeira entrada é a versão instalada.
 window.__ateforpReleases = [
+ {"v": "2.4.18", "itens": ["Consulta e regras: a nota do grupo \"Fase, nota potencial e evoluções\" agora explica que \"Calcular o peso\" só escolhe em qual fase medir o peso e a nota, e não esconde quem ainda evolui. Para ver só Pokémon que já estão na última fase, use Evoluções máx = 0."]},
  {"v": "2.4.17", "itens": ["Compra Imediata: a lista de anúncios em retenção mostrava sempre \"coins\", mesmo quando o anúncio era em gemas. Agora mostra a moeda certa."]},
  {"v": "2.4.16", "itens": ["Mercado RMT: a tela do jogo não troca mais sozinha enquanto você pesquisa. Quando havia um Pokémon em contagem regressiva para compra, a consulta de atualização dele cruzava com a sua busca e a lista dele aparecia no lugar da sua. Agora a extensão espera a sua busca terminar (até 15 s) antes de mandar qualquer consulta."]},
  {"v": "2.4.15", "itens": ["Consulta: a lista mostrava só os 150 primeiros resultados, mesmo com mais encontrados (ex.: \"224 encontrados\" e 150 na tela). Os mais caros ficavam de fora, como anúncios de preço altíssimo. Agora aparecem todos, até o limite de Máx. de resultados (500)."]},

@@ -746,7 +746,7 @@ function createUI(root) {
       fld('Calcular o peso', pFase), fld('Stat líder', pLider),
       el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, pMega, ' ' + PESO_TXT_MEGA),
       el('div', { className: 'est4 um', style: 'grid-column: 1 / -1' }, el('span', { textContent: 'Nota ≥' }), mkNp('pesoNotaMin', 'mín'), el('span', { textContent: '≤' }), mkNp('pesoNotaMax', 'máx'), el('span', { textContent: 'Evoluções ≥' }), mkEt('pesoEtMin', 'mín'), el('span', { textContent: '≤' }), mkEt('pesoEtMax', 'máx')),
-      el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' }));
+      el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega"). "Calcular o peso" só escolhe a fase em que o peso e a nota são medidos: para listar só quem já está na última fase, ponha Evoluções máx = 0.' }));
     const gk = (t, ...x) => grupoK(r.id + '|' + t, t, ...x);
     const corpo = el('div', { className: 'rcorpo' },
       fld('Nome da regra (opcional)', nome),
@@ -1106,7 +1106,7 @@ function createUI(root) {
           f('Stat líder', sel),
           el('label', { className: 'chk', style: 'grid-column: 1 / -1' }, el('input', { type: 'checkbox', id: pre + 'PMega' }), ' ' + PESO_TXT_MEGA),
           linha2,
-          el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega").' })); }
+          el('div', { className: 'mut', style: 'grid-column: 1 / -1', textContent: 'Nota: 4.1 ou 4100; na última fase é a "nota potencial" da Calculadora. Evol. = evoluções restantes (a Mega conta, salvo "ignorar Mega"). "Calcular o peso" só escolhe a fase em que o peso e a nota são medidos: para listar só quem já está na última fase, ponha Evoluções máx = 0.' })); }
       for (const k of IVK) {
         $(pre + 'Iv').append(el('span', { textContent: ROT_IV[k] + ' ≥' }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: 'mín', id: pre + 'iv_' + k }), el('span', { textContent: '≤' }), el('input', { type: 'number', step: '1', min: '0', max: '31', placeholder: 'máx', id: pre + 'ivx_' + k }));
       }

@@ -1,3 +1,6 @@
+## 2.4.18
+- Consulta e regras: a nota do grupo "Fase, nota potencial e evoluções" agora explica que "Calcular o peso" só escolhe em qual fase medir o peso e a nota, e não esconde quem ainda evolui. Para ver só Pokémon que já estão na última fase, use Evoluções máx = 0.
+
 ## 2.4.17
 - Compra Imediata: a lista de anúncios em retenção mostrava sempre "coins", mesmo quando o anúncio era em gemas. Agora mostra a moeda certa.
 
