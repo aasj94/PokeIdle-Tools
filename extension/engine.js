@@ -212,9 +212,8 @@
     const rem = remainingOf(r, moeda);
     const simult = simultDe(r, moeda);
     if (rem <= 0) return 0;
-    if (simult === 0) return rem; // participa de todos os anúncios na faixa; para quando a meta é atingida
-    if (simult === 1) {
-      // modo estrito: pedidos em aberto + comprado nunca passam da quantidade
+    if (simult <= 1) { // 0 ou 1: modo estrito
+      // modo estrito: pedidos em aberto + comprado nunca passam da quantidade (0 também é estrito: antes pedia a quantidade inteira em cada anúncio e podia comprar a mais)
       const units = list.reduce((a, x) => a + x.qtd, 0);
       return Math.max(0, rem - units);
     }

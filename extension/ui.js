@@ -227,7 +227,7 @@ function createUI(root) {
         numField('Coins: preço mín.', r.min, (v) => { const c = cur(r.id); if (c) c.min = v; refreshRules(); }),
         numField('Coins: preço máx.', r.max, (v) => { const c = cur(r.id); if (c) c.max = v; refreshRules(); }),
         numField('Coins: quantidade', r.qtd, (v) => { const c = cur(r.id); if (c) c.qtd = v; refreshRules(); }),
-        numField('Coins: sorteios simult. (0 = todos)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
+        numField('Coins: sorteios simult. (0 = nunca passa da quantidade)', r.simult || 0, (v) => { const c = cur(r.id); if (c) { c.simult = Math.max(0, v); c.v = 2; } }, { raw: true })
       ));
       // moeda de compra: coins e/ou gemas, nenhuma obrigatória; a faixa de preço é separada por moeda
       const usaG = el('input', { type: 'checkbox', checked: r.usaGold !== false }), usaO = el('input', { type: 'checkbox', checked: !!r.usaOrb });
@@ -239,7 +239,7 @@ function createUI(root) {
         numField('Gemas: preço mín.', r.minOrb || 0, (v) => { const c = cur(r.id); if (c) c.minOrb = v; refreshRules(); }),
         numField('Gemas: preço máx.', r.maxOrb || 0, (v) => { const c = cur(r.id); if (c) c.maxOrb = v; refreshRules(); }),
         numField('Gemas: quantidade', r.qtdOrb || 0, (v) => { const c = cur(r.id); if (c) c.qtdOrb = v; refreshRules(); }),
-        numField('Gemas: sorteios simult. (0 = todos)', r.simultOrb || 0, (v) => { const c = cur(r.id); if (c) { c.simultOrb = Math.max(0, v); c.v = 2; } }, { raw: true })));
+        numField('Gemas: sorteios simult. (0 = nunca passa da quantidade)', r.simultOrb || 0, (v) => { const c = cur(r.id); if (c) { c.simultOrb = Math.max(0, v); c.v = 2; } }, { raw: true })));
       card.append(el('div', { className: 'info', textContent: infoText(r.itemId) }));
       card.append(el('div', { className: 'bar' }, el('i', { className: 'fill' })));
       card.append(el('div', { className: 'prog' }, el('span', { className: 'got' }), el('span', { className: 'range' })));

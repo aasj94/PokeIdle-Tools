@@ -1,3 +1,6 @@
+## 2.4.19
+- Compra automática de itens: não passa mais da quantidade pedida. Com "sorteios simult." em 0, a extensão entrava no sorteio de vários anúncios pedindo a quantidade inteira em cada um, e quando vários saíam juntos comprava a mais (ex.: 7 de 5). Agora 0 conta os pedidos em andamento e nunca passa da meta. Para a regra antiga (mais chances, podendo passar da meta), use 2 ou mais.
+
 ## 2.4.18
 - Consulta e regras: a nota do grupo "Fase, nota potencial e evoluções" agora explica que "Calcular o peso" só escolhe em qual fase medir o peso e a nota, e não esconde quem ainda evolui. Para ver só Pokémon que já estão na última fase, use Evoluções máx = 0.
 
